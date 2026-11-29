@@ -59,3 +59,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 |:---|:---|:---|:---|
 | Baseline | `7d7c9e8` | `chore: initial fresh laravel 13 project skeleton` | 2026-11-30 |
 | Fase 1 | `bd43737` | `docs: add erd, rbac matrix, routes spec, and progress tracker for phase 1` | 2026-11-30 |
+| Fase 2 | `99dc189` | `feat(foundation): setup breeze blade, spatie permission, dompdf, role seeder with 3 demo accounts, and app layout` | 2026-11-30 |
