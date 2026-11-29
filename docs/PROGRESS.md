@@ -14,7 +14,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | 4 | **Master Unit / Konsol PS** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 5 | **Master Paket / Tarif Rental** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 6 | **Master Game** *(Opsional - Siap Diaktifkan)* | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
-| 7 | **Data Pelanggan (Customer)** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 7 | **Data Pelanggan (Customer)** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 8 | **Transaksi Rental (Walk-in & Booking)** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
 | 9 | **Alur Operasional Rental** (Mulai, Selesai, Perpanjang, Denda, Batal) | [ ] | [ ] | [ ] | [ ] | N/A* | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
 | 10 | **Pembayaran & Struk PDF** | [ ] | [ ] | [ ] | N/A* | N/A* | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
@@ -41,7 +41,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | **Fase 4** | Otorisasi RBAC (User & Role) | CRUD user, CRUD role, assign permission per role via UI, middleware role/permission, custom 403 page. | **SELESAI** |
 | **Fase 5** | Master Unit / Konsol PS | CRUD unit (kode, nama, tipe PS3/PS4/PS5, status, foto), validasi unik, filter, pencarian, paginasi. | **SELESAI** |
 | **Fase 6** | Master Paket / Tarif Rental | CRUD paket (nama, durasi jam, tarif, denda keterlambatan per jam, tipe unit, status aktif). | **SELESAI** |
-| **Fase 7** | Data Pelanggan (Customer) | CRUD pelanggan (walk-in kasir + relasi otomatis ke akun user pelanggan online). | Belum |
+| **Fase 7** | Data Pelanggan (Customer) | CRUD pelanggan (walk-in kasir + relasi otomatis ke akun user online, auto-code, integrasi WhatsApp, proteksi RBAC). | **SELESAI** |
 | **Fase 8** | Transaksi Rental (Bagian 1) | Walk-in kasir, booking awal, validasi pencegahan bentrok jadwal, perhitungan tarif dasar, update status unit. | Belum |
 | **Fase 9** | Transaksi Rental (Bagian 2) | Operasional rental: mulai sewa, selesai sewa, perpanjang waktu, kalkulasi denda otomatis, pembatalan. | Belum |
 | **Fase 10** | Pembayaran & Struk PDF | Pencatatan pembayaran multi-metode (tunai/transfer/QRIS), update status lunas, cetak/download struk PDF resmi. | Belum |

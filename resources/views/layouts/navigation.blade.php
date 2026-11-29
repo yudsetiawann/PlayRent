@@ -185,6 +185,11 @@
                         {{ __('Paket Tarif') }}
                     </x-responsive-nav-link>
                 @endif
+                @if (Route::has('customers.index'))
+                    <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
+                        {{ __('Pelanggan') }}
+                    </x-responsive-nav-link>
+                @endif
                 @if (Route::has('rentals.index'))
                     <x-responsive-nav-link :href="route('rentals.index')" :active="request()->routeIs('rentals.*')">
                         {{ __('Transaksi Rental') }}

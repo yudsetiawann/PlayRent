@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Master\CustomerController;
 use App\Http\Controllers\Master\RentalPackageController;
 use App\Http\Controllers\Master\UnitController;
 use App\Http\Controllers\Master\UnitStatusController;
@@ -28,6 +29,9 @@ Route::middleware('auth')->group(function () {
 
         // Master Paket & Tarif Rental (Admin: Full CRUD, Kasir: View)
         Route::resource('packages', RentalPackageController::class);
+
+        // Data Pelanggan (Admin: Full CRUD, Kasir: View, Create, Edit)
+        Route::resource('customers', CustomerController::class);
     });
 });
 
