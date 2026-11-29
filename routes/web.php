@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Master\RentalPackageController;
 use App\Http\Controllers\Master\UnitController;
 use App\Http\Controllers\Master\UnitStatusController;
 use App\Http\Controllers\ProfileController;
@@ -24,6 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin|kasir')->group(function () {
         Route::resource('units', UnitController::class);
         Route::patch('units/{unit}/status', [UnitStatusController::class, 'update'])->name('units.status.update');
+
+        // Master Paket & Tarif Rental (Admin: Full CRUD, Kasir: View)
+        Route::resource('packages', RentalPackageController::class);
     });
 });
 
