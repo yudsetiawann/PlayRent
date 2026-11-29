@@ -35,8 +35,8 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase | Deskripsi Fase | Target Capaian | Status |
 |:---:|:---|:---|:---:|
 | **Fase 0** | Audit Kondisi Project (Read-only) | Pemetaan PHP, Node, Laravel 13, koneksi database MySQL, cek file `.env`, dependensi, dan git baseline. | **SELESAI** |
-| **Fase 1** | Perencanaan Arsitektur & Desain | Dokumen ERD (tabel, relasi, index), matriks RBAC, daftar route, struktur folder, dan matriks kelengkapan. | **SEDANG BERJALAN** |
-| **Fase 2** | Fondasi Aplikasi & Setup Paket | Setup paket (Breeze/UI, Spatie Permission, PDF), layout utama, Tailwind, RoleSeeder, akun demo 3 role, timezone & locale. | Belum |
+| **Fase 1** | Perencanaan Arsitektur & Desain | Dokumen ERD (tabel, relasi, index), matriks RBAC, daftar route, struktur folder, dan matriks kelengkapan. | **SELESAI** |
+| **Fase 2** | Fondasi Aplikasi & Setup Paket | Setup paket (Breeze/UI, Spatie Permission, PDF), layout utama, Tailwind, RoleSeeder, akun demo 3 role, timezone & locale. | **SELESAI** |
 | **Fase 3** | Autentikasi & Akun | Login, logout, registrasi pelanggan, reset password, edit profil & password, redirect sesuai role. | Belum |
 | **Fase 4** | Otorisasi RBAC (User & Role) | CRUD user, CRUD role, assign permission per role via UI, middleware role/permission, custom 403 page. | Belum |
 | **Fase 5** | Master Unit / Konsol PS | CRUD unit (kode, nama, tipe PS3/PS4/PS5, status, foto), validasi unik, filter, pencarian, paginasi. | Belum |
