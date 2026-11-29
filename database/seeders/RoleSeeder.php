@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -163,5 +164,17 @@ class RoleSeeder extends Seeder
             ]
         );
         $pelangganUser->syncRoles([$pelangganRole]);
+
+        Customer::firstOrCreate(
+            ['user_id' => $pelangganUser->id],
+            [
+                'code' => Customer::generateCode(),
+                'name' => $pelangganUser->name,
+                'phone' => $pelangganUser->phone,
+                'identity_number' => '3201010101010001',
+                'identity_type' => 'ktp',
+                'address' => 'Jl. Pelanggan Setia No. 10, Jakarta Selatan',
+            ]
+        );
     }
 }
