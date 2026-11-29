@@ -1,0 +1,61 @@
+# MATRIKS KELENGKAPAN FITUR PLAYRENT (Sistem Informasi Rental PlayStation)
+
+Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhir/UAS. Tidak ada fitur yang dianggap selesai tanpa pengujian, validasi, otorisasi, dan bukti verifikasi perintah.
+
+---
+
+## 1. Matriks Kelengkapan Fitur & CRUD
+
+| No | Modul / Fitur | Create | Read (Daftar) | Read (Detail) | Update | Delete | Validasi (FormRequest) | Otorisasi (RBAC) | Pencarian (Search) | Paginasi | Feature Test | Status |
+|:--:|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | **Autentikasi & Akun** (Login, Register, Logout, Reset Pass, Profil) | [ ] | [ ] | [ ] | [ ] | N/A* | [ ] | [ ] | N/A* | N/A* | [ ] | `Belum` |
+| 2 | **Manajemen User** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 3 | **Manajemen Role & Permission** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 4 | **Master Unit / Konsol PS** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 5 | **Master Paket / Tarif Rental** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 6 | **Master Game** *(Opsional - Siap Diaktifkan)* | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 7 | **Data Pelanggan (Customer)** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 8 | **Transaksi Rental (Walk-in & Booking)** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 9 | **Alur Operasional Rental** (Mulai, Selesai, Perpanjang, Denda, Batal) | [ ] | [ ] | [ ] | [ ] | N/A* | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 10 | **Pembayaran & Struk PDF** | [ ] | [ ] | [ ] | N/A* | N/A* | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 11 | **Portal Mandiri Pelanggan** (Katalog Unit, Tarif, Booking, Riwayat) | [ ] | [ ] | [ ] | N/A* | [ ] (Batal) | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 12 | **Dashboard per Role** (Admin, Kasir, Pelanggan) | N/A* | [ ] | N/A* | N/A* | N/A* | N/A* | [ ] | N/A* | N/A* | [ ] | `Belum` |
+| 13 | **Laporan & Ekspor** (Filter Tanggal, PDF, Excel) | N/A* | [ ] | [ ] | N/A* | N/A* | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+
+*\*Keterangan N/A (Not Applicable):*
+- *Autentikasi Delete:* Akun user dihapus melalui modul Manajemen User (bukan hapus mandiri di modul autentikasi).
+- *Alur Operasional Delete:* Rental yang sudah berjalan tidak dihapus dari database, melainkan dibatalkan (`cancelled`) untuk menjaga integritas riwayat keuangan (audit trail).
+- *Pembayaran Update/Delete:* Pembayaran yang sudah dicatat tidak dapat diubah/dihapus sembarangan demi kepatuhan akuntansi (pembatalan melalui pembatalan transaksi rental).
+- *Dashboard & Laporan Create/Update/Delete:* Merupakan fitur pelaporan/agregasi analitik data, bukan entitas CRUD data baru.
+
+---
+
+## 2. Pelacakan Fase Pengerjaan
+
+| Fase | Deskripsi Fase | Target Capaian | Status |
+|:---:|:---|:---|:---:|
+| **Fase 0** | Audit Kondisi Project (Read-only) | Pemetaan PHP, Node, Laravel 13, koneksi database MySQL, cek file `.env`, dependensi, dan git baseline. | **SELESAI** |
+| **Fase 1** | Perencanaan Arsitektur & Desain | Dokumen ERD (tabel, relasi, index), matriks RBAC, daftar route, struktur folder, dan matriks kelengkapan. | **SEDANG BERJALAN** |
+| **Fase 2** | Fondasi Aplikasi & Setup Paket | Setup paket (Breeze/UI, Spatie Permission, PDF), layout utama, Tailwind, RoleSeeder, akun demo 3 role, timezone & locale. | Belum |
+| **Fase 3** | Autentikasi & Akun | Login, logout, registrasi pelanggan, reset password, edit profil & password, redirect sesuai role. | Belum |
+| **Fase 4** | Otorisasi RBAC (User & Role) | CRUD user, CRUD role, assign permission per role via UI, middleware role/permission, custom 403 page. | Belum |
+| **Fase 5** | Master Unit / Konsol PS | CRUD unit (kode, nama, tipe PS3/PS4/PS5, status, foto), validasi unik, filter, pencarian, paginasi. | Belum |
+| **Fase 6** | Master Paket / Tarif Rental | CRUD paket (nama, durasi jam, tarif, denda keterlambatan per jam, tipe unit, status aktif). | Belum |
+| **Fase 7** | Data Pelanggan (Customer) | CRUD pelanggan (walk-in kasir + relasi otomatis ke akun user pelanggan online). | Belum |
+| **Fase 8** | Transaksi Rental (Bagian 1) | Walk-in kasir, booking awal, validasi pencegahan bentrok jadwal, perhitungan tarif dasar, update status unit. | Belum |
+| **Fase 9** | Transaksi Rental (Bagian 2) | Operasional rental: mulai sewa, selesai sewa, perpanjang waktu, kalkulasi denda otomatis, pembatalan. | Belum |
+| **Fase 10** | Pembayaran & Struk PDF | Pencatatan pembayaran multi-metode (tunai/transfer/QRIS), update status lunas, cetak/download struk PDF resmi. | Belum |
+| **Fase 11** | Portal Mandiri Pelanggan | Katalog ketersediaan unit real-time, buat booking online, daftar sewa milik sendiri, batalkan booking pending. | Belum |
+| **Fase 12** | Dashboard Multi-Role & Laporan | Widget ringkasan per role, laporan pendapatan harian/bulanan, filter rentang tanggal, ekspor PDF/Excel. | Belum |
+| **Fase 13** | Pengerasan & Pengujian Komprehensif | Audit keamanan (CSRF, mass assignment, otorisasi 403), data seeder realistis, Feature Test alur bisnis. | Belum |
+| **Fase 14** | Persiapan Deployment | Konfigurasi production `.env.example`, optimasi cache config/route/view, ekspor database `playrent.sql`, panduan hosting. | Belum |
+| **Fase 15** | Dokumentasi & Panduan UAS | Kerangka dokumen Word, daftar screenshot terstruktur per role, panduan pengujian dosen penguji. | Belum |
+
+---
+
+## 3. Log Riwayat Commit Git
+
+| Fase | Commit Hash | Pesan Commit | Tanggal |
+|:---|:---|:---|:---|
+| Baseline | `7d7c9e8` | `chore: initial fresh laravel 13 project skeleton` | 2026-11-30 |
+| Fase 1 | *(Akan dicatat)* | `docs: add erd, rbac matrix, routes spec, and progress tracker for phase 1` | 2026-11-30 |
