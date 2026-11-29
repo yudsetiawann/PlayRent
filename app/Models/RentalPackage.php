@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class RentalPackage extends Model
 {
@@ -34,6 +35,14 @@ class RentalPackage extends Model
         'hourly_overdue_penalty' => 'decimal:2',
         'is_active' => 'boolean',
     ];
+
+    /**
+     * Relasi ke seluruh transaksi rental yang memilih paket ini.
+     */
+    public function rentals(): HasMany
+    {
+        return $this->hasMany(Rental::class, 'package_id');
+    }
 
     /**
      * Format harga paket dalam mata uang Rupiah.

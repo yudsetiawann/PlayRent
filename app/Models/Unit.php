@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class Unit extends Model
@@ -34,6 +35,14 @@ class Unit extends Model
         'photo',
         'description',
     ];
+
+    /**
+     * Relasi ke transaksi rental yang menggunakan unit konsol ini.
+     */
+    public function rentals(): HasMany
+    {
+        return $this->hasMany(Rental::class);
+    }
 
     /**
      * Label teks status dalam Bahasa Indonesia.

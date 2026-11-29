@@ -7,6 +7,7 @@ use App\Http\Controllers\Master\RentalPackageController;
 use App\Http\Controllers\Master\UnitController;
 use App\Http\Controllers\Master\UnitStatusController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Rental\RentalController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,6 +33,9 @@ Route::middleware('auth')->group(function () {
 
         // Data Pelanggan (Admin: Full CRUD, Kasir: View, Create, Edit)
         Route::resource('customers', CustomerController::class);
+
+        // Transaksi Rental PlayStation (Bagian 1: Walk-in, Hitung Tarif, Bentrok Jadwal, Status Unit)
+        Route::resource('rentals', RentalController::class);
     });
 });
 
