@@ -1,0 +1,86 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Unit;
+use Illuminate\Database\Seeder;
+
+class UnitSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $units = [
+            [
+                'code' => 'PS5-01',
+                'name' => 'PlayStation 5 Disc Edition #1',
+                'type' => Unit::TYPE_PS5,
+                'serial_number' => 'CFI-1218A-001',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'Unit konsol PS5 Disc Edition dengan TV 4K HDR 55 inch dan 2 Controller DualSense.',
+            ],
+            [
+                'code' => 'PS5-02',
+                'name' => 'PlayStation 5 Disc Edition #2',
+                'type' => Unit::TYPE_PS5,
+                'serial_number' => 'CFI-1218A-002',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'Unit konsol PS5 Disc Edition ruang VIP dengan sofa empuk dan 2 Controller DualSense.',
+            ],
+            [
+                'code' => 'PS5-03',
+                'name' => 'PlayStation 5 Slim Edition #3',
+                'type' => Unit::TYPE_PS5,
+                'serial_number' => 'CFI-2000B-003',
+                'status' => Unit::STATUS_IN_USE,
+                'description' => 'Unit konsol PS5 Slim Digital dengan akun langganan PS Plus Deluxe aktif.',
+            ],
+            [
+                'code' => 'PS4-01',
+                'name' => 'PlayStation 4 Pro 1TB #1',
+                'type' => Unit::TYPE_PS4,
+                'serial_number' => 'CUH-7218B-011',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'PS4 Pro resolusi 4K dengan 2 controller DualShock 4 dan TV 43 inch.',
+            ],
+            [
+                'code' => 'PS4-02',
+                'name' => 'PlayStation 4 Slim 500GB #2',
+                'type' => Unit::TYPE_PS4,
+                'serial_number' => 'CUH-2218A-012',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'PS4 Slim hemat daya, paket populer untuk main game petualangan & sepak bola.',
+            ],
+            [
+                'code' => 'PS4-03',
+                'name' => 'PlayStation 4 Slim 1TB #3',
+                'type' => Unit::TYPE_PS4,
+                'serial_number' => 'CUH-2218B-013',
+                'status' => Unit::STATUS_MAINTENANCE,
+                'description' => 'Sedang dalam pembersihan kipas pendingin dan penggantian thermal paste berkala.',
+            ],
+            [
+                'code' => 'PS3-01',
+                'name' => 'PlayStation 3 Super Slim #1',
+                'type' => Unit::TYPE_PS3,
+                'serial_number' => 'CECH-4300C-021',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'PS3 Super Slim paket nostalgia game klasik PS3 lengkap dengan 2 controller.',
+            ],
+            [
+                'code' => 'PS3-02',
+                'name' => 'PlayStation 3 Super Slim #2',
+                'type' => Unit::TYPE_PS3,
+                'serial_number' => 'CECH-4300C-022',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'PS3 Super Slim stasiun 2 dengan koleksi game balap dan aksi terpopuler.',
+            ],
+        ];
+
+        foreach ($units as $unitData) {
+            Unit::firstOrCreate(['code' => $unitData['code']], $unitData);
+        }
+    }
+}

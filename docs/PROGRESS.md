@@ -11,7 +11,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | 1 | **Autentikasi & Akun** (Login, Register, Logout, Reset Pass, Profil) | [x] | [x] | [x] | [x] | N/A* | [x] | [x] | N/A* | N/A* | [x] | `Selesai` |
 | 2 | **Manajemen User** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 3 | **Manajemen Role & Permission** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
-| 4 | **Master Unit / Konsol PS** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 4 | **Master Unit / Konsol PS** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 5 | **Master Paket / Tarif Rental** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
 | 6 | **Master Game** *(Opsional - Siap Diaktifkan)* | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
 | 7 | **Data Pelanggan (Customer)** | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
@@ -39,7 +39,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | **Fase 2** | Fondasi Aplikasi & Setup Paket | Setup paket (Breeze/UI, Spatie Permission, PDF), layout utama, Tailwind, RoleSeeder, akun demo 3 role, timezone & locale. | **SELESAI** |
 | **Fase 3** | Autentikasi & Akun | Login, logout, registrasi pelanggan, reset password, edit profil & password, redirect sesuai role. | **SELESAI** |
 | **Fase 4** | Otorisasi RBAC (User & Role) | CRUD user, CRUD role, assign permission per role via UI, middleware role/permission, custom 403 page. | **SELESAI** |
-| **Fase 5** | Master Unit / Konsol PS | CRUD unit (kode, nama, tipe PS3/PS4/PS5, status, foto), validasi unik, filter, pencarian, paginasi. | Belum |
+| **Fase 5** | Master Unit / Konsol PS | CRUD unit (kode, nama, tipe PS3/PS4/PS5, status, foto), validasi unik, filter, pencarian, paginasi. | **SELESAI** |
 | **Fase 6** | Master Paket / Tarif Rental | CRUD paket (nama, durasi jam, tarif, denda keterlambatan per jam, tipe unit, status aktif). | Belum |
 | **Fase 7** | Data Pelanggan (Customer) | CRUD pelanggan (walk-in kasir + relasi otomatis ke akun user pelanggan online). | Belum |
 | **Fase 8** | Transaksi Rental (Bagian 1) | Walk-in kasir, booking awal, validasi pencegahan bentrok jadwal, perhitungan tarif dasar, update status unit. | Belum |

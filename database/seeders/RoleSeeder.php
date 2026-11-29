@@ -116,11 +116,8 @@ class RoleSeeder extends Seeder
             'dashboard.cashier',
         ]);
 
-        // Pelanggan: Katalog publik, booking mandiri, riwayat sewa sendiri, cetak struk sendiri
+        // Pelanggan: Booking mandiri, riwayat sewa sendiri, cetak struk sendiri
         $pelangganRole->syncPermissions([
-            'units.view',
-            'packages.view',
-            'games.view',
             'rentals.view',
             'rentals.create',
             'rentals.cancel',
