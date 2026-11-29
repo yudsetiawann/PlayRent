@@ -61,3 +61,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 1 | `bd43737` | `docs: add erd, rbac matrix, routes spec, and progress tracker for phase 1` | 2026-11-30 |
 | Fase 2 | `99dc189` | `feat(foundation): setup breeze blade, spatie permission, dompdf, role seeder with 3 demo accounts, and app layout` | 2026-11-30 |
 | Fase 3 | `8858078` | `feat(auth): complete authentication flow, indonesian views, customer registration with auto-profile, and security tests` | 2026-11-30 |
+| Fase 4 | `7497593` | `feat(rbac): implement full user management, dynamic role and permission management via web ui, route protection, and security tests` | 2026-11-30 |
