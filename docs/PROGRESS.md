@@ -58,4 +58,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase | Commit Hash | Pesan Commit | Tanggal |
 |:---|:---|:---|:---|
 | Baseline | `7d7c9e8` | `chore: initial fresh laravel 13 project skeleton` | 2026-11-30 |
-| Fase 1 | *(Akan dicatat)* | `docs: add erd, rbac matrix, routes spec, and progress tracker for phase 1` | 2026-11-30 |
+| Fase 1 | `bd43737` | `docs: add erd, rbac matrix, routes spec, and progress tracker for phase 1` | 2026-11-30 |
