@@ -63,3 +63,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 3 | `8858078` | `feat(auth): complete authentication flow, indonesian views, customer registration with auto-profile, and security tests` | 2026-11-30 |
 | Fase 4 | `7497593` | `feat(rbac): implement full user management, dynamic role and permission management via web ui, route protection, and security tests` | 2026-11-30 |
 | Fase 5 | `0883dd7` | `feat(units): implement master playstation units with full crud, photo uploads, quick status updates, layered authorization, and tests` | 2026-11-30 |
+| Fase 6 | `362113f` | `feat(packages): implement master rental packages with full crud, hourly rates, overdue penalty, rbac authorization, and tests` | 2026-11-30 |
