@@ -16,14 +16,14 @@
         <h1 class="text-4xl font-extrabold text-slate-900 mb-2">404</h1>
         <h2 class="text-xl font-bold text-slate-800 mb-3">Halaman Tidak Ditemukan</h2>
         <p class="text-sm text-slate-600 mb-6 leading-relaxed">
-            Halaman atau data yang Anda cari tidak tersedia, telah dihapus, atau tautan yang dimasukkan keliru.
+            Halaman atau data transaksi rental yang Anda tuju tidak ditemukan atau telah dipindahkan.
         </p>
         <div class="space-y-2">
-            <a href="{{ url('/dashboard') }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg shadow-sm transition">
-                Kembali ke Dashboard
-            </a>
-            <a href="{{ url('/') }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm rounded-lg transition">
+            <a href="{{ url('/') }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg shadow-sm transition">
                 Kembali ke Beranda
+            </a>
+            <a href="{{ url()->previous() }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm rounded-lg transition">
+                Kembali ke Halaman Sebelumnya
             </a>
         </div>
     </div>

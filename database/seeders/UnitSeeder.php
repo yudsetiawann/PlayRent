@@ -38,6 +38,14 @@ class UnitSeeder extends Seeder
                 'description' => 'Unit konsol PS5 Slim Digital dengan akun langganan PS Plus Deluxe aktif.',
             ],
             [
+                'code' => 'PS5-04',
+                'name' => 'PlayStation 5 Pro VIP Room #4',
+                'type' => Unit::TYPE_PS5,
+                'serial_number' => 'CFI-7000B-004',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'Unit konsol PlayStation 5 Pro tercanggih dengan grafis ray-tracing mutakhir di ruang VIP.',
+            ],
+            [
                 'code' => 'PS4-01',
                 'name' => 'PlayStation 4 Pro 1TB #1',
                 'type' => Unit::TYPE_PS4,
@@ -60,6 +68,14 @@ class UnitSeeder extends Seeder
                 'serial_number' => 'CUH-2218B-013',
                 'status' => Unit::STATUS_MAINTENANCE,
                 'description' => 'Sedang dalam pembersihan kipas pendingin dan penggantian thermal paste berkala.',
+            ],
+            [
+                'code' => 'PS4-04',
+                'name' => 'PlayStation 4 Pro 1TB #4',
+                'type' => Unit::TYPE_PS4,
+                'serial_number' => 'CUH-7218B-014',
+                'status' => Unit::STATUS_AVAILABLE,
+                'description' => 'PS4 Pro stasiun reguler ke-4 dengan koleksi game multiplayer lengkap.',
             ],
             [
                 'code' => 'PS3-01',

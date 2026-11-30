@@ -264,10 +264,33 @@ class PaymentAndReceiptTest extends TestCase
         $response->assertHeader('Content-Type', 'application/pdf');
 
         // Pelanggan diblokir (403) jika mencoba melihat struk milik pelanggan lain
-        $otherPayment = Payment::where('id', '!=', $myPayment->id)->first();
-        if ($otherPayment) {
-            $otherResponse = $this->actingAs($customerUser)->get(route('payments.receipt', $otherPayment));
-            $otherResponse->assertStatus(403);
-        }
+        $otherCustomer = Customer::where('id', '!=', $customerProfile->id)->first() ?? Customer::create([
+            'code' => Customer::generateCode(),
+            'name' => 'Orang Lain',
+            'phone' => '089999999999',
+            'identity_type' => 'ktp',
+        ]);
+        $otherRental = Rental::create([
+            'rental_code' => Rental::generateCode(),
+            'customer_id' => $otherCustomer->id,
+            'unit_id' => Unit::first()->id,
+            'package_id' => RentalPackage::first()->id,
+            'start_time' => now(),
+            'planned_end_time' => now()->addHour(),
+            'total_amount' => 25000,
+            'status' => Rental::STATUS_COMPLETED,
+            'payment_status' => Rental::PAYMENT_PAID,
+        ]);
+        $otherPayment = Payment::create([
+            'payment_code' => Payment::generateCode(),
+            'rental_id' => $otherRental->id,
+            'cashier_id' => $this->kasir->id,
+            'amount' => 25000,
+            'payment_method' => 'cash',
+            'payment_date' => now(),
+        ]);
+
+        $otherResponse = $this->actingAs($customerUser)->get(route('payments.receipt', $otherPayment));
+        $otherResponse->assertStatus(403);
     }
 }

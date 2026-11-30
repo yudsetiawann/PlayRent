@@ -16,43 +16,50 @@ class PaymentSeeder extends Seeder
     {
         $cashier = User::where('email', 'kasir@playrent.test')->first() ?? User::first();
 
-        // 1. Pembayaran untuk rental aktif yang lunas
-        $activeRental = Rental::where('status', Rental::STATUS_IN_PROGRESS)->first();
-        if ($activeRental) {
-            $existing = Payment::where('rental_id', $activeRental->id)->first();
-            if (! $existing) {
-                Payment::create([
-                    'payment_code' => Payment::generateCode(),
-                    'rental_id' => $activeRental->id,
-                    'cashier_id' => $cashier?->id,
-                    'amount' => $activeRental->total_amount,
-                    'cash_tendered' => $activeRental->total_amount + 10000,
-                    'cash_change' => 10000,
-                    'payment_method' => Payment::METHOD_CASH,
-                    'payment_date' => $activeRental->start_time,
-                    'notes' => 'Pembayaran lunas tunai di awal sewa.',
-                ]);
-            }
-        }
+        // Cari seluruh rental yang berstatus lunas namun belum memiliki record payment
+        $paidRentals = Rental::where('payment_status', Rental::PAYMENT_PAID)
+            ->whereDoesntHave('payments')
+            ->get();
 
-        // 2. Pembayaran untuk rental selesai kemarin via Transfer/QRIS
-        $completedRental = Rental::where('status', Rental::STATUS_COMPLETED)->first();
-        if ($completedRental) {
-            $existing = Payment::where('rental_id', $completedRental->id)->first();
-            if (! $existing) {
-                Payment::create([
-                    'payment_code' => Payment::generateCode(),
-                    'rental_id' => $completedRental->id,
-                    'cashier_id' => $cashier?->id,
-                    'amount' => $completedRental->total_amount,
-                    'cash_tendered' => null,
-                    'cash_change' => 0,
-                    'payment_method' => Payment::METHOD_QRIS,
-                    'payment_date' => $completedRental->start_time,
-                    'reference_number' => 'QRIS-BCA-20261129-99412',
-                    'notes' => 'Pembayaran via QRIS BCA di kasir.',
-                ]);
+        $methods = [
+            Payment::METHOD_CASH,
+            Payment::METHOD_TRANSFER,
+            Payment::METHOD_QRIS,
+        ];
+
+        foreach ($paidRentals as $index => $rental) {
+            $method = $methods[$index % count($methods)];
+            $code = 'PAY-'.($rental->start_time ? $rental->start_time->format('Ymd') : date('Ymd')).'-'.str_pad((string) ($index + 1), 4, '0', STR_PAD_LEFT);
+
+            $cashTendered = null;
+            $cashChange = 0.00;
+
+            if ($method === Payment::METHOD_CASH) {
+                $cashTendered = ceil($rental->total_amount / 10000) * 10000;
+                if ($cashTendered < $rental->total_amount) {
+                    $cashTendered += 10000;
+                }
+                $cashChange = $cashTendered - $rental->total_amount;
             }
+
+            $refNumber = match ($method) {
+                Payment::METHOD_TRANSFER => 'TRF-BCA-'.rand(100000, 999999),
+                Payment::METHOD_QRIS => 'QRIS-GOPAY-'.rand(100000, 999999),
+                default => null,
+            };
+
+            Payment::create([
+                'payment_code' => $code,
+                'rental_id' => $rental->id,
+                'cashier_id' => $cashier?->id,
+                'amount' => $rental->total_amount,
+                'cash_tendered' => $cashTendered,
+                'cash_change' => $cashChange,
+                'payment_method' => $method,
+                'payment_date' => $rental->start_time ?: now(),
+                'reference_number' => $refNumber,
+                'notes' => 'Pembayaran lunas terverifikasi via kasir outlet.',
+            ]);
         }
     }
 }

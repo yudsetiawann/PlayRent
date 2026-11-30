@@ -25,6 +25,7 @@ class RentalPackage extends Model
         'duration_hours',
         'price',
         'hourly_overdue_penalty',
+        'overdue_penalty_per_hour',
         'description',
         'is_active',
     ];
@@ -58,6 +59,22 @@ class RentalPackage extends Model
     public function getFormattedPenaltyAttribute(): string
     {
         return 'Rp '.number_format((float) $this->hourly_overdue_penalty, 0, ',', '.');
+    }
+
+    /**
+     * Alias getter untuk overdue_penalty_per_hour.
+     */
+    public function getOverduePenaltyPerHourAttribute(): float
+    {
+        return (float) ($this->attributes['hourly_overdue_penalty'] ?? 0);
+    }
+
+    /**
+     * Alias setter untuk overdue_penalty_per_hour memetakan ke hourly_overdue_penalty.
+     */
+    public function setOverduePenaltyPerHourAttribute($value): void
+    {
+        $this->attributes['hourly_overdue_penalty'] = $value;
     }
 
     /**

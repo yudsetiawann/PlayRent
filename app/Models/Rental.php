@@ -49,6 +49,7 @@ class Rental extends Model
         'additional_fee',
         'overdue_minutes',
         'penalty_fee',
+        'penalty_amount',
         'discount',
         'total_amount',
         'status',
@@ -248,7 +249,39 @@ class Rental extends Model
      */
     public function getFormattedPenaltyFeeAttribute(): string
     {
-        return 'Rp '.number_format((float) $this->penalty_fee, 0, ',', '.');
+        return 'Rp '.number_format((float) ($this->attributes['penalty_fee'] ?? 0), 0, ',', '.');
+    }
+
+    /**
+     * Alias getter untuk penalty_amount.
+     */
+    public function getPenaltyAmountAttribute(): float
+    {
+        return (float) ($this->attributes['penalty_fee'] ?? 0);
+    }
+
+    /**
+     * Alias setter untuk penalty_amount memetakan ke penalty_fee.
+     */
+    public function setPenaltyAmountAttribute($value): void
+    {
+        $this->attributes['penalty_fee'] = $value;
+    }
+
+    /**
+     * Alias getter untuk formatted_penalty.
+     */
+    public function getFormattedPenaltyAttribute(): string
+    {
+        return $this->formatted_penalty_fee;
+    }
+
+    /**
+     * Waktu mulai aktual sesi bermain.
+     */
+    public function getActualStartTimeAttribute()
+    {
+        return $this->status === self::STATUS_BOOKED ? null : $this->start_time;
     }
 
     /**
