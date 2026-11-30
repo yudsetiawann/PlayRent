@@ -29,4 +29,24 @@ class ProfileUpdateRequest extends FormRequest
             ],
         ];
     }
+
+    /**
+     * Pesan validasi kustom dalam Bahasa Indonesia.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Nama lengkap pengguna wajib diisi.',
+            'name.string' => 'Nama lengkap harus berupa teks yang valid.',
+            'name.max' => 'Nama lengkap tidak boleh lebih dari 255 karakter.',
+            'phone.string' => 'Nomor WhatsApp / telepon harus berupa teks yang valid.',
+            'phone.max' => 'Nomor WhatsApp / telepon tidak boleh lebih dari 20 karakter.',
+            'email.required' => 'Alamat email pengguna wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'email.max' => 'Alamat email tidak boleh lebih dari 255 karakter.',
+            'email.unique' => 'Alamat email ini sudah terdaftar untuk pengguna lain.',
+        ];
+    }
 }
