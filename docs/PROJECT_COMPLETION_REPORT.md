@@ -56,7 +56,7 @@
 ### Fase 1 — Perencanaan Arsitektur, Desain Database & Matriks Fitur
 * **Deskripsi:** Menyusun dokumen cetak biru (*blueprint*) dan desain sistem secara formal sebelum coding.
 * **Pekerjaan yang Dilakukan:**
-  - **Desain Skema Database (`docs/DATABASE_ERD.md`):** Merancang 6 tabel terelasi penuh: `users`, `customers`, `playstation_units`, `rental_packages`, `rentals`, dan `payments`. Dilengkapi foreign keys, indexing, dan aturan *on delete restrict*.
+  - **Desain Skema Database (`docs/DATABASE_ERD.md`):** Merancang 6 tabel terelasi penuh: `users`, `customers`, `units`, `rental_packages`, `rentals`, dan `payments`. Dilengkapi foreign keys, indexing, dan aturan *on delete restrict*.
   - **Matriks Hak Akses RBAC (`docs/RBAC_MATRIX.md`):** Mendefinisikan hak akses matriks granular untuk Admin, Kasir, dan Pelanggan.
   - **Spesifikasi Routing & Arsitektur (`docs/ARCHITECTURE_ROUTES.md`):** Memetakan seluruh endpoint rute HTTP, penamaan rute, middleware pelindung, dan controller.
   - **Matriks Kelengkapan Fitur (`docs/PROGRESS.md`):** Membuat tabel pelacak kelengkapan CRUD, validasi, otorisasi, pencarian, paginasi, dan testing.
@@ -84,7 +84,7 @@
   - Menyesuaikan tampilan login, registrasi, lupa password, dan reset password dalam Bahasa Indonesia yang bersih.
   - Mengimplementasikan fitur registrasi mandiri pelanggan: Setiap user yang mendaftar secara otomatis diberikan role `pelanggan` dan dibuatkan entitas profil pelanggan pada tabel `customers`.
   - Mengimplementasikan manajemen profil pengguna (edit nama, nomor telepon, alamat, dan ganti password terenkripsi bcrypt).
-  - Mengimplementasikan logika *dynamic redirection*: Login langsung mengarahkan user ke dashboard sesuai rolenya (`/admin/dashboard`, `/cashier/dashboard`, atau `/customer/dashboard`).
+  - Mengimplementasikan logika *dynamic redirection*: Login langsung mengarahkan user ke rute `/dashboard` terpadu yang secara otomatis menyajikan tampilan sesuai rolenya (`dashboard.admin`, `dashboard.cashier`, atau `dashboard.customer`).
 * **Komitmen Git:** `8858078`
 
 ---
@@ -103,7 +103,7 @@
 ### Fase 5 — Master Unit Konsol PlayStation
 * **Deskripsi:** Membangun modul manajemen inventaris perangkat konsol game PlayStation.
 * **Pekerjaan yang Dilakukan:**
-  - **CRUD Master Unit (`PlaystationUnitController`):** Tambah konsol baru, daftar konsol dengan filter tipe (`PS3`, `PS4`, `PS5`) dan status ketersediaan, edit data, dan hapus unit.
+  - **CRUD Master Unit (`UnitController`):** Tambah konsol baru, daftar konsol dengan filter tipe (`PS3`, `PS4`, `PS5`) dan status ketersediaan, edit data, dan hapus unit.
   - Validasi ketat via `StorePlaystationUnitRequest` & `UpdatePlaystationUnitRequest` (kode unit unik, nomor seri unik).
   - Fitur unggah foto konsol ke storage publik (`storage/app/public/units`).
   - Fitur aksi cepat: Tombol toggle status perawatan (*Maintenance Mode*) tanpa harus membuka form edit.
@@ -262,12 +262,13 @@
 | 7 | **Transaksi Rental (Walk-in)** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | **SELESAI** |
 | 8 | **Operasional Rental & Denda** | [x] | [x] | [x] | [x] | N/A* | [x] | [x] | [x] | [x] | [x] | **SELESAI** |
 | 9 | **Pembayaran & Struk PDF** | [x] | [x] | [x] | N/A* | N/A* | [x] | [x] | [x] | [x] | [x] | **SELESAI** |
-| 10 | **Portal Mandiri Pelanggan** | [x] | [x] | [x] | N/A* | [x] | [x] | [x] | [x] | [x] | [x] | **SELESAI** |
+| 10 | **Portal Mandiri Pelanggan** | [x] | [x] | [x] | N/A* | [x]** | [x] | [x] | [x] | [x] | [x] | **SELESAI** |
 | 11 | **Dashboard Multi-Role** | N/A* | [x] | N/A* | N/A* | N/A* | N/A* | [x] | N/A | N/A | [x] | **SELESAI** |
 | 12 | **Laporan Finansial & Ekspor** | N/A* | [x] | [x] | N/A* | N/A* | [x] | [x] | [x] | [x] | [x] | **SELESAI** |
 
 *\*Catatan Kebijakan Audit Trail:*
-* *Delete pada Rental ditiadakan, digantikan oleh mekanisme status `cancelled` untuk menjaga integritas pembukuan.*
+* *Pada antarmuka operasional kasir, pembatalan sewa dilakukan via mekanisme status `cancelled`, sedangkan penghapusan permanen transaksi sewa dibatasi secara ketat hanya untuk Administrator dengan hak akses khusus.*
+* *\*\*Pada Portal Mandiri Pelanggan, kolom aksi delete diimplementasikan secara terisolasi sebagai fitur pembatalan reservasi mandiri (`cancelled`) sebelum jam main dimulai.*
 * *Update/Delete pada Pembayaran yang telah lunas ditiadakan demi kepatuhan audit keuangan (financial audit trail).*
 
 ---
@@ -275,11 +276,11 @@
 ## 5. Indikator Kunci Kualitas Perangkat Lunak
 
 ### A. Pengujian Otomatis (Automated Testing)
-Seluruh fungsionalitas dan skenario kasus batas (*edge cases*) telah diuji secara menyeluruh menggunakan PHPUnit/Pest:
-* **Total Feature & Security Tests:** **149 pengujian**
-* **Total Assertions:** **521 assertions**
+Seluruh fungsionalitas dan skenario kasus batas (*edge cases*) telah diuji secara menyeluruh menggunakan framework resmi PHPUnit:
+* **Total Feature & Security Tests:** **162 pengujian**
+* **Total Assertions:** **561 assertions**
 * **Tingkat Kelulusan:** **100% PASS (0 Failure, 0 Error)**
-* **Waktu Eksekusi:** $\approx 13 - 14$ detik
+* **Waktu Eksekusi:** $\approx 14 - 15$ detik
 
 ### B. Keamanan & Kepatuhan Standar
 1. **Perlindungan Terhadap SQL Injection:** Seluruh query database menggunakan Laravel Eloquent ORM dengan *PDO Parameter Binding*.
@@ -312,10 +313,10 @@ Seluruh dokumen proyek tersedia di dalam direktori `docs/` dan basis data pada d
 
 | Role Pengguna | Alamat Email | Password Default | Halaman Redirect Utama |
 |:---|:---|:---|:---|
-| **Administrator** | `admin@playrent.test` | `password` | `http://127.0.0.1:8000/admin/dashboard` |
-| **Kasir** | `kasir@playrent.test` | `password` | `http://127.0.0.1:8000/cashier/dashboard` |
-| **Pelanggan Utama** | `pelanggan@playrent.test`| `password` | `http://127.0.0.1:8000/customer/dashboard` |
-| **Pelanggan Pembanding** | `budi@gmail.com` | `password` | `http://127.0.0.1:8000/customer/dashboard` |
+| **Administrator** | `admin@playrent.test` | `password` | `https://playrent.example.com/dashboard` *(Lokal: `/dashboard`)* |
+| **Kasir** | `kasir@playrent.test` | `password` | `https://playrent.example.com/dashboard` *(Lokal: `/dashboard`)* |
+| **Pelanggan Utama** | `pelanggan@playrent.test`| `password` | `https://playrent.example.com/dashboard` *(Lokal: `/dashboard`)* |
+| **Pelanggan Pembanding** | `budi@gmail.com` | `password` | `https://playrent.example.com/dashboard` *(Lokal: `/dashboard`)* |
 
 ---
 *Laporan ini menandai penyelesaian menyeluruh seluruh tahapan pengembangan sistem informasi PlayRent dengan standar mutu profesional dan integritas akademik tertinggi.*

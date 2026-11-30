@@ -108,7 +108,7 @@ app/
 ### 2.3. Rute Khusus Portal Pelanggan (Role: Pelanggan)
 | Method | URI | Route Name | Action Controller | Middleware / Permission | Deskripsi |
 |:---|:---|:---|:---|:---|:---|
-| `GET` | `/pelanggan/dashboard` | `customer.dashboard` | `DashboardController@customer` | `auth, role:pelanggan` | Dashboard pelanggan |
+| `GET` | `/dashboard` | `dashboard` | `DashboardController@index` | `auth, verified` | Dashboard pelanggan (metrik & riwayat sewa aktif) |
 | `GET` | `/pelanggan/booking/baru` | `customer.bookings.create` | `CustomerBookingController@create` | `auth, role:pelanggan` | Form pemesanan booking online |
 | `POST` | `/pelanggan/booking` | `customer.bookings.store` | `CustomerBookingController@store` | `auth, role:pelanggan` | Simpan booking mandiri |
 | `GET` | `/pelanggan/riwayat-sewa` | `customer.bookings.index` | `CustomerBookingController@index` | `auth, role:pelanggan` | Daftar riwayat sewa milik sendiri |
@@ -119,7 +119,7 @@ app/
 ### 2.4. Rute Operasional Kasir & Admin (Role: Admin & Kasir)
 | Method | URI | Route Name | Action Controller | Middleware / Permission | Deskripsi |
 |:---|:---|:---|:---|:---|:---|
-| `GET` | `/kasir/dashboard` | `cashier.dashboard` | `DashboardController@cashier` | `auth, role:kasir` | Dashboard staf kasir |
+| `GET` | `/dashboard` | `dashboard` | `DashboardController@index` | `auth, verified` | Dashboard operasional kasir |
 | `RESOURCE` | `/customers` | `customers.*` | `Master\CustomerController` | `auth, permission:customers.view` | CRUD data pelanggan (daftar, tambah, edit, detail) |
 | `GET` | `/units` | `units.index` | `Master\UnitController@index` | `auth, permission:units.view` | Daftar unit konsol |
 | `GET` | `/units/{unit}` | `units.show` | `Master\UnitController@show` | `auth, permission:units.view` | Detail unit konsol |
@@ -141,7 +141,7 @@ app/
 ### 2.5. Rute Khusus Administrator (Role: Admin)
 | Method | URI | Route Name | Action Controller | Middleware / Permission | Deskripsi |
 |:---|:---|:---|:---|:---|:---|
-| `GET` | `/admin/dashboard` | `admin.dashboard` | `DashboardController@admin` | `auth, role:admin` | Dashboard analitik manajerial |
+| `GET` | `/dashboard` | `dashboard` | `DashboardController@index` | `auth, verified` | Dashboard analitik manajerial admin |
 | `RESOURCE` | `/admin/users` | `admin.users.*` | `Admin\UserController` | `auth, permission:users.view` | CRUD manajemen user & staf |
 | `RESOURCE` | `/admin/roles` | `admin.roles.*` | `Admin\RoleController` | `auth, permission:roles.view` | CRUD data peran pengguna |
 | `GET` | `/admin/roles/{role}/permissions` | `admin.roles.permissions.edit` | `Admin\RolePermissionController@edit` | `auth, permission:permissions.manage` | Antarmuka checklist hak akses per role |

@@ -17,9 +17,6 @@ erDiagram
     RENTAL_PACKAGES ||--o{ RENTALS : "menggunakan tarif"
     
     RENTALS ||--o{ PAYMENTS : "dibayar melalui"
-    
-    UNITS ||--o{ GAME_UNIT : "memiliki game"
-    GAMES ||--o{ GAME_UNIT : "terpasang di"
 
     USERS {
         bigint id PK
@@ -70,27 +67,6 @@ erDiagram
         decimal hourly_overdue_penalty "Denda per jam"
         text description "nullable"
         boolean is_active
-        datetime created_at
-        datetime updated_at
-    }
-
-    GAMES {
-        bigint id PK
-        string title
-        string genre
-        string console_type "PS3, PS4, PS5, all"
-        string publisher "nullable"
-        int release_year "nullable"
-        string cover_image "nullable"
-        boolean is_active
-        datetime created_at
-        datetime updated_at
-    }
-
-    GAME_UNIT {
-        bigint id PK
-        bigint game_id FK
-        bigint unit_id FK
         datetime created_at
         datetime updated_at
     }
@@ -196,12 +172,7 @@ Menyimpan paket durasi dan tarif sewa.
 * `is_active`: BOOLEAN NOT NULL DEFAULT 1
 * `created_at`, `updated_at`: TIMESTAMP NULLABLE
 
-### 2.6. Tabel `games` & `game_unit` (Opsional Master Game)
-Disediakan agar jika modul game diaktifkan, relasi many-to-many ke unit siap digunakan.
-* `games`: `id`, `title`, `genre`, `console_type`, `publisher`, `release_year`, `cover_image`, `is_active`, timestamps.
-* `game_unit`: `id`, `game_id` (FK `games` ON DELETE CASCADE), `unit_id` (FK `units` ON DELETE CASCADE), timestamps.
-
-### 2.7. Tabel `rentals`
+### 2.6. Tabel `rentals`
 Menyimpan transaksi operasional rental dan booking.
 * `id`: BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY
 * `rental_code`: VARCHAR(50) NOT NULL UNIQUE (Format: `TRX-YYYYMMDD-0001`)
@@ -226,7 +197,7 @@ Menyimpan transaksi operasional rental dan booking.
 * `notes`: TEXT NULLABLE
 * `created_at`, `updated_at`: TIMESTAMP NULLABLE
 
-### 2.8. Tabel `payments`
+### 2.7. Tabel `payments`
 Menyimpan riwayat transaksi pembayaran kasir.
 * `id`: BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY
 * `payment_code`: VARCHAR(50) NOT NULL UNIQUE (Format: `PAY-YYYYMMDD-0001`)

@@ -11,7 +11,7 @@ Pastikan server atau komputer lokal telah memenuhi spesifikasi berikut:
 | Komponen | Persyaratan Minimum | Rekomendasi |
 |:---|:---|:---|
 | **Sistem Operasi** | Windows 10/11, macOS, atau Linux Ubuntu 22.04/24.04 LTS | Ubuntu 24.04 LTS |
-| **PHP Runtime** | PHP >= 8.2 | **PHP 8.4** |
+| **PHP Runtime** | PHP >= 8.3 | **PHP 8.3 / 8.4** |
 | **Ekstensi PHP Wajib** | `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath`, `fileinfo`, `gd`, `curl` | Seluruh ekstensi aktif |
 | **Database Server** | MySQL >= 8.0 atau MariaDB >= 10.6 | **MySQL 8.0+** |
 | **Web Server** | Apache 2.4+ (dengan `mod_rewrite`) atau Nginx 1.20+ | Nginx 1.24+ |

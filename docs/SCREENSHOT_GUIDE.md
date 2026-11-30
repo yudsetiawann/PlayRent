@@ -153,7 +153,7 @@ Dokumen ini memandu mahasiswa dalam mengambil tangkapan layar (*screenshot*) apl
 * **Keterangan Laporan:** *Formulir pemesanan sewa mandiri pelanggan dengan verifikasi otomatis ketersediaan jadwal.*
 
 ### Gambar 4.23: Halaman Rincian Booking Pelanggan & Petunjuk Kedatangan
-* **URL:** `http://localhost:8000/pelanggan/booking/saya/4`
+* **URL:** `http://localhost:8000/pelanggan/booking/4`
 * **Elemen Kunci:** Kotak instruksi kedatangan (minimal 10 menit sebelum jam main), kode booking, rincian konsol & jadwal, tabel riwayat pembayaran kasir, dan tombol "Batalkan Booking".
 * **Keterangan Laporan:** *Rincian reservasi pelanggan dilengkapi informasi waktu mulai dan tombol pembatalan mandiri.*
 
@@ -163,7 +163,7 @@ Dokumen ini memandu mahasiswa dalam mengambil tangkapan layar (*screenshot*) apl
 * **Keterangan Laporan:** *Fitur pembatalan reservasi mandiri pelanggan yang secara otomatis mengembalikan unit konsol menjadi 'available'.*
 
 ### Gambar 4.25: Riwayat Sewa Saya (Data Isolation)
-* **URL:** `http://localhost:8000/pelanggan/booking/saya`
+* **URL:** `http://localhost:8000/pelanggan/riwayat-sewa`
 * **Elemen Kunci:** 4 kartu metrik riwayat pribadi, kolom pencarian kode rental/nama konsol, filter status sewa, tabel riwayat yang HANYA menampilkan transaksi milik user bersangkutan (tidak ada data orang lain), dan tautan unduh struk PDF pribadi.
 * **Keterangan Laporan:** *Halaman riwayat penyewaan pelanggan dengan penerapan isolasi data (*data isolation*) yang ketat.*
 

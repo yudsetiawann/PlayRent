@@ -9,10 +9,10 @@ Gunakan akun pra-konfigurasi berikut untuk mendemonstrasikan variasi hak akses (
 
 | Role | Email | Password | Hak Akses Utama | URL Redirect Awal |
 |:---|:---|:---|:---|:---|
-| **Administrator** | `admin@playrent.test` | `password` | Kendali Penuh, Manajemen User & RBAC, Master Data, Analitik Pendapatan, Ekspor Laporan Finansial (PDF & Excel). | `/admin/dashboard` |
-| **Kasir** | `kasir@playrent.test` | `password` | Operasional Meja Kasir, Rental Walk-in, Mulai/Selesai/Perpanjang Rental, Perhitungan Denda, Pembayaran & Cetak Struk PDF Thermal 80mm. | `/cashier/dashboard` |
-| **Pelanggan** | `pelanggan@playrent.test` | `password` | Akses Portal Mandiri, Booking Unit Online, Riwayat Rental Pribadi (Isolasi Data), Batalkan Booking. | `/customer/dashboard` |
-| **Pelanggan 2** | `budi@gmail.com` | `password` | Akun pembanding untuk menguji isolasi data antar pelanggan. | `/customer/dashboard` |
+| **Administrator** | `admin@playrent.test` | `password` | Kendali Penuh, Manajemen User & RBAC, Master Data, Analitik Pendapatan, Ekspor Laporan Finansial (PDF & Excel). | `/dashboard` |
+| **Kasir** | `kasir@playrent.test` | `password` | Operasional Meja Kasir, Rental Walk-in, Mulai/Selesai/Perpanjang Rental, Perhitungan Denda, Pembayaran & Cetak Struk PDF Thermal 80mm. | `/dashboard` |
+| **Pelanggan** | `pelanggan@playrent.test` | `password` | Akses Portal Mandiri, Booking Unit Online, Riwayat Rental Pribadi (Isolasi Data), Batalkan Booking. | `/dashboard` |
+| **Pelanggan 2** | `budi@gmail.com` | `password` | Akun pembanding untuk menguji isolasi data antar pelanggan. | `/dashboard` |
 
 > [!TIP]
 > **Rekomendasi Browser Saat Sidang:**
@@ -34,7 +34,7 @@ Alur demo di bawah ini dirancang terstruktur sesuai siklus hidup rental PlayStat
 * **Tujuan:** Menunjukkan bahwa sistem memiliki landing page informatif dan katalog konsol yang dapat diakses publik tanpa login.
 * **Aktor:** Tamu / Pengunjung Publik (Guest).
 * **Langkah Demonstrasi:**
-  1. Buka browser pada URL: `http://127.0.0.1:8000/`.
+  1. Buka browser pada URL aplikasi (contoh lokal: `http://localhost:8000/` atau hosting: `https://playrent.example.com/`).
   2. Arahkan kursor ke menu **Katalog Unit** (`/catalog/units`).
   3. Tunjukkan filter unit berdasarkan tipe konsol (`PS5`, `PS4`, `PS3`) dan status ketersediaan (*Tersedia*, *Sedang Digunakan*, *Dalam Perawatan*).
   4. Tunjukkan menu **Daftar Paket** (`/catalog/packages`) yang memuat tarif per jam dan ketentuan denda keterlambatan.
@@ -65,7 +65,7 @@ Alur demo di bawah ini dirancang terstruktur sesuai siklus hidup rental PlayStat
 * **Tujuan:** Menunjukkan alur operasional walk-in kasir, aktivasi sesi sewa, perpanjangan durasi, serta penghitungan denda otomatis.
 * **Aktor:** Kasir (`kasir@playrent.test`).
 * **Langkah Demonstrasi:**
-  1. Buka jendela browser kasir dan akses `/cashier/dashboard`.
+  1. Buka jendela browser kasir dan akses `/dashboard`.
   2. Buka menu **Daftar Transaksi Rental** (`/rentals`).
   3. Temukan transaksi sewa yang baru saja dibooking pelanggan (atau buat sewa walk-in via tombol *"Rental Baru (Walk-in)"*).
   4. Buka halaman **Detail Transaksi** (`/rentals/{id}`).
@@ -103,7 +103,7 @@ Alur demo di bawah ini dirancang terstruktur sesuai siklus hidup rental PlayStat
 * **Tujuan:** Menunjukkan dashboard eksekutif bisnis, metrik finansial, dan kapabilitas ekspor laporan untuk keperluan pembukuan pemilik rental.
 * **Aktor:** Administrator (`admin@playrent.test`).
 * **Langkah Demonstrasi:**
-  1. Login ke `/admin/dashboard`.
+  1. Login dan masuk ke `/dashboard`.
   2. Jelaskan widget ringkasan bisnis:
      - Total Omzet Keseluruhan & Omzet Hari Ini.
      - Unit Konsol Paling Populer disewa.
@@ -124,10 +124,10 @@ Alur demo di bawah ini dirancang terstruktur sesuai siklus hidup rental PlayStat
 * **Aktor:** Kasir & Pelanggan.
 * **Langkah Demonstrasi:**
   1. Dalam sesi login **Pelanggan**, coba akses langsung URL admin via address bar:
-     - Akses: `http://127.0.0.1:8000/admin/users` atau `http://127.0.0.1:8000/admin/reports`.
+     - Akses: `/admin/users` atau `/admin/reports` (misal: `https://playrent.example.com/admin/users`).
      - Tunjukkan halaman **HTTP 403 Forbidden** kustom bernuansa PlayRent dengan tombol kembali.
   2. Dalam sesi login **Pelanggan**, coba manipulasi ID riwayat rental milik pengguna lain:
-     - Akses: `http://127.0.0.1:8000/customer/rentals/1` (dimana ID 1 milik pelanggan lain).
+     - Akses: `/pelanggan/riwayat-sewa/1` (dimana ID 1 milik pelanggan lain).
      - Tunjukkan bahwa sistem memblokir dengan **HTTP 403 Forbidden** (*Data Isolation Policy*).
   3. Dalam sesi login **Kasir**, coba akses menu ekspor laporan finansial:
      - Sistem langsung menolak karena permission `reports.view` hanya diberikan untuk Administrator.
@@ -195,7 +195,7 @@ Berikut adalah ringkasan pertanyaan teknis yang paling sering diajukan dosen pen
 
 ### Q5: *"Apakah sistem ini sudah diuji secara otomatis (Automated Testing)?"*
 * **Jawaban:**
-  Ya, sistem telah dilengkapi dengan **149 Automated Feature Tests** (521 assertions) menggunakan PHPUnit/Pest. Seluruh skenario telah teruji hijau (100% PASS), mencakup:
+  Ya, sistem telah dilengkapi dengan **162 Automated Feature Tests** (561 assertions) menggunakan framework resmi PHPUnit. Seluruh skenario telah teruji hijau (100% PASS), mencakup:
   - Alur autentikasi dan pendaftaran mandiri.
   - CRUD seluruh master data (Unit, Paket, Pelanggan, User).
   - Validasi pencegahan tabrakan booking rental.
