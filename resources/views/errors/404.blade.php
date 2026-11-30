@@ -4,25 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>404 - Halaman Tidak Ditemukan | PlayRent</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=outfit:600,700,800|plus-jakarta-sans:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-100 p-8 text-center">
-        <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+<body class="font-sans text-espresso-900 min-h-screen flex items-center justify-center p-4 relative">
+    <x-game-backdrop variant="dusk" />
+    <div class="max-w-md w-full bg-[#FFFDF9]/95 border border-[#E8D9C5] border-b-[4px] border-b-[#D5BC9D] rounded-[1.75rem] shadow-warm-lg p-8 text-center relative z-10 pr-enter">
+        <div class="flex justify-center mb-4">
+            <x-mascot mood="search" size="lg" class="animate-float-gentle" />
         </div>
-        <h1 class="text-4xl font-extrabold text-slate-900 mb-2">404</h1>
-        <h2 class="text-xl font-bold text-slate-800 mb-3">Halaman Tidak Ditemukan</h2>
-        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-honey-100 text-honey-700">ERROR 404</span>
+        <h1 class="font-display text-2xl font-extrabold text-espresso-900 mt-3 mb-2">Halaman Tidak Ditemukan</h1>
+        <p class="text-sm text-espresso-700 mb-6 leading-relaxed">
             Halaman atau data transaksi rental yang Anda tuju tidak ditemukan atau telah dipindahkan.
         </p>
-        <div class="space-y-2">
-            <a href="{{ url('/') }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg shadow-sm transition">
+        <div class="space-y-2.5">
+            <a href="{{ url('/') }}" class="pr-btn-primary w-full">
                 Kembali ke Beranda
             </a>
-            <a href="{{ url()->previous() }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm rounded-lg transition">
+            <a href="{{ url()->previous() }}" class="pr-btn-secondary w-full">
                 Kembali ke Halaman Sebelumnya
             </a>
         </div>

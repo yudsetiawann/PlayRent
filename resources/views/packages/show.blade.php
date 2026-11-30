@@ -2,16 +2,16 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <a href="{{ route('packages.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-600 transition">
+                <a href="{{ route('packages.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-espresso-700 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
                 </a>
                 <div>
-                    <h2 class="font-bold text-2xl text-slate-800 leading-tight">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
                         Rincian Paket: {{ $package->name }}
                     </h2>
-                    <p class="text-sm text-slate-500 mt-0.5">
+                    <p class="text-sm text-espresso-500 mt-0.5">
                         Skema durasi, tarif pokok sewa, dan perhitungan denda keterlambatan.
                     </p>
                 </div>
@@ -31,8 +31,8 @@
     </x-slot>
 
     <div class="max-w-3xl space-y-6">
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 md:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div class="pr-panel p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#EFE2D0]">
                 <div>
                     <div class="flex items-center gap-2 mb-2">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-extrabold border {{ $package->console_type_badge_class }}">
@@ -43,33 +43,33 @@
                                 Paket Aktif
                             </span>
                         @else
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F7EDE0] text-espresso-700 border border-[#E8D9C5]">
                                 Non-aktif
                             </span>
                         @endif
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-900 leading-snug">{{ $package->name }}</h3>
+                    <h3 class="text-2xl font-bold text-espresso-900 leading-snug">{{ $package->name }}</h3>
                 </div>
 
                 <div class="sm:text-right">
-                    <span class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Tarif Paket</span>
-                    <p class="text-3xl font-extrabold text-indigo-600">{{ $package->formatted_price }}</p>
-                    <span class="text-xs text-slate-500 font-medium">untuk durasi {{ $package->duration_hours }} Jam</span>
+                    <span class="text-xs text-espresso-500 uppercase font-semibold tracking-wider">Tarif Paket</span>
+                    <p class="text-3xl font-extrabold text-coral-600">{{ $package->formatted_price }}</p>
+                    <span class="text-xs text-espresso-500 font-medium">untuk durasi {{ $package->duration_hours }} Jam</span>
                 </div>
             </div>
 
             <!-- Rincian Parameter Kalkulasi -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                    <span class="text-xs text-slate-500 font-medium">Durasi Sewa Pokok</span>
-                    <p class="text-xl font-bold text-slate-900 mt-1">{{ $package->duration_hours }} Jam</p>
-                    <span class="text-[11px] text-slate-400">Jadwal sewa standar</span>
+                <div class="p-4 rounded-xl bg-[#FFF8EE] border border-[#EFE2D0]">
+                    <span class="text-xs text-espresso-500 font-medium">Durasi Sewa Pokok</span>
+                    <p class="text-xl font-bold text-espresso-900 mt-1">{{ $package->duration_hours }} Jam</p>
+                    <span class="text-[11px] text-espresso-500">Jadwal sewa standar</span>
                 </div>
 
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                    <span class="text-xs text-slate-500 font-medium">Rata-rata Tarif / Jam</span>
-                    <p class="text-xl font-bold text-slate-900 mt-1">Rp {{ number_format($package->hourly_rate, 0, ',', '.') }}</p>
-                    <span class="text-[11px] text-slate-400">Dasar jam tambahan</span>
+                <div class="p-4 rounded-xl bg-[#FFF8EE] border border-[#EFE2D0]">
+                    <span class="text-xs text-espresso-500 font-medium">Rata-rata Tarif / Jam</span>
+                    <p class="text-xl font-bold text-espresso-900 mt-1">Rp {{ number_format($package->hourly_rate, 0, ',', '.') }}</p>
+                    <span class="text-[11px] text-espresso-500">Dasar jam tambahan</span>
                 </div>
 
                 <div class="p-4 rounded-xl bg-rose-50 border border-rose-100">
@@ -80,15 +80,15 @@
             </div>
 
             <!-- Deskripsi Fasilitas -->
-            <div class="mt-6 pt-6 border-t border-slate-100">
-                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Fasilitas & Keterangan</h4>
-                <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <div class="mt-6 pt-6 border-t border-[#EFE2D0]">
+                <h4 class="text-xs font-bold text-espresso-500 uppercase tracking-wider mb-2">Fasilitas & Keterangan</h4>
+                <p class="text-sm text-espresso-800 leading-relaxed bg-[#FFF8EE] p-4 rounded-xl border border-[#EFE2D0]">
                     {{ $package->description ?: 'Tidak ada keterangan tambahan untuk paket tarif ini.' }}
                 </p>
             </div>
 
             <!-- Metadata Tanggal -->
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <div class="mt-6 pt-4 border-t border-[#EFE2D0] flex items-center justify-between text-xs text-espresso-500">
                 <span>Dibuat: {{ $package->created_at->translatedFormat('d F Y') }}</span>
                 <span>Terakhir Diperbarui: {{ $package->updated_at->translatedFormat('d F Y - H:i') }} WIB</span>
             </div>

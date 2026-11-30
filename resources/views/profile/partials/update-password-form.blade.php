@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-bold text-slate-900">
+        <h2 class="text-lg font-bold text-espresso-900">
             Perbarui Kata Sandi
         </h2>
 
-        <p class="mt-1 text-sm text-slate-600">
+        <p class="mt-1 text-sm text-espresso-700">
             Pastikan akun Anda menggunakan kata sandi yang aman untuk menjaga keamanan akses sistem PlayRent.
         </p>
     </header>

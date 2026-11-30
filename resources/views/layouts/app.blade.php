@@ -7,6 +7,10 @@
 
         <title>{{ config('app.name', 'PlayRent') }} - Rental PlayStation</title>
 
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+
         <!-- Fonts: Outfit (Display) + Plus Jakarta Sans (Body) -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=outfit:500,600,700,800|plus-jakarta-sans:400,500,600,700&display=swap" rel="stylesheet" />

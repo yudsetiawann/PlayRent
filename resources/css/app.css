@@ -1,3 +1,139 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        --bg-cream: #FFF8EE;
+        --bg-card: rgba(255, 253, 249, 0.92);
+        --text-main: #23191E;
+        --text-muted: #6C5A61;
+        --accent-coral: #E85D3F;
+        --accent-coral-deep: #D14324;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        color: var(--text-main);
+        background-color: var(--bg-cream);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+        letter-spacing: -0.02em;
+    }
+}
+
+@layer components {
+    /* Tactile Game-Inspired Card */
+    .pr-card {
+        @apply bg-[#FFFDF9]/95 border border-[#E8D9C5] shadow-warm-sm transition-all duration-300 ease-out;
+        border-radius: 1.25rem;
+    }
+
+    .pr-card-hover:hover {
+        @apply shadow-warm-md border-[#DFC4A6] -translate-y-0.5;
+    }
+
+    .pr-card-tactile {
+        @apply bg-[#FFFDF9]/95 border border-[#E4D1B9] border-b-[3px] border-b-[#D5BC9D] shadow-warm-sm;
+        border-radius: 1.35rem;
+    }
+
+    /* Warm Surface Panel for Tables & Forms */
+    .pr-panel {
+        @apply bg-[#FFFDF9]/95 border border-[#E8D9C5] shadow-warm-md;
+        border-radius: 1.5rem;
+    }
+
+    /* Tactile Primary CTA Button */
+    .pr-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-coral-500 hover:bg-coral-600 text-white font-semibold text-sm rounded-xl border border-coral-600 border-b-[3px] border-b-coral-700 shadow-warm-sm transition-all duration-150 ease-out active:translate-y-[2px] active:border-b active:mt-[2px];
+    }
+
+    .pr-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FFF6EA] hover:bg-[#F7E8D4] text-espresso-800 font-semibold text-sm rounded-xl border border-[#DFC9AE] border-b-[3px] border-b-[#CBB090] transition-all duration-150 ease-out active:translate-y-[2px] active:border-b;
+    }
+
+    /* Warm Table Styling */
+    .pr-table-head {
+        @apply bg-[#F9EFE2]/80 text-[11px] font-bold uppercase tracking-wider text-espresso-700 border-b border-[#E8D9C5];
+    }
+
+    .pr-table-row {
+        @apply border-b border-[#F2E6D7] hover:bg-[#FFF5E8]/70 transition-colors duration-150;
+    }
+
+    /* Staggered Entrance Animation */
+    .pr-enter {
+        animation: prFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .pr-enter-1 { animation-delay: 0.05s; }
+    .pr-enter-2 { animation-delay: 0.11s; }
+    .pr-enter-3 { animation-delay: 0.17s; }
+    .pr-enter-4 { animation-delay: 0.23s; }
+}
+
+/* Lightweight GPU-only Game World Animations */
+@keyframes prFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes prCloudDriftSlow {
+    0% { transform: translate3d(-4%, 0, 0); }
+    50% { transform: translate3d(4%, 0, 0); }
+    100% { transform: translate3d(-4%, 0, 0); }
+}
+
+@keyframes prCloudDriftAlt {
+    0% { transform: translate3d(3%, 0, 0); }
+    50% { transform: translate3d(-3%, 0, 0); }
+    100% { transform: translate3d(3%, 0, 0); }
+}
+
+@keyframes prFloatGentle {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes prTwinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.95); }
+    50% { opacity: 0.9; transform: scale(1.1); }
+}
+
+.animate-cloud-slow {
+    animation: prCloudDriftSlow 28s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-cloud-alt {
+    animation: prCloudDriftAlt 36s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-float-gentle {
+    animation: prFloatGentle 5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-twinkle {
+    animation: prTwinkle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-cloud-slow,
+    .animate-cloud-alt,
+    .animate-float-gentle,
+    .animate-twinkle,
+    .pr-enter {
+        animation: none !important;
+    }
+}

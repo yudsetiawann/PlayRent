@@ -1,16 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center space-x-3">
-            <a href="{{ route('customers.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-600 transition">
+            <a href="{{ route('customers.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-espresso-700 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
             </a>
             <div>
-                <h2 class="font-bold text-2xl text-slate-800 leading-tight">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
                     Tambah Pelanggan Walk-in
                 </h2>
-                <p class="text-sm text-slate-500 mt-0.5">
+                <p class="text-sm text-espresso-500 mt-0.5">
                     Daftarkan pelanggan baru yang datang langsung ke kasir rental PlayStation.
                 </p>
             </div>
@@ -18,10 +18,10 @@
     </x-slot>
 
     <div class="max-w-3xl">
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 md:p-8">
+        <div class="pr-panel p-6 md:p-8">
             <!-- Informasi Kode Otomatis -->
             <div class="mb-6 p-4 rounded-lg bg-indigo-50 border border-indigo-100 flex items-start gap-3">
-                <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 text-coral-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <div class="text-xs text-indigo-800 leading-relaxed">
@@ -44,7 +44,7 @@
                         <x-input-label for="phone" value="Nomor WhatsApp / HP *" />
                         <x-text-input id="phone" name="phone" type="text" class="mt-1 block w-full" :value="old('phone')" required placeholder="Contoh: 081234567890" />
                         <x-input-error class="mt-2" :messages="$errors->get('phone')" />
-                        <p class="text-xs text-slate-400 mt-1">Gunakan nomor aktif untuk integrasi notifikasi WhatsApp.</p>
+                        <p class="text-xs text-espresso-500 mt-1">Gunakan nomor aktif untuk integrasi notifikasi WhatsApp.</p>
                     </div>
                 </div>
 
@@ -52,7 +52,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                         <x-input-label for="identity_type" value="Jenis Kartu Identitas *" />
-                        <select id="identity_type" name="identity_type" class="mt-1 block w-full py-2.5 px-3 border border-slate-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500" required>
+                        <select id="identity_type" name="identity_type" class="mt-1 block w-full py-2.5 px-3 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500" required>
                             <option value="ktp" {{ old('identity_type', 'ktp') === 'ktp' ? 'selected' : '' }}>KTP (Kartu Tanda Penduduk)</option>
                             <option value="sim" {{ old('identity_type') === 'sim' ? 'selected' : '' }}>SIM (Surat Izin Mengemudi)</option>
                             <option value="kartu_pelajar" {{ old('identity_type') === 'kartu_pelajar' ? 'selected' : '' }}>Kartu Pelajar / Mahasiswa</option>
@@ -71,22 +71,22 @@
                 <!-- Alamat Tinggal -->
                 <div>
                     <x-input-label for="address" value="Alamat Lengkap" />
-                    <textarea id="address" name="address" rows="3" class="mt-1 block w-full border-slate-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500" placeholder="Alamat domisili atau tempat tinggal pelanggan saat ini...">{{ old('address') }}</textarea>
+                    <textarea id="address" name="address" rows="3" class="mt-1 block w-full border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500" placeholder="Alamat domisili atau tempat tinggal pelanggan saat ini...">{{ old('address') }}</textarea>
                     <x-input-error class="mt-2" :messages="$errors->get('address')" />
                 </div>
 
                 <!-- Catatan Tambahan -->
                 <div>
                     <x-input-label for="notes" value="Catatan Tambahan (Opsional)" />
-                    <textarea id="notes" name="notes" rows="2" class="mt-1 block w-full border-slate-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500" placeholder="Preferensi game, catatan langganan, atau informasi penting lainnya...">{{ old('notes') }}</textarea>
+                    <textarea id="notes" name="notes" rows="2" class="mt-1 block w-full border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500" placeholder="Preferensi game, catatan langganan, atau informasi penting lainnya...">{{ old('notes') }}</textarea>
                     <x-input-error class="mt-2" :messages="$errors->get('notes')" />
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-                    <a href="{{ route('customers.index') }}" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition">
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-[#EFE2D0]">
+                    <a href="{{ route('customers.index') }}" class="px-4 py-2.5 bg-[#FFF6EA] hover:bg-[#F7E8D4] text-espresso-800 border border-[#DFC9AE] text-sm font-medium rounded-lg transition">
                         Batal
                     </a>
-                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-xs transition">
+                    <button type="submit" class="px-5 py-2.5 bg-coral-500 hover:bg-coral-600 text-white text-sm font-semibold rounded-lg shadow-xs transition">
                         Simpan Data Pelanggan
                     </button>
                 </div>

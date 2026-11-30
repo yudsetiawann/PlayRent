@@ -4,25 +4,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>500 - Terjadi Kesalahan Server | PlayRent</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=outfit:600,700,800|plus-jakarta-sans:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-100 p-8 text-center">
-        <div class="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
+<body class="font-sans text-espresso-900 min-h-screen flex items-center justify-center p-4 relative">
+    <x-game-backdrop variant="dusk" />
+    <div class="max-w-md w-full bg-[#FFFDF9]/95 border border-[#E8D9C5] border-b-[4px] border-b-[#D5BC9D] rounded-[1.75rem] shadow-warm-lg p-8 text-center relative z-10 pr-enter">
+        <div class="flex justify-center mb-4">
+            <x-mascot mood="chill" size="lg" class="animate-float-gentle" />
         </div>
-        <h1 class="text-4xl font-extrabold text-slate-900 mb-2">500</h1>
-        <h2 class="text-xl font-bold text-slate-800 mb-3">Terjadi Gangguan Server</h2>
-        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
-            Terjadi kesalahan teknis pada sistem saat memproses permintaan Anda. Silakan coba beberapa saat lagi atau hubungi staf administrator.
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-coral-100 text-coral-700">ERROR 500</span>
+        <h1 class="font-display text-2xl font-extrabold text-espresso-900 mt-3 mb-2">Terjadi Gangguan Server</h1>
+        <p class="text-sm text-espresso-700 mb-6 leading-relaxed">
+            Terjadi kesalahan teknis pada sistem saat memproses permintaan Anda. Silakan coba beberapa saat lagi.
         </p>
-        <div class="space-y-2">
-            <a href="{{ url('/') }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg shadow-sm transition">
+        <div class="space-y-2.5">
+            <a href="{{ url('/') }}" class="pr-btn-primary w-full">
                 Kembali ke Beranda
             </a>
-            <a href="{{ url()->previous() }}" class="inline-flex items-center justify-center w-full px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm rounded-lg transition">
+            <a href="{{ url()->previous() }}" class="pr-btn-secondary w-full">
                 Kembali ke Halaman Sebelumnya
             </a>
         </div>

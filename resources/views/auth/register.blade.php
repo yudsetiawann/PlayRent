@@ -1,10 +1,9 @@
 <x-guest-layout>
-    <div class="mb-6 text-center">
-        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Daftar Akun Pelanggan</h2>
-        <p class="text-sm text-slate-500 mt-1">Buat akun untuk booking rental PlayStation secara online</p>
+    <div class="mb-6">
+        <h2 class="font-display text-2xl font-extrabold text-espresso-900 tracking-tight">Daftar Akun Pelanggan</h2>
+        <p class="text-sm text-espresso-500 mt-1">Buat akun untuk booking rental PlayStation secara online.</p>
     </div>
 
-    <!-- Notifikasi Alert -->
     <x-alert />
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
@@ -53,14 +52,14 @@
         </div>
 
         <div>
-            <x-primary-button class="w-full justify-center py-2.5">
+            <x-primary-button class="w-full justify-center py-3">
                 Daftar Akun Sekarang
             </x-primary-button>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 text-center text-sm text-slate-600">
+        <div class="pt-4 border-t border-[#EFE2D0] text-center text-sm text-espresso-700">
             Sudah memiliki akun?
-            <a class="text-indigo-600 font-semibold hover:underline" href="{{ route('login') }}">
+            <a class="text-coral-600 font-bold hover:underline" href="{{ route('login') }}">
                 Masuk di sini
             </a>
         </div>

@@ -1,10 +1,10 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-slate-600">
-        Terima kasih telah mendaftar di PlayRent! Sebelum memulai, silakan lakukan verifikasi alamat email Anda dengan mengeklik tautan yang baru saja kami kirimkan ke email Anda. Jika Anda tidak menerima email tersebut, klik tombol di bawah untuk meminta pengiriman ulang.
+    <div class="mb-4 text-sm text-espresso-700 leading-relaxed">
+        Terima kasih telah mendaftar di PlayRent! Sebelum memulai, silakan lakukan verifikasi alamat email Anda dengan mengeklik tautan yang baru saja kami kirimkan ke email Anda.
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+        <div class="mb-4 font-semibold text-sm text-sage-700 bg-sage-50 border border-sage-100 rounded-xl p-3">
             Tautan verifikasi baru telah berhasil dikirimkan ke alamat email yang Anda daftarkan.
         </div>
     @endif
@@ -23,7 +23,7 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
-            <button type="submit" class="underline text-sm text-slate-600 hover:text-slate-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            <button type="submit" class="underline text-sm text-espresso-700 hover:text-coral-600 rounded-md focus:outline-none">
                 Keluar
             </button>
         </form>

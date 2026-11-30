@@ -4,7 +4,7 @@
             Hapus Akun Pengguna
         </h2>
 
-        <p class="mt-1 text-sm text-slate-600">
+        <p class="mt-1 text-sm text-espresso-700">
             Setelah akun Anda dihapus, semua sumber daya dan data di dalamnya akan dihapus secara permanen. Sebelum menghapus akun, harap pastikan tidak ada transaksi aktif yang sedang berjalan.
         </p>
     </header>
@@ -19,11 +19,11 @@
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-bold text-slate-900">
+            <h2 class="text-lg font-bold text-espresso-900">
                 Apakah Anda yakin ingin menghapus akun Anda?
             </h2>
 
-            <p class="mt-1 text-sm text-slate-600">
+            <p class="mt-1 text-sm text-espresso-700">
                 Setelah akun Anda dihapus, semua data dan hak akses Anda akan dihapus secara permanen. Silakan masukkan kata sandi Anda untuk mengonfirmasi penghapusan akun ini.
             </p>
 

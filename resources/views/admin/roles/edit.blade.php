@@ -1,16 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center space-x-3">
-            <a href="{{ route('admin.roles.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-600 transition">
+            <a href="{{ route('admin.roles.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-espresso-700 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
             </a>
             <div>
-                <h2 class="font-bold text-2xl text-slate-800 leading-tight">
-                    Edit Peran & Hak Akses: <span class="font-mono text-indigo-600 uppercase">{{ $role->name }}</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
+                    Edit Peran & Hak Akses: <span class="font-mono text-coral-600 uppercase">{{ $role->name }}</span>
                 </h2>
-                <p class="text-sm text-slate-500 mt-0.5">
+                <p class="text-sm text-espresso-500 mt-0.5">
                     Ubah konfigurasi izin operasional (*permissions*) per peran secara langsung melalui antarmuka web.
                 </p>
             </div>
@@ -27,11 +27,11 @@
             @method('PUT')
 
             <!-- Form Nama Peran -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 md:p-8">
+            <div class="pr-panel p-6 md:p-8">
                 <div class="max-w-md">
                     <x-input-label for="name" value="Nama Peran (Role Name) *" />
                     <x-text-input id="name" name="name" type="text"
-                        class="mt-1 block w-full font-mono lowercase {{ $isSystem ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : '' }}"
+                        class="mt-1 block w-full font-mono lowercase {{ $isSystem ? 'bg-slate-100 text-espresso-500 cursor-not-allowed' : '' }}"
                         :value="old('name', $role->name)"
                         :readonly="$isSystem"
                         required />
@@ -47,18 +47,18 @@
             </div>
 
             <!-- Konfigurasi Hak Akses Per Kategori (Checkboxes) -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 md:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-100 gap-4">
+            <div class="pr-panel p-6 md:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#EFE2D0] gap-4">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">Pengaturan Hak Akses (Permissions Checklist)</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Centang atau hapus centang hak akses untuk peran <strong>{{ $role->name }}</strong>.</p>
+                        <h3 class="text-lg font-bold text-espresso-900">Pengaturan Hak Akses (Permissions Checklist)</h3>
+                        <p class="text-xs text-espresso-500 mt-0.5">Centang atau hapus centang hak akses untuk peran <strong>{{ $role->name }}</strong>.</p>
                     </div>
 
                     <div class="flex items-center space-x-2">
-                        <button type="button" onclick="toggleAllPermissions(true)" class="text-xs px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-md transition">
+                        <button type="button" onclick="toggleAllPermissions(true)" class="text-xs px-3 py-1.5 bg-[#FFF6EA] hover:bg-[#F7E8D4] text-espresso-800 border border-[#DFC9AE] font-medium rounded-md transition">
                             Pilih Semua
                         </button>
-                        <button type="button" onclick="toggleAllPermissions(false)" class="text-xs px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-md transition">
+                        <button type="button" onclick="toggleAllPermissions(false)" class="text-xs px-3 py-1.5 bg-[#FFF6EA] hover:bg-[#F7E8D4] text-espresso-800 border border-[#DFC9AE] font-medium rounded-md transition">
                             Kosongkan Semua
                         </button>
                     </div>
@@ -66,13 +66,13 @@
 
                 <div class="mt-6 space-y-6">
                     @foreach($groupedPermissions as $groupTitle => $permissions)
-                        <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/50">
-                            <div class="flex items-center justify-between mb-3 border-b border-slate-200/60 pb-2">
-                                <h4 class="font-bold text-sm text-slate-800 flex items-center space-x-2">
+                        <div class="p-4 rounded-xl border border-[#EFE2D0] bg-[#FFF8EE]/50">
+                            <div class="flex items-center justify-between mb-3 border-b border-[#E8D9C5]/60 pb-2">
+                                <h4 class="font-bold text-sm text-espresso-900 flex items-center space-x-2">
                                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                                     <span>{{ $groupTitle }}</span>
                                 </h4>
-                                <span class="text-xs text-slate-400 font-medium">({{ count($permissions) }} izin)</span>
+                                <span class="text-xs text-espresso-500 font-medium">({{ count($permissions) }} izin)</span>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -80,13 +80,13 @@
                                     @php
                                         $isChecked = in_array($permissionKey, old('permissions', $rolePermissions));
                                     @endphp
-                                    <label class="flex items-start space-x-3 p-2.5 rounded-lg bg-white border border-slate-200/80 hover:border-indigo-300 hover:bg-indigo-50/20 cursor-pointer transition">
+                                    <label class="flex items-start space-x-3 p-2.5 rounded-lg bg-white border border-[#E8D9C5]/80 hover:border-indigo-300 hover:bg-indigo-50/20 cursor-pointer transition">
                                         <input type="checkbox" name="permissions[]" value="{{ $permissionKey }}"
                                             {{ $isChecked ? 'checked' : '' }}
-                                            class="permission-checkbox mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                            class="permission-checkbox mt-0.5 rounded border-[#DFC9AE] text-coral-600 focus:ring-indigo-500">
                                         <div class="text-xs">
-                                            <span class="font-mono font-semibold text-slate-800">{{ $permissionKey }}</span>
-                                            <p class="text-slate-500 text-[11px] mt-0.5">{{ $description }}</p>
+                                            <span class="font-mono font-semibold text-espresso-900">{{ $permissionKey }}</span>
+                                            <p class="text-espresso-500 text-[11px] mt-0.5">{{ $description }}</p>
                                         </div>
                                     </label>
                                 @endforeach
@@ -96,8 +96,8 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center justify-end space-x-3 pt-6 border-t border-slate-100 mt-6">
-                    <a href="{{ route('admin.roles.index') }}" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+                <div class="flex items-center justify-end space-x-3 pt-6 border-t border-[#EFE2D0] mt-6">
+                    <a href="{{ route('admin.roles.index') }}" class="px-4 py-2.5 text-sm font-medium text-espresso-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
                         Batal
                     </a>
                     <button type="submit" class="px-5 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition">

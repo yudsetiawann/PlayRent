@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-bold text-slate-900">
+        <h2 class="text-lg font-bold text-espresso-900">
             Informasi Profil Akun
         </h2>
 
-        <p class="mt-1 text-sm text-slate-600">
+        <p class="mt-1 text-sm text-espresso-700">
             Perbarui data identitas nama, nomor telepon / WhatsApp, dan alamat email akun Anda.
         </p>
     </header>
@@ -36,10 +36,10 @@
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
                 <div>
-                    <p class="text-sm mt-2 text-slate-800">
+                    <p class="text-sm mt-2 text-espresso-900">
                         Email Anda belum diverifikasi.
 
-                        <button form="send-verification" class="underline text-sm text-slate-600 hover:text-slate-900 rounded-md focus:outline-none">
+                        <button form="send-verification" class="underline text-sm text-espresso-700 hover:text-espresso-900 rounded-md focus:outline-none">
                             Kirim ulang email verifikasi.
                         </button>
                     </p>

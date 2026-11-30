@@ -1,21 +1,18 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-slate-600">
+    <div class="mb-4 text-sm text-espresso-700">
         Ini adalah area aman aplikasi PlayRent. Harap masukkan konfirmasi kata sandi Anda terlebih dahulu sebelum melanjutkan.
     </div>
 
     <form method="POST" action="{{ route('password.confirm') }}">
         @csrf
 
-        <!-- Password -->
         <div>
             <x-input-label for="password" value="Kata Sandi" />
-
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
                             name="password"
                             required autocomplete="current-password"
                             placeholder="Masukkan kata sandi Anda" />
-
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
