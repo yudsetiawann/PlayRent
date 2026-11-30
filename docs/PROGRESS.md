@@ -71,4 +71,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 11 | `5712ee8` | `feat(customer-portal): implement public catalog, self-booking, personal rental history, cancellation, and data isolation` | 2026-11-30 |
 | Fase 12 | `480b27d` | `feat(dashboard-reports): implement multi-role dashboard for admin, cashier, customer, and full reports module with pdf and excel export` | 2026-11-30 |
 | Fase 13 | `2c368cc` | `feat(security-hardening): implement realistic seeders, custom error views, mass assignment audit, and edge case feature tests` | 2026-11-30 |
-| Fase 14 | `PENDING` | `feat(deployment): add production env templates, database sql dump, deployment guide, and cache optimization` | 2026-11-30 |
+| Fase 14 | `1b15f8a` | `feat(deployment): add production env templates, database sql dump, deployment guide, and cache optimization` | 2026-11-30 |
