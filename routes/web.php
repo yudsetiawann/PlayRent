@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Customer\CustomerBookingController;
 use App\Http\Controllers\Customer\CustomerPortalController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Master\CustomerController;
 use App\Http\Controllers\Master\RentalPackageController;
 use App\Http\Controllers\Master\UnitController;
@@ -22,9 +24,9 @@ Route::get('/', function () {
 Route::get('/katalog/unit', [CustomerPortalController::class, 'units'])->name('catalog.units');
 Route::get('/katalog/paket', [CustomerPortalController::class, 'packages'])->name('catalog.packages');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -69,10 +71,15 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-// Rute Khusus Administrator (RBAC & Manajemen Pengguna)
+// Rute Khusus Administrator (RBAC & Manajemen Pengguna & Laporan)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('users', UserController::class);
     Route::resource('roles', RoleController::class);
+
+    // Laporan Keuangan & Ekspor (Fase 12)
+    Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('reports/pdf', [ReportController::class, 'exportPdf'])->name('reports.pdf');
+    Route::get('reports/excel', [ReportController::class, 'exportExcel'])->name('reports.excel');
 });
 
 require __DIR__.'/auth.php';
