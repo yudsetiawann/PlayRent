@@ -8,6 +8,7 @@ use App\Http\Controllers\Master\UnitController;
 use App\Http\Controllers\Master\UnitStatusController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Rental\RentalController;
+use App\Http\Controllers\Rental\RentalOperationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,6 +37,12 @@ Route::middleware('auth')->group(function () {
 
         // Transaksi Rental PlayStation (Bagian 1: Walk-in, Hitung Tarif, Bentrok Jadwal, Status Unit)
         Route::resource('rentals', RentalController::class);
+
+        // Alur Operasional Transaksi Rental (Bagian 2: Mulai, Selesai, Perpanjang, Batal)
+        Route::post('rentals/{rental}/start', [RentalOperationController::class, 'start'])->name('rentals.start');
+        Route::post('rentals/{rental}/finish', [RentalOperationController::class, 'finish'])->name('rentals.finish');
+        Route::post('rentals/{rental}/extend', [RentalOperationController::class, 'extend'])->name('rentals.extend');
+        Route::post('rentals/{rental}/cancel', [RentalOperationController::class, 'cancel'])->name('rentals.cancel');
     });
 });
 

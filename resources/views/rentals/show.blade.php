@@ -75,6 +75,93 @@
     </x-slot>
 
     <div class="space-y-6 max-w-6xl">
+        <!-- Panel Kontrol Operasional Sesi Sewa -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                        Panel Kontrol Operasional Kasir
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Kelola alur status sesi bermain pelanggan (Mulai, Perpanjang Jam, Selesaikan, atau Batalkan).
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    {{-- 1. Aksi untuk Rental Status BOOKED --}}
+                    @if($rental->status === 'booked')
+                        @can('rentals.start')
+                            <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'modal-start-rental')" class="inline-flex items-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                                <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Mulai Bermain Sekarang
+                            </button>
+                        @endcan
+
+                        @can('rentals.cancel')
+                            <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'modal-cancel-rental')" class="inline-flex items-center px-3.5 py-2.5 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-medium text-sm rounded-lg border border-slate-200 transition">
+                                <svg class="w-4 h-4 me-1.5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                                Batalkan Sewa
+                            </button>
+                        @endcan
+                    @endif
+
+                    {{-- 2. Aksi untuk Rental Status IN_PROGRESS --}}
+                    @if($rental->status === 'in_progress')
+                        @can('rentals.extend')
+                            <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'modal-extend-rental')" class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                                <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                + Perpanjang Waktu
+                            </button>
+                        @endcan
+
+                        @can('rentals.finish')
+                            <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'modal-finish-rental')" class="inline-flex items-center px-4 py-2.5 bg-slate-900 hover:bg-black text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                                <svg class="w-4 h-4 me-1.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Selesaikan Sesi Bermain
+                            </button>
+                        @endcan
+
+                        @can('rentals.cancel')
+                            <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'modal-cancel-rental')" class="inline-flex items-center px-3 py-2.5 text-rose-600 hover:bg-rose-50 font-medium text-xs rounded-lg transition">
+                                Batalkan Sesi
+                            </button>
+                        @endcan
+                    @endif
+
+                    {{-- 3. Info Status COMPLETED / CANCELLED --}}
+                    @if($rental->status === 'completed')
+                        <div class="inline-flex items-center px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                            <svg class="w-4 h-4 me-1.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Sesi Selesai pada {{ $rental->actual_end_time?->translatedFormat('H:i') }} WIB
+                        </div>
+                    @endif
+
+                    @if($rental->status === 'cancelled')
+                        <div class="inline-flex items-center px-3.5 py-2 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 text-xs font-semibold">
+                            <svg class="w-4 h-4 me-1.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Transaksi Dibatalkan
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
         <!-- Grid Informasi Transaksi -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Kolom Kiri & Tengah: Detail Konsol, Waktu, & Pelanggan -->
@@ -214,16 +301,16 @@
                         </div>
 
                         @if($rental->additional_hours > 0)
-                            <div class="flex justify-between text-slate-600">
+                            <div class="flex justify-between text-indigo-600">
                                 <dt>Tambahan Jam (+{{ $rental->additional_hours }} Jam)</dt>
-                                <dd class="font-semibold text-slate-900">{{ $rental->formatted_additional_fee }}</dd>
+                                <dd class="font-semibold">+{{ $rental->formatted_additional_fee }}</dd>
                             </div>
                         @endif
 
                         @if($rental->penalty_fee > 0)
                             <div class="flex justify-between text-rose-600">
-                                <dt>Denda Keterlambatan ({{ $rental->overdue_minutes }} menit)</dt>
-                                <dd class="font-bold">{{ $rental->formatted_penalty_fee }}</dd>
+                                <dt>Denda Telat ({{ $rental->overdue_minutes }} menit)</dt>
+                                <dd class="font-bold">+{{ $rental->formatted_penalty_fee }}</dd>
                             </div>
                         @endif
 
@@ -255,18 +342,171 @@
                     @endif
                 </div>
 
-                <!-- Info Modul Lanjutan (Fase 9 & 10) -->
+                <!-- Status Pembayaran / Integrasi Fase 10 -->
                 <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-5">
-                    <div class="flex items-start gap-3">
-                        <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <div class="text-xs text-indigo-900 leading-relaxed">
-                            <strong>Alur Operasional:</strong> Aksi operasional lanjutan (Mulai Bermain, Selesai Sewa, Perpanjang Jam, Kalkulasi Denda, dan Pembayaran Kasir / Cetak Struk PDF) akan aktif pada Fase 9 dan 10.
-                        </div>
-                    </div>
+                    <span class="text-xs text-indigo-800 font-bold uppercase tracking-wider block mb-1">Status Pembayaran</span>
+                    <p class="text-xs text-indigo-900 leading-relaxed">
+                        Tagihan sebesar <strong>{{ $rental->formatted_total_amount }}</strong> saat ini berstatus <strong>{{ $rental->payment_status_label }}</strong>.
+                        Modul pencatatan pembayaran kasir (Tunai, Transfer, QRIS) dan cetak struk PDF resmi akan terhubung pada Fase 10.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
+
+    {{-- MODAL 1: Konfirmasi Mulai Bermain (Start) --}}
+    @if($rental->status === 'booked')
+        <x-modal name="modal-start-rental" focusable>
+            <form method="POST" action="{{ route('rentals.start', $rental) }}" class="p-6">
+                @csrf
+                <div class="flex items-center gap-3 text-emerald-600 mb-3">
+                    <div class="p-2 rounded-full bg-emerald-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Mulai Sesi Bermain Sekarang?</h3>
+                </div>
+
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Pelanggan <strong>{{ $rental->customer->name }}</strong> telah hadir di rental. Waktu mulai akan dicatat saat ini juga, dan status unit <strong>{{ $rental->unit->name }}</strong> otomatis diubah menjadi <strong>Sedang Digunakan</strong>.
+                </p>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <x-secondary-button x-on:click="$dispatch('close')">
+                        Batal
+                    </x-secondary-button>
+
+                    <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                        Ya, Mulai Sesi Sekarang
+                    </button>
+                </div>
+            </form>
+        </x-modal>
+    @endif
+
+    {{-- MODAL 2: Selesaikan Sesi Sewa (Finish) --}}
+    @if($rental->status === 'in_progress')
+        <x-modal name="modal-finish-rental" focusable>
+            <form method="POST" action="{{ route('rentals.finish', $rental) }}" class="p-6">
+                @csrf
+                <div class="flex items-center gap-3 text-slate-900 mb-3">
+                    <div class="p-2 rounded-full bg-indigo-100 text-indigo-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Selesaikan Sesi Rental?</h3>
+                </div>
+
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Sesi bermain untuk unit <strong>{{ $rental->unit->name }}</strong> akan diakhiri. Waktu pengembalian aktual akan dicatat sekarang, dan unit konsol akan dikembalikan ke status <strong>Tersedia</strong>.
+                </p>
+
+                <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-600">
+                    <div class="flex justify-between">
+                        <span>Waktu Rencana Selesai:</span>
+                        <span class="font-bold text-slate-800">{{ $rental->planned_end_time->translatedFormat('H:i') }} WIB</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Batas Toleransi Bebas Denda:</span>
+                        <span class="font-bold text-slate-800">{{ $rental->planned_end_time->copy()->addMinutes(10)->translatedFormat('H:i') }} WIB (10 Menit)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Ketentuan Denda Telat:</span>
+                        <span class="font-bold text-rose-600">{{ $rental->package->formatted_penalty }} / jam keterlambatan</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <x-secondary-button x-on:click="$dispatch('close')">
+                        Batal
+                    </x-secondary-button>
+
+                    <button type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-black text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                        Ya, Selesaikan Sesi
+                    </button>
+                </div>
+            </form>
+        </x-modal>
+
+        {{-- MODAL 3: Perpanjang Waktu Sewa (Extend) --}}
+        <x-modal name="modal-extend-rental" focusable>
+            <form method="POST" action="{{ route('rentals.extend', $rental) }}" class="p-6">
+                @csrf
+                <div class="flex items-center gap-3 text-indigo-600 mb-3">
+                    <div class="p-2 rounded-full bg-indigo-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Perpanjang Waktu Sewa</h3>
+                </div>
+
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Tambahkan durasi bermain pada unit <strong>{{ $rental->unit->name }}</strong>. Sistem akan memeriksa jadwal agar tidak bertabrakan dengan antrean booking berikutnya.
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <x-input-label for="additional_hours" value="Berapa Jam Tambahan? *" />
+                        <x-text-input id="additional_hours" name="additional_hours" type="number" min="1" max="12" class="mt-1 block w-full" :value="old('additional_hours', 1)" required />
+                        <x-input-error class="mt-2" :messages="$errors->get('additional_hours')" />
+                    </div>
+
+                    <div class="p-3 bg-indigo-50 border border-indigo-100 rounded-lg text-xs text-indigo-900 leading-relaxed">
+                        Tarif perpanjangan dihitung proporsional dari harga paket pokok. Total tagihan akan bertambah secara otomatis.
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <x-secondary-button x-on:click="$dispatch('close')">
+                        Batal
+                    </x-secondary-button>
+
+                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                        Konfirmasi Perpanjang
+                    </button>
+                </div>
+            </form>
+        </x-modal>
+    @endif
+
+    {{-- MODAL 4: Batalkan Transaksi Sewa (Cancel) --}}
+    @if(in_array($rental->status, ['booked', 'in_progress']))
+        <x-modal name="modal-cancel-rental" focusable>
+            <form method="POST" action="{{ route('rentals.cancel', $rental) }}" class="p-6">
+                @csrf
+                <div class="flex items-center gap-3 text-rose-600 mb-3">
+                    <div class="p-2 rounded-full bg-rose-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Batalkan Transaksi Sewa?</h3>
+                </div>
+
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Apakah Anda yakin ingin membatalkan transaksi sewa <strong>{{ $rental->rental_code }}</strong>? Unit <strong>{{ $rental->unit->name }}</strong> akan dikembalikan ke status tersedia.
+                </p>
+
+                <div>
+                    <x-input-label for="cancellation_reason" value="Alasan Pembatalan *" />
+                    <textarea id="cancellation_reason" name="cancellation_reason" rows="3" class="mt-1 block w-full border-slate-300 rounded-lg text-sm focus:ring-rose-500 focus:border-rose-500" placeholder="Tuliskan alasan pembatalan sewa ini (minimal 5 karakter)..." required>{{ old('cancellation_reason') }}</textarea>
+                    <x-input-error class="mt-2" :messages="$errors->get('cancellation_reason')" />
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <x-secondary-button x-on:click="$dispatch('close')">
+                        Tutup
+                    </x-secondary-button>
+
+                    <x-danger-button>
+                        Ya, Batalkan Transaksi
+                    </x-danger-button>
+                </div>
+            </form>
+        </x-modal>
+    @endif
 </x-app-layout>
