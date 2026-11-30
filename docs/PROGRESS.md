@@ -67,3 +67,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 7 | `5ea6692` | `feat(customers): implement customer management with walk-in registration, auto-code, rbac protection, and tests` | 2026-11-30 |
 | Fase 8 | `c47b376` | `feat(rentals): implement walk-in rental, schedule collision prevention, tarif calculation, unit status sync, and tests` | 2026-11-30 |
 | Fase 9 | `ac3ddae` | `feat(rental-operations): implement session start, finish with overdue penalty, extend with conflict check, and cancel` | 2026-11-30 |
+| Fase 10 | `e93cebd` | `feat(payments): implement cashier payment processing, multi-method tender, and pdf receipt generation` | 2026-11-30 |
