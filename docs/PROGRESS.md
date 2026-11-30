@@ -49,7 +49,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | **Fase 12** | Dashboard Multi-Role & Laporan | Widget ringkasan per role, laporan pendapatan harian/bulanan, filter rentang tanggal, ekspor PDF/Excel. | **SELESAI** |
 | **Fase 13** | Pengerasan & Pengujian Komprehensif | Audit keamanan (CSRF, mass assignment, otorisasi 403), data seeder realistis, Feature Test alur bisnis. | **SELESAI** |
 | **Fase 14** | Persiapan Deployment | Konfigurasi production `.env.example`, optimasi cache config/route/view, ekspor database `playrent.sql`, panduan hosting. | **SELESAI** |
-| **Fase 15** | Dokumentasi & Panduan UAS | Kerangka dokumen Word, daftar screenshot terstruktur per role, panduan pengujian dosen penguji. | Belum |
+| **Fase 15** | Dokumentasi & Panduan UAS | Kerangka dokumen Word, daftar screenshot terstruktur per role, panduan pengujian dosen penguji. | **SELESAI** |
 
 ---
 
