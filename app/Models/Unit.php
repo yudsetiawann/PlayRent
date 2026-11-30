@@ -91,7 +91,7 @@ class Unit extends Model
     public function getPhotoUrlAttribute(): ?string
     {
         if ($this->photo && Storage::disk('public')->exists($this->photo)) {
-            return Storage::disk('public')->url($this->photo);
+            return asset('storage/' . ltrim($this->photo, '/'));
         }
 
         return null;
