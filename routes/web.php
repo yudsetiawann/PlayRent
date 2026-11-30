@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Customer\CustomerBookingController;
+use App\Http\Controllers\Customer\CustomerPortalController;
 use App\Http\Controllers\Master\CustomerController;
 use App\Http\Controllers\Master\RentalPackageController;
 use App\Http\Controllers\Master\UnitController;
@@ -15,6 +17,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Katalog Publik Unit Konsol & Paket Tarif Sewa (Fase 11)
+Route::get('/katalog/unit', [CustomerPortalController::class, 'units'])->name('catalog.units');
+Route::get('/katalog/paket', [CustomerPortalController::class, 'packages'])->name('catalog.packages');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -52,6 +58,15 @@ Route::middleware('auth')->group(function () {
 
     // Cetak & Unduh Struk Pembayaran PDF (Admin, Kasir, & Pelanggan Pemilik)
     Route::get('payments/{payment}/receipt', [PaymentController::class, 'receipt'])->name('payments.receipt');
+
+    // Portal Mandiri Pelanggan (Role: Pelanggan) (Fase 11)
+    Route::middleware('role:pelanggan')->prefix('pelanggan')->name('customer.')->group(function () {
+        Route::get('booking/baru', [CustomerBookingController::class, 'create'])->name('bookings.create');
+        Route::post('booking', [CustomerBookingController::class, 'store'])->name('bookings.store');
+        Route::get('riwayat-sewa', [CustomerBookingController::class, 'index'])->name('bookings.index');
+        Route::get('riwayat-sewa/{rental}', [CustomerBookingController::class, 'show'])->name('bookings.show');
+        Route::post('riwayat-sewa/{rental}/batal', [CustomerBookingController::class, 'cancel'])->name('bookings.cancel');
+    });
 });
 
 // Rute Khusus Administrator (RBAC & Manajemen Pengguna)

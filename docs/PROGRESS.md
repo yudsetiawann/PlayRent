@@ -18,7 +18,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | 8 | **Transaksi Rental (Walk-in & Booking)** | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 9 | **Alur Operasional Rental** (Mulai, Selesai, Perpanjang, Denda, Batal) | [x] | [x] | [x] | [x] | N/A* | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 10 | **Pembayaran & Struk PDF** | [x] | [x] | [x] | N/A* | N/A* | [x] | [x] | [x] | [x] | [x] | `Selesai` |
-| 11 | **Portal Mandiri Pelanggan** (Katalog Unit, Tarif, Booking, Riwayat) | [ ] | [ ] | [ ] | N/A* | [ ] (Batal) | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
+| 11 | **Portal Mandiri Pelanggan** (Katalog Unit, Tarif, Booking, Riwayat) | [x] | [x] | [x] | N/A* | [x] (Batal) | [x] | [x] | [x] | [x] | [x] | `Selesai` |
 | 12 | **Dashboard per Role** (Admin, Kasir, Pelanggan) | N/A* | [ ] | N/A* | N/A* | N/A* | N/A* | [ ] | N/A* | N/A* | [ ] | `Belum` |
 | 13 | **Laporan & Ekspor** (Filter Tanggal, PDF, Excel) | N/A* | [ ] | [ ] | N/A* | N/A* | [ ] | [ ] | [ ] | [ ] | [ ] | `Belum` |
 
@@ -45,7 +45,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | **Fase 8** | Transaksi Rental (Bagian 1) | Walk-in kasir, booking awal, validasi pencegahan bentrok jadwal, perhitungan tarif dasar, update status unit. | **SELESAI** |
 | **Fase 9** | Transaksi Rental (Bagian 2) | Operasional rental: mulai sewa, selesai sewa, perpanjang waktu, kalkulasi denda otomatis, pembatalan. | **SELESAI** |
 | **Fase 10** | Pembayaran & Struk PDF | Pencatatan pembayaran multi-metode (tunai/transfer/QRIS), update status lunas, cetak/download struk PDF resmi. | **SELESAI** |
-| **Fase 11** | Portal Mandiri Pelanggan | Katalog ketersediaan unit real-time, buat booking online, daftar sewa milik sendiri, batalkan booking pending. | Belum |
+| **Fase 11** | Portal Mandiri Pelanggan | Katalog ketersediaan unit real-time, buat booking online, daftar sewa milik sendiri, batalkan booking pending. | **SELESAI** |
 | **Fase 12** | Dashboard Multi-Role & Laporan | Widget ringkasan per role, laporan pendapatan harian/bulanan, filter rentang tanggal, ekspor PDF/Excel. | Belum |
 | **Fase 13** | Pengerasan & Pengujian Komprehensif | Audit keamanan (CSRF, mass assignment, otorisasi 403), data seeder realistis, Feature Test alur bisnis. | Belum |
 | **Fase 14** | Persiapan Deployment | Konfigurasi production `.env.example`, optimasi cache config/route/view, ekspor database `playrent.sql`, panduan hosting. | Belum |
@@ -68,3 +68,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 8 | `c47b376` | `feat(rentals): implement walk-in rental, schedule collision prevention, tarif calculation, unit status sync, and tests` | 2026-11-30 |
 | Fase 9 | `ac3ddae` | `feat(rental-operations): implement session start, finish with overdue penalty, extend with conflict check, and cancel` | 2026-11-30 |
 | Fase 10 | `e93cebd` | `feat(payments): implement cashier payment processing, multi-method tender, and pdf receipt generation` | 2026-11-30 |
+| Fase 11 | `PENDING` | `feat(customer-portal): implement public catalog, self-booking, personal rental history, cancellation, and data isolation` | 2026-11-30 |
