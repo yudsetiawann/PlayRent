@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Rental extends Model
 {
@@ -102,6 +103,54 @@ class Rental extends Model
     public function cashier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'cashier_id');
+    }
+
+    /**
+     * Relasi ke seluruh riwayat pembayaran transaksi sewa ini.
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * Total nominal pembayaran yang telah diterima.
+     */
+    public function getTotalPaidAttribute(): float
+    {
+        return (float) $this->payments()->sum('amount');
+    }
+
+    /**
+     * Sisa tagihan pembayaran yang belum dilunasi.
+     */
+    public function getRemainingBalanceAttribute(): float
+    {
+        return max(0, (float) $this->total_amount - $this->total_paid);
+    }
+
+    /**
+     * Format Rupiah untuk total nominal yang sudah dibayar.
+     */
+    public function getFormattedTotalPaidAttribute(): string
+    {
+        return 'Rp '.number_format($this->total_paid, 0, ',', '.');
+    }
+
+    /**
+     * Format Rupiah untuk sisa tagihan yang belum lunas.
+     */
+    public function getFormattedRemainingBalanceAttribute(): string
+    {
+        return 'Rp '.number_format($this->remaining_balance, 0, ',', '.');
+    }
+
+    /**
+     * Mengetahui apakah tagihan rental telah lunas sepenuhnya.
+     */
+    public function getIsPaidAttribute(): bool
+    {
+        return $this->payment_status === self::PAYMENT_PAID;
     }
 
     /**

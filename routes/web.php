@@ -7,6 +7,7 @@ use App\Http\Controllers\Master\RentalPackageController;
 use App\Http\Controllers\Master\UnitController;
 use App\Http\Controllers\Master\UnitStatusController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Rental\PaymentController;
 use App\Http\Controllers\Rental\RentalController;
 use App\Http\Controllers\Rental\RentalOperationController;
 use Illuminate\Support\Facades\Route;
@@ -43,7 +44,14 @@ Route::middleware('auth')->group(function () {
         Route::post('rentals/{rental}/finish', [RentalOperationController::class, 'finish'])->name('rentals.finish');
         Route::post('rentals/{rental}/extend', [RentalOperationController::class, 'extend'])->name('rentals.extend');
         Route::post('rentals/{rental}/cancel', [RentalOperationController::class, 'cancel'])->name('rentals.cancel');
+
+        // Pembayaran Kasir (Fase 10)
+        Route::get('rentals/{rental}/pay', [PaymentController::class, 'create'])->name('payments.create');
+        Route::post('rentals/{rental}/pay', [PaymentController::class, 'store'])->name('payments.store');
     });
+
+    // Cetak & Unduh Struk Pembayaran PDF (Admin, Kasir, & Pelanggan Pemilik)
+    Route::get('payments/{payment}/receipt', [PaymentController::class, 'receipt'])->name('payments.receipt');
 });
 
 // Rute Khusus Administrator (RBAC & Manajemen Pengguna)

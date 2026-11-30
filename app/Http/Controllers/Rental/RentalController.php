@@ -26,7 +26,7 @@ class RentalController extends Controller
     {
         abort_unless(Auth::user()->can('rentals.view'), 403, 'Anda tidak memiliki hak akses untuk melihat data transaksi rental.');
 
-        $query = Rental::with(['customer', 'unit', 'package', 'cashier'])->latest();
+        $query = Rental::with(['customer', 'unit', 'package', 'cashier', 'payments'])->latest();
 
         // Pencarian berdasarkan kode sewa, pelanggan, atau unit konsol
         if ($search = $request->input('search')) {
@@ -154,7 +154,7 @@ class RentalController extends Controller
     {
         abort_unless(Auth::user()->can('rentals.view'), 403, 'Anda tidak memiliki hak akses untuk melihat rincian transaksi sewa.');
 
-        $rental->load(['customer', 'unit', 'package', 'cashier']);
+        $rental->load(['customer', 'unit', 'package', 'cashier', 'payments']);
 
         return view('rentals.show', compact('rental'));
     }

@@ -342,13 +342,50 @@
                     @endif
                 </div>
 
-                <!-- Status Pembayaran / Integrasi Fase 10 -->
-                <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-5">
-                    <span class="text-xs text-indigo-800 font-bold uppercase tracking-wider block mb-1">Status Pembayaran</span>
-                    <p class="text-xs text-indigo-900 leading-relaxed">
-                        Tagihan sebesar <strong>{{ $rental->formatted_total_amount }}</strong> saat ini berstatus <strong>{{ $rental->payment_status_label }}</strong>.
-                        Modul pencatatan pembayaran kasir (Tunai, Transfer, QRIS) dan cetak struk PDF resmi akan terhubung pada Fase 10.
-                    </p>
+                <!-- Status Pembayaran & Riwayat Struk (Fase 10) -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6">
+                    <h3 class="font-bold text-base text-slate-900 mb-3 flex items-center justify-between">
+                        <span>Riwayat Pembayaran</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold border {{ $rental->payment_status_badge_class }}">
+                            {{ $rental->payment_status_label }}
+                        </span>
+                    </h3>
+
+                    @if($rental->payments->isNotEmpty())
+                        <div class="space-y-3 mb-4">
+                            @foreach($rental->payments as $pay)
+                                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-mono font-bold text-slate-800">{{ $pay->payment_code }}</span>
+                                        <span class="font-bold text-emerald-700">{{ $pay->formatted_amount }}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-slate-500 mt-1">
+                                        <span>{{ $pay->payment_method_label }}</span>
+                                        <span>{{ $pay->payment_date->translatedFormat('d/m/Y H:i') }}</span>
+                                    </div>
+                                    <div class="mt-2.5 pt-2 border-t border-slate-200 flex justify-end">
+                                        <a href="{{ route('payments.receipt', $pay) }}" target="_blank" class="inline-flex items-center text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
+                                            <svg class="w-3.5 h-3.5 me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            Cetak Struk PDF
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    @if($rental->payment_status !== 'paid' && $rental->status !== 'cancelled')
+                        <div class="mt-3">
+                            <a href="{{ route('payments.create', $rental) }}" class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-lg shadow-xs transition">
+                                <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                                Bayar Tagihan ({{ $rental->formatted_remaining_balance }})
+                            </a>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
