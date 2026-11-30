@@ -48,7 +48,7 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | **Fase 11** | Portal Mandiri Pelanggan | Katalog ketersediaan unit real-time, buat booking online, daftar sewa milik sendiri, batalkan booking pending. | **SELESAI** |
 | **Fase 12** | Dashboard Multi-Role & Laporan | Widget ringkasan per role, laporan pendapatan harian/bulanan, filter rentang tanggal, ekspor PDF/Excel. | **SELESAI** |
 | **Fase 13** | Pengerasan & Pengujian Komprehensif | Audit keamanan (CSRF, mass assignment, otorisasi 403), data seeder realistis, Feature Test alur bisnis. | **SELESAI** |
-| **Fase 14** | Persiapan Deployment | Konfigurasi production `.env.example`, optimasi cache config/route/view, ekspor database `playrent.sql`, panduan hosting. | Belum |
+| **Fase 14** | Persiapan Deployment | Konfigurasi production `.env.example`, optimasi cache config/route/view, ekspor database `playrent.sql`, panduan hosting. | **SELESAI** |
 | **Fase 15** | Dokumentasi & Panduan UAS | Kerangka dokumen Word, daftar screenshot terstruktur per role, panduan pengujian dosen penguji. | Belum |
 
 ---
@@ -71,3 +71,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 11 | `5712ee8` | `feat(customer-portal): implement public catalog, self-booking, personal rental history, cancellation, and data isolation` | 2026-11-30 |
 | Fase 12 | `480b27d` | `feat(dashboard-reports): implement multi-role dashboard for admin, cashier, customer, and full reports module with pdf and excel export` | 2026-11-30 |
 | Fase 13 | `2c368cc` | `feat(security-hardening): implement realistic seeders, custom error views, mass assignment audit, and edge case feature tests` | 2026-11-30 |
+| Fase 14 | `PENDING` | `feat(deployment): add production env templates, database sql dump, deployment guide, and cache optimization` | 2026-11-30 |
