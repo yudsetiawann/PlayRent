@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Unit;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class UnitSeeder extends Seeder
 {
@@ -12,6 +14,8 @@ class UnitSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->publishDefaultAssets();
+
         $units = [
             [
                 'code' => 'PS5-01',
@@ -19,6 +23,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS5,
                 'serial_number' => 'CFI-1218A-001',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps5-disc.webp',
                 'description' => 'Unit konsol PS5 Disc Edition dengan TV 4K HDR 55 inch dan 2 Controller DualSense.',
             ],
             [
@@ -27,6 +32,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS5,
                 'serial_number' => 'CFI-1218A-002',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps5-disc.webp',
                 'description' => 'Unit konsol PS5 Disc Edition ruang VIP dengan sofa empuk dan 2 Controller DualSense.',
             ],
             [
@@ -35,6 +41,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS5,
                 'serial_number' => 'CFI-2000B-003',
                 'status' => Unit::STATUS_IN_USE,
+                'photo' => 'units/ps5-slim.webp',
                 'description' => 'Unit konsol PS5 Slim Digital dengan akun langganan PS Plus Deluxe aktif.',
             ],
             [
@@ -43,6 +50,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS5,
                 'serial_number' => 'CFI-7000B-004',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps5-pro.jpg',
                 'description' => 'Unit konsol PlayStation 5 Pro tercanggih dengan grafis ray-tracing mutakhir di ruang VIP.',
             ],
             [
@@ -51,6 +59,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS4,
                 'serial_number' => 'CUH-7218B-011',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps4-pro.webp',
                 'description' => 'PS4 Pro resolusi 4K dengan 2 controller DualShock 4 dan TV 43 inch.',
             ],
             [
@@ -59,6 +68,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS4,
                 'serial_number' => 'CUH-2218A-012',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps4-slim.jpg',
                 'description' => 'PS4 Slim hemat daya, paket populer untuk main game petualangan & sepak bola.',
             ],
             [
@@ -67,6 +77,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS4,
                 'serial_number' => 'CUH-2218B-013',
                 'status' => Unit::STATUS_MAINTENANCE,
+                'photo' => 'units/ps4-slim.jpg',
                 'description' => 'Sedang dalam pembersihan kipas pendingin dan penggantian thermal paste berkala.',
             ],
             [
@@ -75,6 +86,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS4,
                 'serial_number' => 'CUH-7218B-014',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps4-pro.webp',
                 'description' => 'PS4 Pro stasiun reguler ke-4 dengan koleksi game multiplayer lengkap.',
             ],
             [
@@ -83,6 +95,7 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS3,
                 'serial_number' => 'CECH-4300C-021',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps3-slim.jpg',
                 'description' => 'PS3 Super Slim paket nostalgia game klasik PS3 lengkap dengan 2 controller.',
             ],
             [
@@ -91,12 +104,30 @@ class UnitSeeder extends Seeder
                 'type' => Unit::TYPE_PS3,
                 'serial_number' => 'CECH-4300C-022',
                 'status' => Unit::STATUS_AVAILABLE,
+                'photo' => 'units/ps3-slim.jpg',
                 'description' => 'PS3 Super Slim stasiun 2 dengan koleksi game balap dan aksi terpopuler.',
             ],
         ];
 
         foreach ($units as $unitData) {
             Unit::firstOrCreate(['code' => $unitData['code']], $unitData);
+        }
+    }
+
+    /**
+     * Salin aset foto bawaan per model ke storage/app/public/units secara otomatis.
+     */
+    private function publishDefaultAssets(): void
+    {
+        $sourceDir = database_path('seeders/assets/units');
+
+        if (! File::isDirectory($sourceDir)) {
+            return;
+        }
+
+        foreach (File::files($sourceDir) as $file) {
+            $targetPath = 'units/' . $file->getFilename();
+            Storage::disk('public')->put($targetPath, File::get($file->getPathname()));
         }
     }
 }

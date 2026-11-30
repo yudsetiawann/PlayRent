@@ -113,17 +113,13 @@ class UnitController extends Controller
 
             // Penanganan hapus foto lama jika dicentang
             if ($request->boolean('remove_photo') && $unit->photo) {
-                if (Storage::disk('public')->exists($unit->photo)) {
-                    Storage::disk('public')->delete($unit->photo);
-                }
+                $this->deleteUnusedPhoto($unit->photo, $unit->id);
                 $data['photo'] = null;
             }
 
             // Penanganan upload foto baru pengganti
             if ($request->hasFile('photo')) {
-                if ($unit->photo && Storage::disk('public')->exists($unit->photo)) {
-                    Storage::disk('public')->delete($unit->photo);
-                }
+                $this->deleteUnusedPhoto($unit->photo, $unit->id);
                 $data['photo'] = $request->file('photo')->store('units', 'public');
             }
 
@@ -151,15 +147,31 @@ class UnitController extends Controller
             return back()->with('error', "Unit konsol '{$unit->code}' tidak dapat dihapus karena memiliki riwayat transaksi sewa.");
         }
 
-        // Hapus file foto dari penyimpanan jika ada
-        if ($unit->photo && Storage::disk('public')->exists($unit->photo)) {
-            Storage::disk('public')->delete($unit->photo);
-        }
+        // Hapus file foto dari penyimpanan jika tidak dipakai unit lain
+        $this->deleteUnusedPhoto($unit->photo, $unit->id);
 
         $code = $unit->code;
         $unit->delete();
 
         return redirect()->route('units.index')
             ->with('success', "Unit konsol '{$code}' berhasil dihapus dari sistem.");
+    }
+
+    /**
+     * Hapus file foto dari disk public hanya jika tidak lagi dipakai oleh unit lain.
+     */
+    private function deleteUnusedPhoto(?string $photoPath, int $excludeUnitId): void
+    {
+        if (! $photoPath) {
+            return;
+        }
+
+        $stillUsedByOthers = Unit::where('id', '!=', $excludeUnitId)
+            ->where('photo', $photoPath)
+            ->exists();
+
+        if (! $stillUsedByOthers && Storage::disk('public')->exists($photoPath)) {
+            Storage::disk('public')->delete($photoPath);
+        }
     }
 }

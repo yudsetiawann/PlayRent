@@ -199,4 +199,42 @@ class UnitManagementTest extends TestCase
         $response->assertSessionHas('success');
         $this->assertDatabaseMissing('units', ['id' => $unit->id]);
     }
+
+    public function test_catalog_displays_unit_image_when_photo_exists_and_fallback_when_empty(): void
+    {
+        $unitWithoutPhoto = Unit::create([
+            'code' => 'PS4-NO-PHOTO',
+            'name' => 'PlayStation 4 Tanpa Foto',
+            'type' => Unit::TYPE_PS4,
+            'status' => Unit::STATUS_AVAILABLE,
+            'photo' => null,
+        ]);
+
+        $response = $this->get(route('catalog.units'));
+
+        $response->assertStatus(200);
+        $response->assertSee('units/ps5-disc.webp', false);
+        $response->assertSee('alt="PlayStation 5 Disc Edition #1 (PS5)"', false);
+        $response->assertSee($unitWithoutPhoto->name);
+        $response->assertSee('PS4 Gaming Station');
+    }
+
+    public function test_removing_photo_on_one_unit_does_not_delete_shared_model_asset(): void
+    {
+        $ps5One = Unit::where('code', 'PS5-01')->firstOrFail();
+
+        $response = $this->actingAs($this->admin)->put(route('units.update', $ps5One), [
+            'code' => $ps5One->code,
+            'name' => $ps5One->name,
+            'type' => $ps5One->type,
+            'serial_number' => $ps5One->serial_number,
+            'status' => $ps5One->status,
+            'description' => $ps5One->description,
+            'remove_photo' => '1',
+        ]);
+
+        $response->assertRedirect(route('units.index'));
+        $this->assertNull($ps5One->fresh()->photo);
+        $this->assertTrue(\Illuminate\Support\Facades\Storage::disk('public')->exists('units/ps5-disc.webp'));
+    }
 }
