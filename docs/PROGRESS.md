@@ -68,4 +68,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 8 | `c47b376` | `feat(rentals): implement walk-in rental, schedule collision prevention, tarif calculation, unit status sync, and tests` | 2026-11-30 |
 | Fase 9 | `ac3ddae` | `feat(rental-operations): implement session start, finish with overdue penalty, extend with conflict check, and cancel` | 2026-11-30 |
 | Fase 10 | `e93cebd` | `feat(payments): implement cashier payment processing, multi-method tender, and pdf receipt generation` | 2026-11-30 |
-| Fase 11 | `PENDING` | `feat(customer-portal): implement public catalog, self-booking, personal rental history, cancellation, and data isolation` | 2026-11-30 |
+| Fase 11 | `5712ee8` | `feat(customer-portal): implement public catalog, self-booking, personal rental history, cancellation, and data isolation` | 2026-11-30 |
