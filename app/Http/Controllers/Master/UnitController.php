@@ -146,6 +146,11 @@ class UnitController extends Controller
             return back()->with('error', "Unit '{$unit->code}' sedang aktif ({$unit->status_label}) dan tidak dapat dihapus.");
         }
 
+        // Proteksi Integritas Relasi: Unit yang memiliki riwayat transaksi dilarang dihapus
+        if ($unit->rentals()->exists()) {
+            return back()->with('error', "Unit konsol '{$unit->code}' tidak dapat dihapus karena memiliki riwayat transaksi sewa.");
+        }
+
         // Hapus file foto dari penyimpanan jika ada
         if ($unit->photo && Storage::disk('public')->exists($unit->photo)) {
             Storage::disk('public')->delete($unit->photo);

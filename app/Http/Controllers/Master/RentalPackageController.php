@@ -110,6 +110,11 @@ class RentalPackageController extends Controller
     {
         abort_unless(Auth::user()->can('packages.delete'), 403, 'Anda tidak memiliki hak akses untuk menghapus paket tarif.');
 
+        // Proteksi Integritas Relasi: Paket yang memiliki riwayat transaksi dilarang dihapus
+        if ($package->rentals()->exists()) {
+            return back()->with('error', "Paket sewa '{$package->name}' tidak dapat dihapus karena memiliki riwayat transaksi sewa.");
+        }
+
         $name = $package->name;
         $package->delete();
 
