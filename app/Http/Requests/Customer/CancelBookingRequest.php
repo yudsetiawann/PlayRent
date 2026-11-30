@@ -2,17 +2,28 @@
 
 namespace App\Http\Requests\Customer;
 
+use App\Models\Rental;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CancelBookingRequest extends FormRequest
 {
     /**
-     * Otorisasi: Pelanggan yang login diizinkan membatalkan booking miliknya.
+     * Otorisasi: Pengguna harus login dan merupakan pemilik sah dari pesanan booking tersebut.
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        $user = $this->user();
+        if (! $user) {
+            return false;
+        }
+
+        $rental = $this->route('rental');
+        if ($rental instanceof Rental) {
+            return $rental->customer && $rental->customer->user_id === $user->id;
+        }
+
+        return true;
     }
 
     /**
