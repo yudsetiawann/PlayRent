@@ -66,3 +66,4 @@ Dokumen ini memantau secara ketat pemenuhan seluruh persyaratan fitur tugas akhi
 | Fase 6 | `362113f` | `feat(packages): implement master rental packages with full crud, hourly rates, overdue penalty, rbac authorization, and tests` | 2026-11-30 |
 | Fase 7 | `5ea6692` | `feat(customers): implement customer management with walk-in registration, auto-code, rbac protection, and tests` | 2026-11-30 |
 | Fase 8 | `c47b376` | `feat(rentals): implement walk-in rental, schedule collision prevention, tarif calculation, unit status sync, and tests` | 2026-11-30 |
+| Fase 9 | `ac3ddae` | `feat(rental-operations): implement session start, finish with overdue penalty, extend with conflict check, and cancel` | 2026-11-30 |
