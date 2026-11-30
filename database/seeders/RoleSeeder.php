@@ -126,12 +126,17 @@ class RoleSeeder extends Seeder
         ]);
 
         // 4. Buat Akun Demo untuk 3 Role
+        $demoPassword = env('DEMO_USER_PASSWORD', 'password');
+        if (app()->environment('production') && $demoPassword === 'password') {
+            $this->command?->warn('PERINGATAN KEAMANAN: Password demo menggunakan nilai standar "password". Disarankan mengatur DEMO_USER_PASSWORD di .env hosting produksi.');
+        }
+
         $adminUser = User::firstOrCreate(
             ['email' => 'admin@playrent.test'],
             [
                 'name' => 'Administrator PlayRent',
                 'phone' => '081234567890',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($demoPassword),
                 'is_active' => true,
                 'email_verified_at' => now(),
             ]
@@ -143,7 +148,7 @@ class RoleSeeder extends Seeder
             [
                 'name' => 'Kasir PlayRent',
                 'phone' => '081234567891',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($demoPassword),
                 'is_active' => true,
                 'email_verified_at' => now(),
             ]
@@ -155,7 +160,7 @@ class RoleSeeder extends Seeder
             [
                 'name' => 'Pelanggan PlayRent',
                 'phone' => '081234567892',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($demoPassword),
                 'is_active' => true,
                 'email_verified_at' => now(),
             ]
