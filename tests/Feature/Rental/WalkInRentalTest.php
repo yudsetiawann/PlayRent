@@ -129,9 +129,9 @@ class WalkInRentalTest extends TestCase
 
         $this->assertEquals(Rental::STATUS_BOOKED, $newRental->status);
 
-        // Verifikasi status unit menjadi booked
+        // Verifikasi status unit tetap available karena jadwal booking lusa (> 30 menit ke depan)
         $unit->refresh();
-        $this->assertEquals(Unit::STATUS_BOOKED, $unit->status);
+        $this->assertEquals(Unit::STATUS_AVAILABLE, $unit->status);
     }
 
     public function test_schedule_collision_detection_blocks_overlapping_rental(): void

@@ -232,7 +232,7 @@ class ReportController extends Controller
         $rentals = $query->get();
 
         $totalRentals = $rentals->count();
-        $totalRevenue = $rentals->where('payment_status', Rental::PAYMENT_PAID)->sum('total_amount');
+        $totalRevenue = $rentals->sum(fn ($r) => $r->net_paid);
         $totalPenalty = $rentals->sum('penalty_amount');
         $totalDiscount = $rentals->sum('discount');
         $totalHours = $rentals->sum(fn ($r) => $r->package ? $r->package->duration_hours : 0);

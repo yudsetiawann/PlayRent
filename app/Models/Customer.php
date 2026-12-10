@@ -76,19 +76,19 @@ class Customer extends Model
      */
     public static function generateCode(): string
     {
-        $prefix = 'CUST-'.date('Ym').'-';
+        $prefix = 'CUST-'.now()->format('Ym').'-';
         $latest = static::where('code', 'like', $prefix.'%')
             ->orderBy('id', 'desc')
             ->first();
 
-        if (! $latest) {
-            return $prefix.'0001';
-        }
+        $nextNumber = $latest ? ((int) substr($latest->code, -4)) + 1 : 1;
 
-        $lastNumber = (int) substr($latest->code, -4);
-        $nextNumber = str_pad((string) ($lastNumber + 1), 4, '0', STR_PAD_LEFT);
+        do {
+            $code = $prefix.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+            $nextNumber++;
+        } while (static::where('code', $code)->exists());
 
-        return $prefix.$nextNumber;
+        return $code;
     }
 
     /**

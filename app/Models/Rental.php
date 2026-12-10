@@ -29,6 +29,8 @@ class Rental extends Model
 
     public const PAYMENT_PAID = 'paid';
 
+    public const PAYMENT_REFUNDED = 'refunded';
+
     // Jenis Rental
     public const TYPE_WALK_IN = 'walk_in';
 
@@ -42,9 +44,12 @@ class Rental extends Model
         'cashier_id',
         'rental_type',
         'start_time',
+        'started_at',
         'planned_end_time',
         'actual_end_time',
         'package_price',
+        'package_duration_hours',
+        'hourly_overdue_penalty',
         'additional_hours',
         'additional_fee',
         'overdue_minutes',
@@ -62,9 +67,12 @@ class Rental extends Model
     {
         return [
             'start_time' => 'datetime',
+            'started_at' => 'datetime',
             'planned_end_time' => 'datetime',
             'actual_end_time' => 'datetime',
             'package_price' => 'decimal:2',
+            'package_duration_hours' => 'integer',
+            'hourly_overdue_penalty' => 'decimal:2',
             'additional_hours' => 'integer',
             'additional_fee' => 'decimal:2',
             'overdue_minutes' => 'integer',
@@ -72,6 +80,19 @@ class Rental extends Model
             'discount' => 'decimal:2',
             'total_amount' => 'decimal:2',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Rental $rental) {
+            if ($rental->package_id && ($rental->package_duration_hours === null || $rental->hourly_overdue_penalty === null)) {
+                $pkg = RentalPackage::find($rental->package_id);
+                if ($pkg) {
+                    $rental->package_duration_hours ??= $pkg->duration_hours;
+                    $rental->hourly_overdue_penalty ??= $pkg->hourly_overdue_penalty;
+                }
+            }
+        });
     }
 
     /**
@@ -115,11 +136,57 @@ class Rental extends Model
     }
 
     /**
-     * Total nominal pembayaran yang telah diterima.
+     * Riwayat audit log perubahan status transaksi.
+     */
+    public function statusLogs(): HasMany
+    {
+        return $this->hasMany(RentalStatusLog::class)->orderBy('created_at');
+    }
+
+    /**
+     * Catat perubahan status transaksi secara terpusat (F9-02).
+     */
+    public function logStatusChange(?string $fromStatus, string $toStatus, ?int $userId = null, ?string $reason = null): RentalStatusLog
+    {
+        return $this->statusLogs()->create([
+            'from_status' => $fromStatus,
+            'to_status' => $toStatus,
+            'user_id' => $userId,
+            'reason' => $reason,
+            'created_at' => now(),
+        ]);
+    }
+
+    /**
+     * Total nominal pembayaran masuk (tidak termasuk refund).
      */
     public function getTotalPaidAttribute(): float
     {
-        return (float) $this->payments()->sum('amount');
+        return (float) $this->payments()->where('type', Payment::TYPE_PAYMENT)->sum('amount');
+    }
+
+    /**
+     * Total nominal dana yang telah dikembalikan (refund).
+     */
+    public function getTotalRefundedAttribute(): float
+    {
+        return (float) $this->payments()->where('type', Payment::TYPE_REFUND)->sum('amount');
+    }
+
+    /**
+     * Pembayaran bersih = total pembayaran masuk - total refund.
+     */
+    public function getNetPaidAttribute(): float
+    {
+        return max(0.0, $this->total_paid - $this->total_refunded);
+    }
+
+    /**
+     * Mengetahui apakah transaksi batal ini masih perlu pengembalian dana (K7).
+     */
+    public function getNeedsRefundAttribute(): bool
+    {
+        return $this->status === self::STATUS_CANCELLED && $this->net_paid > 0;
     }
 
     /**
@@ -127,7 +194,7 @@ class Rental extends Model
      */
     public function getRemainingBalanceAttribute(): float
     {
-        return max(0, (float) $this->total_amount - $this->total_paid);
+        return max(0, (float) $this->total_amount - $this->net_paid);
     }
 
     /**
@@ -144,6 +211,36 @@ class Rental extends Model
     public function getFormattedRemainingBalanceAttribute(): string
     {
         return 'Rp '.number_format($this->remaining_balance, 0, ',', '.');
+    }
+
+    /**
+     * Sinkronkan kolom payment_status berdasarkan pembayaran bersih vs total_amount.
+     */
+    public function syncPaymentStatus(): void
+    {
+        $totalPaid = $this->total_paid;
+        $netPaid = $this->net_paid;
+        $totalAmount = (float) $this->total_amount;
+
+        if ($this->status === self::STATUS_CANCELLED) {
+            if ($totalPaid > 0 && $netPaid <= 0 && $this->payment_status !== self::PAYMENT_REFUNDED) {
+                $this->update(['payment_status' => self::PAYMENT_REFUNDED]);
+            }
+
+            return;
+        }
+
+        if ($netPaid <= 0) {
+            $newStatus = self::PAYMENT_UNPAID;
+        } elseif ($netPaid >= $totalAmount) {
+            $newStatus = self::PAYMENT_PAID;
+        } else {
+            $newStatus = self::PAYMENT_PARTIALLY_PAID;
+        }
+
+        if ($this->payment_status !== $newStatus) {
+            $this->update(['payment_status' => $newStatus]);
+        }
     }
 
     /**
@@ -191,6 +288,7 @@ class Rental extends Model
             self::PAYMENT_UNPAID => 'Belum Lunas',
             self::PAYMENT_PARTIALLY_PAID => 'Sebagian',
             self::PAYMENT_PAID => 'Lunas',
+            self::PAYMENT_REFUNDED => 'Dikembalikan (Refund)',
             default => ucfirst($this->payment_status),
         };
     }
@@ -204,6 +302,7 @@ class Rental extends Model
             self::PAYMENT_UNPAID => 'bg-rose-50 text-rose-700 border-rose-200',
             self::PAYMENT_PARTIALLY_PAID => 'bg-amber-50 text-amber-700 border-amber-200',
             self::PAYMENT_PAID => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            self::PAYMENT_REFUNDED => 'bg-slate-100 text-slate-700 border-slate-300',
             default => 'bg-slate-50 text-slate-700 border-slate-200',
         };
     }
@@ -277,11 +376,32 @@ class Rental extends Model
     }
 
     /**
+     * Estimasi denda keterlambatan berjalan untuk sesi in_progress yang melewati batas toleransi.
+     */
+    public function getEstimatedPenaltyAttribute(): float
+    {
+        if ($this->status !== self::STATUS_IN_PROGRESS || ! $this->planned_end_time) {
+            return 0.0;
+        }
+
+        $now = now();
+        if (! $now->gt($this->planned_end_time->copy()->addMinutes(10))) {
+            return 0.0;
+        }
+
+        $overdueMinutes = (int) ceil($this->planned_end_time->diffInSeconds($now) / 60);
+        $overdueHours = (int) ceil($overdueMinutes / 60);
+        $rate = (float) ($this->hourly_overdue_penalty ?? $this->package?->hourly_overdue_penalty ?? 0);
+
+        return $overdueHours * $rate;
+    }
+
+    /**
      * Waktu mulai aktual sesi bermain.
      */
     public function getActualStartTimeAttribute()
     {
-        return $this->status === self::STATUS_BOOKED ? null : $this->start_time;
+        return $this->started_at ?? ($this->status === self::STATUS_BOOKED ? null : $this->start_time);
     }
 
     /**
@@ -309,19 +429,19 @@ class Rental extends Model
      */
     public static function generateCode(): string
     {
-        $prefix = 'TRX-'.date('Ymd').'-';
+        $prefix = 'TRX-'.now()->format('Ymd').'-';
         $latest = static::where('rental_code', 'like', $prefix.'%')
             ->orderBy('id', 'desc')
             ->first();
 
-        if (! $latest) {
-            return $prefix.'0001';
-        }
+        $nextNumber = $latest ? ((int) substr($latest->rental_code, -4)) + 1 : 1;
 
-        $lastNumber = (int) substr($latest->rental_code, -4);
-        $nextNumber = str_pad((string) ($lastNumber + 1), 4, '0', STR_PAD_LEFT);
+        do {
+            $code = $prefix.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+            $nextNumber++;
+        } while (static::where('rental_code', $code)->exists());
 
-        return $prefix.$nextNumber;
+        return $code;
     }
 
     /**

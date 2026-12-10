@@ -10,11 +10,13 @@ use App\Models\Rental;
 use App\Models\RentalPackage;
 use App\Models\Unit;
 use App\Services\RentalScheduleService;
+use App\Services\UnitStatusService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class CustomerBookingController extends Controller
@@ -108,7 +110,9 @@ class CustomerBookingController extends Controller
 
             // Verifikasi bentrok jadwal di dalam database transaction
             if ($scheduleService->hasCollision($unit->id, $startTime, $plannedEndTime)) {
-                abort(422, "Unit konsol '{$unit->name}' telah terisi oleh pesanan sewa lain pada jam yang dipilih.");
+                throw ValidationException::withMessages([
+                    'start_time' => "Unit konsol '{$unit->name}' telah terisi oleh pesanan sewa lain pada jam yang dipilih.",
+                ]);
             }
 
             $rental = Rental::create([
@@ -121,6 +125,8 @@ class CustomerBookingController extends Controller
                 'start_time' => $startTime,
                 'planned_end_time' => $plannedEndTime,
                 'package_price' => $package->price,
+                'package_duration_hours' => $package->duration_hours,
+                'hourly_overdue_penalty' => $package->hourly_overdue_penalty,
                 'discount' => 0.00,
                 'total_amount' => $package->price,
                 'status' => Rental::STATUS_BOOKED,
@@ -128,9 +134,8 @@ class CustomerBookingController extends Controller
                 'notes' => $request->notes,
             ]);
 
-            if ($unit->status === Unit::STATUS_AVAILABLE) {
-                $unit->update(['status' => Unit::STATUS_BOOKED]);
-            }
+            app(UnitStatusService::class)->sync($unit);
+            $rental->logStatusChange(null, Rental::STATUS_BOOKED, Auth::id(), 'Booking online pelanggan');
 
             return $rental;
         });
@@ -170,23 +175,17 @@ class CustomerBookingController extends Controller
         }
 
         DB::transaction(function () use ($request, $rental) {
+            $unit = Unit::lockForUpdate()->findOrFail($rental->unit_id);
+            $rental = Rental::lockForUpdate()->findOrFail($rental->id);
+
             $rental->update([
                 'status' => Rental::STATUS_CANCELLED,
                 'cancellation_reason' => $request->cancellation_reason,
                 'actual_end_time' => now(),
             ]);
 
-            $unit = $rental->unit;
-            if ($unit && $unit->status !== Unit::STATUS_MAINTENANCE) {
-                $hasOther = Rental::where('unit_id', $unit->id)
-                    ->whereIn('status', [Rental::STATUS_BOOKED, Rental::STATUS_IN_PROGRESS])
-                    ->where('id', '!=', $rental->id)
-                    ->exists();
-
-                if (! $hasOther) {
-                    $unit->update(['status' => Unit::STATUS_AVAILABLE]);
-                }
-            }
+            app(UnitStatusService::class)->sync($unit);
+            $rental->logStatusChange(Rental::STATUS_BOOKED, Rental::STATUS_CANCELLED, Auth::id(), $request->cancellation_reason);
         });
 
         return redirect()->route('customer.bookings.index')

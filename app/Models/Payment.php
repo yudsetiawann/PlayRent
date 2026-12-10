@@ -16,8 +16,13 @@ class Payment extends Model
 
     public const METHOD_QRIS = 'qris';
 
+    public const TYPE_PAYMENT = 'payment';
+
+    public const TYPE_REFUND = 'refund';
+
     protected $fillable = [
         'payment_code',
+        'type',
         'rental_id',
         'cashier_id',
         'amount',
@@ -27,6 +32,7 @@ class Payment extends Model
         'payment_date',
         'reference_number',
         'notes',
+        'refund_reason',
     ];
 
     protected function casts(): array
@@ -97,18 +103,18 @@ class Payment extends Model
      */
     public static function generateCode(): string
     {
-        $prefix = 'PAY-'.date('Ymd').'-';
+        $prefix = 'PAY-'.now()->format('Ymd').'-';
         $latest = static::where('payment_code', 'like', $prefix.'%')
             ->orderBy('id', 'desc')
             ->first();
 
-        if (! $latest) {
-            return $prefix.'0001';
-        }
+        $nextNumber = $latest ? ((int) substr($latest->payment_code, -4)) + 1 : 1;
 
-        $lastNumber = (int) substr($latest->payment_code, -4);
-        $nextNumber = str_pad((string) ($lastNumber + 1), 4, '0', STR_PAD_LEFT);
+        do {
+            $code = $prefix.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+            $nextNumber++;
+        } while (static::where('payment_code', $code)->exists());
 
-        return $prefix.$nextNumber;
+        return $code;
     }
 }

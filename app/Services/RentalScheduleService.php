@@ -53,14 +53,18 @@ class RentalScheduleService
     {
         $start = Carbon::parse($startTime);
         $end = Carbon::parse($endTime);
+        $now = now();
 
         $query = Rental::query()
             ->where('unit_id', $unitId)
             ->whereIn('status', [Rental::STATUS_BOOKED, Rental::STATUS_IN_PROGRESS])
-            ->where(function (Builder $q) use ($start, $end) {
-                // S1 < E2 AND E1 > S2
-                $q->where('start_time', '<', $end)
-                    ->where('planned_end_time', '>', $start);
+            ->where('start_time', '<', $end)
+            ->where(function (Builder $q) use ($start, $now) {
+                // Untuk sesi in_progress yang melewati planned_end_time, akhir efektif = max(planned_end_time, now())
+                $q->where('planned_end_time', '>', $start);
+                if ($now->gte($start)) {
+                    $q->orWhere('status', Rental::STATUS_IN_PROGRESS);
+                }
             });
 
         if ($excludeRentalId) {

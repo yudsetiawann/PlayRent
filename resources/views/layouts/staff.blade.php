@@ -131,12 +131,12 @@
         <!-- Main Column -->
         <div class="flex-1 min-w-0 flex flex-col">
             <!-- Topbar -->
-            <header class="sticky top-0 z-30 h-16 bg-surface/90 backdrop-blur border-b border-line px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" @click="sidebarOpen = true" class="lg:hidden p-2 rounded-md border border-line bg-surface-2 text-ink min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Buka sidebar">
+            <header class="sticky top-0 z-30 min-h-[4rem] py-3 bg-surface/90 backdrop-blur border-b border-line px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <button type="button" @click="sidebarOpen = true" class="lg:hidden p-2 rounded-md border border-line bg-surface-2 text-ink min-h-[40px] min-w-[40px] flex items-center justify-center shrink-0" aria-label="Buka sidebar">
                         <x-icon name="menu" class="w-5 h-5" />
                     </button>
-                    <div class="min-w-0 truncate">
+                    <div class="min-w-0 flex-1 py-0.5">
                         @isset($header)
                             {{ $header }}
                         @else

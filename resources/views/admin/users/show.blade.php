@@ -1,33 +1,24 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <a href="{{ route('admin.users.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-espresso-700 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                </a>
-                <div>
-                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
-                        Detail Pengguna: {{ $user->name }}
-                    </h2>
-                    <p class="text-sm text-espresso-500 mt-0.5">
-                        Informasi lengkap akun, kontak, peran, dan daftar seluruh hak akses (*permissions*).
-                    </p>
-                </div>
-            </div>
-            @can('users.edit')
-                <div>
-                    <a href="{{ route('admin.users.edit', $user) }}" class="inline-flex items-center px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-medium text-sm rounded-lg shadow-xs transition">
-                        <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                        Edit Pengguna
-                    </a>
-                </div>
-            @endcan
-        </div>
+        <span class="font-display font-bold text-base sm:text-lg text-ink">Detail Pengguna: {{ $user->name }}</span>
     </x-slot>
+
+    <div class="space-y-6">
+        <x-page-header
+            eyebrow="Manajemen Pengguna"
+            title="Detail Pengguna: {{ $user->name }}"
+            description="Informasi lengkap akun, kontak, peran, dan daftar seluruh hak akses."
+        >
+            <x-slot name="actions">
+                <x-button variant="secondary" size="sm" :href="route('admin.users.index')">
+                    <x-icon name="arrow-left" class="w-4 h-4" />
+                    Kembali
+                </x-button>
+                @can('users.edit')
+                    <x-button variant="primary" size="sm" :href="route('admin.users.edit', $user)">Edit Pengguna</x-button>
+                @endcan
+            </x-slot>
+        </x-page-header>
 
     <div class="space-y-6 max-w-5xl">
         <!-- Kartu Identitas Pengguna -->
@@ -132,5 +123,6 @@
                 @endforelse
             </div>
         </div>
+    </div>
     </div>
 </x-app-layout>

@@ -53,9 +53,10 @@ Route::middleware('auth')->group(function () {
         Route::post('rentals/{rental}/extend', [RentalOperationController::class, 'extend'])->name('rentals.extend');
         Route::post('rentals/{rental}/cancel', [RentalOperationController::class, 'cancel'])->name('rentals.cancel');
 
-        // Pembayaran Kasir (Fase 10)
+        // Pembayaran & Refund Kasir (Fase 10 & K7)
         Route::get('rentals/{rental}/pay', [PaymentController::class, 'create'])->name('payments.create');
         Route::post('rentals/{rental}/pay', [PaymentController::class, 'store'])->name('payments.store');
+        Route::post('rentals/{rental}/refund', [PaymentController::class, 'refund'])->name('payments.refund');
     });
 
     // Cetak & Unduh Struk Pembayaran PDF (Admin, Kasir, & Pelanggan Pemilik)

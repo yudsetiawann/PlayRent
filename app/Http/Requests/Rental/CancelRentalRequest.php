@@ -2,17 +2,28 @@
 
 namespace App\Http\Requests\Rental;
 
+use App\Models\Rental;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CancelRentalRequest extends FormRequest
 {
     /**
-     * Otorisasi: Hanya user dengan hak akses rentals.cancel yang diizinkan.
+     * Otorisasi: Kasir hanya boleh membatalkan booking (booked); sesi in_progress hanya Admin (K5).
      */
     public function authorize(): bool
     {
-        return $this->user()->can('rentals.cancel');
+        $user = $this->user();
+        if (! $user || ! $user->can('rentals.cancel')) {
+            return false;
+        }
+
+        $rental = $this->route('rental');
+        if ($rental instanceof Rental && $rental->status === Rental::STATUS_IN_PROGRESS && ! $user->hasRole('admin')) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -22,8 +33,11 @@ class CancelRentalRequest extends FormRequest
      */
     public function rules(): array
     {
+        $rental = $this->route('rental');
+        $minLength = ($rental instanceof Rental && $rental->status === Rental::STATUS_IN_PROGRESS) ? 10 : 5;
+
         return [
-            'cancellation_reason' => ['required', 'string', 'min:5', 'max:500'],
+            'cancellation_reason' => ['required', 'string', "min:{$minLength}", 'max:500'],
         ];
     }
 
@@ -32,9 +46,12 @@ class CancelRentalRequest extends FormRequest
      */
     public function messages(): array
     {
+        $rental = $this->route('rental');
+        $minLength = ($rental instanceof Rental && $rental->status === Rental::STATUS_IN_PROGRESS) ? 10 : 5;
+
         return [
             'cancellation_reason.required' => 'Alasan pembatalan transaksi sewa wajib diisi.',
-            'cancellation_reason.min' => 'Alasan pembatalan minimal harus 5 karakter.',
+            'cancellation_reason.min' => "Alasan pembatalan minimal harus {$minLength} karakter.",
             'cancellation_reason.max' => 'Alasan pembatalan maksimal 500 karakter.',
         ];
     }

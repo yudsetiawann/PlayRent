@@ -30,7 +30,7 @@ class StorePaymentRequest extends FormRequest
             'payment_method' => ['required', Rule::in([Payment::METHOD_CASH, Payment::METHOD_TRANSFER, Payment::METHOD_QRIS])],
             'amount' => ['required', 'numeric', 'min:100'],
             'cash_tendered' => ['nullable', 'numeric', 'min:0'],
-            'reference_number' => ['nullable', 'string', 'max:100'],
+            'reference_number' => ['nullable', 'required_if:payment_method,transfer,qris', 'string', 'max:100'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ];
     }
@@ -47,6 +47,7 @@ class StorePaymentRequest extends FormRequest
             'amount.numeric' => 'Nominal pembayaran harus berupa angka.',
             'amount.min' => 'Nominal pembayaran minimal adalah Rp 100.',
             'cash_tendered.numeric' => 'Uang tunai yang diterima harus berupa angka.',
+            'reference_number.required_if' => 'Nomor referensi wajib diisi untuk metode pembayaran Transfer Bank atau QRIS.',
             'reference_number.max' => 'Nomor referensi bukti transfer/QRIS maksimal 100 karakter.',
             'notes.max' => 'Catatan pembayaran maksimal 1000 karakter.',
         ];
@@ -71,21 +72,21 @@ class StorePaymentRequest extends FormRequest
                 return;
             }
 
-            // 1. Cek apakah transaksi sewa sudah lunas
-            if ($rental->payment_status === Rental::PAYMENT_PAID) {
-                $v->errors()->add('amount', 'Transaksi sewa ini sudah lunas sebelumnya.');
-
-                return;
-            }
-
-            // 2. Cek apakah transaksi sewa berstatus batal
+            // 1. Cek apakah transaksi sewa berstatus batal
             if ($rental->status === Rental::STATUS_CANCELLED) {
                 $v->errors()->add('amount', 'Transaksi sewa yang telah dibatalkan tidak dapat menerima pembayaran.');
 
                 return;
             }
 
+            // 2. Cek apakah masih ada sisa tagihan (bukan berdasarkan string payment_status)
             $remaining = $rental->remaining_balance;
+            if ($remaining <= 0) {
+                $v->errors()->add('amount', 'Transaksi sewa ini sudah lunas sebelumnya.');
+
+                return;
+            }
+
             $payAmount = (float) $this->amount;
 
             // 3. Batasi agar pembayaran tidak melebihi sisa tagihan
@@ -101,6 +102,18 @@ class StorePaymentRequest extends FormRequest
                 $tendered = (float) $this->cash_tendered;
                 if ($tendered < $payAmount) {
                     $v->errors()->add('cash_tendered', 'Uang tunai yang diterima dari pelanggan kurang dari nominal pembayaran yang harus dibayar.');
+                }
+            }
+
+            // 5. Untuk transfer/QRIS, tolak nomor referensi duplikat pada metode yang sama
+            if (in_array($this->payment_method, [Payment::METHOD_TRANSFER, Payment::METHOD_QRIS], true) && $this->filled('reference_number')) {
+                $duplicateRef = Payment::where('type', Payment::TYPE_PAYMENT)
+                    ->where('payment_method', $this->payment_method)
+                    ->where('reference_number', $this->reference_number)
+                    ->exists();
+
+                if ($duplicateRef) {
+                    $v->errors()->add('reference_number', 'Nomor referensi ini sudah pernah digunakan pada metode pembayaran yang sama.');
                 }
             }
         });

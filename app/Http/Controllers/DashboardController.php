@@ -44,9 +44,11 @@ class DashboardController extends Controller
         $today = Carbon::today();
         $startOfMonth = Carbon::now()->startOfMonth();
 
-        // 1. Metrik Keuangan
-        $omzetToday = (float) Payment::whereDate('payment_date', $today)->sum('amount');
-        $omzetMonth = (float) Payment::where('payment_date', '>=', $startOfMonth)->sum('amount');
+        // 1. Metrik Keuangan (Pembayaran bersih = payment - refund)
+        $omzetToday = (float) Payment::where('type', Payment::TYPE_PAYMENT)->whereDate('payment_date', $today)->sum('amount')
+            - (float) Payment::where('type', Payment::TYPE_REFUND)->whereDate('payment_date', $today)->sum('amount');
+        $omzetMonth = (float) Payment::where('type', Payment::TYPE_PAYMENT)->where('payment_date', '>=', $startOfMonth)->sum('amount')
+            - (float) Payment::where('type', Payment::TYPE_REFUND)->where('payment_date', '>=', $startOfMonth)->sum('amount');
         $totalRentals = Rental::count();
         $rentalsThisMonth = Rental::where('created_at', '>=', $startOfMonth)->count();
 
@@ -125,9 +127,17 @@ class DashboardController extends Controller
             ->orderBy('start_time')
             ->get();
 
-        // 3. Ringkasan Kas Kasir Hari Ini
-        $cashierTodayTotal = (float) Payment::whereDate('payment_date', $today)->sum('amount');
-        $cashierTransactionsCount = Payment::whereDate('payment_date', $today)->count();
+        // 3. Ringkasan Kas Kasir Hari Ini (Bersih = payment - refund)
+        $cashierTodayTotal = (float) Payment::where('type', Payment::TYPE_PAYMENT)->whereDate('payment_date', $today)->sum('amount')
+            - (float) Payment::where('type', Payment::TYPE_REFUND)->whereDate('payment_date', $today)->sum('amount');
+        $cashierTransactionsCount = Payment::where('type', Payment::TYPE_PAYMENT)->whereDate('payment_date', $today)->count();
+
+        // Transaksi batal yang masih perlu refund (K7)
+        $needsRefundRentals = Rental::where('status', Rental::STATUS_CANCELLED)
+            ->with(['customer', 'unit', 'payments'])
+            ->get()
+            ->filter->needs_refund
+            ->values();
 
         // 4. Konsol Siap Pakai (Available)
         $availableUnits = Unit::where('status', Unit::STATUS_AVAILABLE)
@@ -146,7 +156,8 @@ class DashboardController extends Controller
             'cashierTodayTotal',
             'cashierTransactionsCount',
             'availableUnits',
-            'unpaidRentalsCount'
+            'unpaidRentalsCount',
+            'needsRefundRentals'
         ));
     }
 

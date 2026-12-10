@@ -5,7 +5,7 @@
 
     <div class="space-y-6">
         <x-page-header
-            eyebrow="Manajerial &amp; Akuntansi"
+            eyebrow="Manajerial & Akuntansi"
             title="Laporan Transaksi &amp; Pendapatan"
             description="Rekapitulasi omzet keuangan, durasi pemakaian konsol PlayStation, dan rincian transaksi per periode."
         >

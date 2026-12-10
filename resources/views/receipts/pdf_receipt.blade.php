@@ -166,8 +166,17 @@
             <td class="text-right font-bold uppercase">{{ $payment->payment_method_label }}</td>
         </tr>
         <tr>
-            <td>Nominal Dibayar</td>
-            <td class="text-right font-bold">{{ $payment->formatted_amount }}</td>
+            <td>{{ $payment->type === 'refund' ? 'Nominal Refund' : 'Nominal Dibayar' }}</td>
+            <td class="text-right font-bold">{{ $payment->type === 'refund' ? '-' : '' }}{{ $payment->formatted_amount }}</td>
+        </tr>
+        @if($payment->type === 'refund' && $payment->refund_reason)
+            <tr>
+                <td colspan="2" style="font-size: 7.5px; color: #333;">Alasan Refund: {{ $payment->refund_reason }}</td>
+            </tr>
+        @endif
+        <tr>
+            <td>Pembayaran Bersih</td>
+            <td class="text-right">Rp {{ number_format($payment->rental->net_paid, 0, ',', '.') }}</td>
         </tr>
         @if($payment->payment_method === 'cash' && $payment->cash_tendered)
             <tr>
@@ -192,12 +201,21 @@
     <!-- Status Stamp Lunas -->
     <div class="text-center">
         <div class="badge-lunas">
-            *** {{ $payment->rental->payment_status === 'paid' ? 'L U N A S' : 'SEBAGIAN' }} ***
+            @if($payment->type === 'refund')
+                *** BUKTI REFUND ***
+            @elseif($payment->rental->payment_status === 'paid')
+                *** L U N A S ***
+            @elseif($payment->rental->payment_status === 'refunded')
+                *** R E F U N D E D ***
+            @else
+                *** SEBAGIAN (SISA: {{ $payment->rental->formatted_remaining_balance }}) ***
+            @endif
         </div>
     </div>
 
     <!-- Footer Struk -->
     <div class="text-center" style="font-size: 7.5px; margin-top: 4px; color: #333;">
+        <div>Aturan denda: toleransi 10 mnt, pembulatan per jam.</div>
         <div>Terima kasih telah bermain di PlayRent!</div>
         <div>Simpan struk ini sebagai bukti pembayaran sah.</div>
         <div style="margin-top: 2px;">WiFi: <strong>PlayRent-Lounge</strong> | Pass: <strong>mainpsyuk</strong></div>

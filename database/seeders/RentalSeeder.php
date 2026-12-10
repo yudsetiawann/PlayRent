@@ -47,11 +47,11 @@ class RentalSeeder extends Seeder
                 $start = (clone $date)->setTime($hour, 0);
                 $plannedEnd = (clone $start)->addHours($package->duration_hours);
 
-                // 20% kemungkinan ada denda keterlambatan
+                // 20% kemungkinan ada denda keterlambatan (telat 25 menit -> denda resmi 1 jam)
                 $hasPenalty = ($seq === 2);
-                $penaltyHours = $hasPenalty ? 1 : 0;
-                $penaltyAmount = $hasPenalty ? (float) $package->overdue_penalty_per_hour : 0.00;
-                $actualEnd = (clone $plannedEnd)->addHours($penaltyHours)->addMinutes($hasPenalty ? 15 : 0);
+                $overdueMinutes = $hasPenalty ? 25 : 0;
+                $penaltyAmount = $hasPenalty ? (float) $package->hourly_overdue_penalty : 0.00;
+                $actualEnd = (clone $plannedEnd)->addMinutes($overdueMinutes);
 
                 $totalAmount = (float) $package->price + $penaltyAmount;
 
@@ -63,15 +63,17 @@ class RentalSeeder extends Seeder
                     'cashier_id' => $cashier?->id,
                     'rental_type' => Rental::TYPE_WALK_IN,
                     'start_time' => $start,
+                    'started_at' => $start,
                     'planned_end_time' => $plannedEnd,
                     'actual_end_time' => $actualEnd,
                     'package_price' => $package->price,
                     'discount' => 0.00,
+                    'overdue_minutes' => $overdueMinutes,
                     'penalty_fee' => $penaltyAmount,
                     'total_amount' => $totalAmount,
                     'status' => Rental::STATUS_COMPLETED,
                     'payment_status' => Rental::PAYMENT_PAID,
-                    'notes' => $hasPenalty ? 'Selesai melewati batas waktu, dikenakan denda resmi 1 jam.' : 'Sesi bermain selesai tepat waktu.',
+                    'notes' => $hasPenalty ? 'Selesai melewati batas waktu (25 menit), dikenakan denda resmi 1 jam.' : 'Sesi bermain selesai tepat waktu.',
                 ]);
             }
         }

@@ -209,7 +209,7 @@ class CustomerPortalTest extends TestCase
             'notes' => 'Tolong siapkan game FIFA 24 ya bang.',
         ]);
 
-        $this->assertEquals(Unit::STATUS_BOOKED, $this->ps5Unit->fresh()->status);
+        $this->assertEquals(Unit::STATUS_AVAILABLE, $this->ps5Unit->fresh()->status);
     }
 
     public function test_customer_booking_is_blocked_on_schedule_collision(): void

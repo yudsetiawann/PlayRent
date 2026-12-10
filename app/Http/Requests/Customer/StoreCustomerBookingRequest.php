@@ -75,6 +75,13 @@ class StoreCustomerBookingRequest extends FormRequest
                 return;
             }
 
+            // 1.5. Cek apakah paket tarif masih aktif
+            if (! $package->is_active) {
+                $v->errors()->add('package_id', "Paket sewa '{$package->name}' sedang dinonaktifkan dan tidak dapat dipilih.");
+
+                return;
+            }
+
             // 2. Tipe konsol paket harus cocok dengan unit fisik
             if ($package->console_type !== RentalPackage::CONSOLE_ALL && $package->console_type !== $unit->type) {
                 $v->errors()->add('package_id', "Paket sewa '{$package->name}' hanya berlaku untuk konsol {$package->console_type}, sedangkan unit yang Anda pilih adalah tipe {$unit->type}.");
@@ -90,8 +97,21 @@ class StoreCustomerBookingRequest extends FormRequest
                 return;
             }
 
-            // 4. Hitung rencana waktu selesai dan validasi bentrok jadwal
+            // 4. Hitung rencana waktu selesai dan validasi jam operasional outlet
             $plannedEndTime = (clone $startTime)->addHours($package->duration_hours);
+
+            $openStr = (string) config('playrent.opening_time', '08:00');
+            $closeStr = (string) config('playrent.closing_time', '23:00');
+            $openAt = $startTime->copy()->setTimeFromTimeString($openStr);
+            $closeAt = $startTime->copy()->setTimeFromTimeString($closeStr);
+
+            if ($startTime->toDateString() !== $plannedEndTime->toDateString() || $startTime->lt($openAt) || $plannedEndTime->gt($closeAt)) {
+                $v->errors()->add('start_time', "Booking online hanya tersedia pada jam operasional outlet ({$openStr} - {$closeStr} WIB) di hari yang sama.");
+
+                return;
+            }
+
+            // 5. Validasi bentrok jadwal
             $scheduleService = app(RentalScheduleService::class);
             $conflict = $scheduleService->findConflictingRental($unit->id, $startTime, $plannedEndTime);
 

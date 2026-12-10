@@ -1,68 +1,44 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center space-x-3">
-                <a href="{{ route('customers.index') }}" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-espresso-700 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                </a>
-                <div>
-                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
-                        Detail Profil Pelanggan
-                    </h2>
-                    <p class="text-sm text-espresso-500 mt-0.5">
-                        Informasi lengkap akun dan riwayat aktivitas pelanggan PlayRent.
-                    </p>
-                </div>
-            </div>
+        <span class="font-display font-bold text-base sm:text-lg text-ink">Detail Profil Pelanggan</span>
+    </x-slot>
 
-            <div class="flex items-center gap-2">
+    <div class="space-y-6">
+        <x-page-header
+            eyebrow="Data Pelanggan"
+            title="Detail Profil Pelanggan"
+            description="Informasi lengkap akun dan riwayat aktivitas pelanggan PlayRent."
+        >
+            <x-slot name="actions">
+                <x-button variant="secondary" size="sm" :href="route('customers.index')">
+                    <x-icon name="arrow-left" class="w-4 h-4" />
+                    Kembali
+                </x-button>
                 @can('customers.edit')
-                    <a href="{{ route('customers.edit', $customer) }}" class="inline-flex items-center px-4 py-2 bg-coral-500 hover:bg-coral-600 text-white font-medium text-sm rounded-lg shadow-xs transition">
-                        <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                        Edit Pelanggan
-                    </a>
+                    <x-button variant="primary" size="sm" :href="route('customers.edit', $customer)">Edit Pelanggan</x-button>
                 @endcan
-
                 @can('customers.delete')
-                    <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-customer-deletion-{{ $customer->id }}')" class="inline-flex items-center px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-medium text-sm rounded-lg transition">
-                        <svg class="w-4 h-4 me-1.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
+                    <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-customer-deletion-{{ $customer->id }}')" class="px-3.5 py-2 rounded-md bg-status-maintenance-bg text-status-maintenance-fg border border-status-maintenance-border text-xs font-bold">
                         Hapus
                     </button>
-
-                    <x-modal name="confirm-customer-deletion-{{ $customer->id }}" focusable>
-                        <form method="POST" action="{{ route('customers.destroy', $customer) }}" class="p-6">
-                            @csrf
-                            @method('DELETE')
-
-                            <h3 class="text-lg font-bold text-espresso-900">
-                                Konfirmasi Hapus Data Pelanggan
-                            </h3>
-
-                            <p class="mt-2 text-sm text-espresso-700">
-                                Apakah Anda yakin ingin menghapus pelanggan <strong>{{ $customer->name }}</strong> (Kode: <code>{{ $customer->code }}</code>)? Tindakan ini tidak dapat dibatalkan.
-                            </p>
-
-                            <div class="mt-6 flex justify-end gap-3">
-                                <x-secondary-button x-on:click="$dispatch('close')">
-                                    Batal
-                                </x-secondary-button>
-
-                                <x-danger-button>
-                                    Ya, Hapus Pelanggan
-                                </x-danger-button>
-                            </div>
-                        </form>
-                    </x-modal>
                 @endcan
-            </div>
-        </div>
-    </x-slot>
+            </x-slot>
+        </x-page-header>
+
+        @can('customers.delete')
+            <x-modal name="confirm-customer-deletion-{{ $customer->id }}" focusable>
+                <form method="POST" action="{{ route('customers.destroy', $customer) }}" class="p-6">
+                    @csrf
+                    @method('DELETE')
+                    <h3 class="type-h3 text-ink">Konfirmasi Hapus Data Pelanggan</h3>
+                    <p class="mt-2 text-sm text-muted">Apakah Anda yakin ingin menghapus pelanggan <strong>{{ $customer->name }}</strong> (Kode: <code>{{ $customer->code }}</code>)? Tindakan ini tidak dapat dibatalkan.</p>
+                    <div class="mt-6 flex justify-end gap-2">
+                        <x-secondary-button x-on:click="$dispatch('close')">Batal</x-secondary-button>
+                        <x-danger-button>Ya, Hapus Pelanggan</x-danger-button>
+                    </div>
+                </form>
+            </x-modal>
+        @endcan
 
     <div class="space-y-6 max-w-5xl">
         <!-- Kartu Profil Utama -->
@@ -199,5 +175,6 @@
                 <p class="text-xs text-espresso-500 mt-1">Transaksi rental untuk pelanggan ini akan tercatat secara otomatis pada modul Transaksi Rental.</p>
             </div>
         </div>
+    </div>
     </div>
 </x-app-layout>

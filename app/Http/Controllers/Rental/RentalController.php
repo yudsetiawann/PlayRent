@@ -10,11 +10,13 @@ use App\Models\Rental;
 use App\Models\RentalPackage;
 use App\Models\Unit;
 use App\Services\RentalScheduleService;
+use App\Services\UnitStatusService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class RentalController extends Controller
@@ -102,7 +104,9 @@ class RentalController extends Controller
 
             // Verifikasi ganda pencegahan bentrok jadwal di dalam database transaction
             if ($scheduleService->hasCollision($unit->id, $startTime, $plannedEndTime)) {
-                abort(422, "Unit '{$unit->name}' telah terisi oleh jadwal sewa lain pada jam yang dipilih.");
+                throw ValidationException::withMessages([
+                    'unit_id' => "Unit '{$unit->name}' telah terisi oleh jadwal sewa lain pada jam yang dipilih.",
+                ]);
             }
 
             $packagePrice = $package->price;
@@ -120,8 +124,11 @@ class RentalController extends Controller
                 'cashier_id' => Auth::id(),
                 'rental_type' => Rental::TYPE_WALK_IN,
                 'start_time' => $startTime,
+                'started_at' => $startImmediately ? $startTime : null,
                 'planned_end_time' => $plannedEndTime,
                 'package_price' => $packagePrice,
+                'package_duration_hours' => $package->duration_hours,
+                'hourly_overdue_penalty' => $package->hourly_overdue_penalty,
                 'additional_hours' => 0,
                 'additional_fee' => 0.00,
                 'overdue_minutes' => 0,
@@ -133,18 +140,28 @@ class RentalController extends Controller
                 'notes' => $request->notes,
             ]);
 
-            // Sinkronisasi otomatis status unit fisik
-            if ($initialStatus === Rental::STATUS_IN_PROGRESS) {
-                $unit->update(['status' => Unit::STATUS_IN_USE]);
-            } elseif ($unit->status === Unit::STATUS_AVAILABLE) {
-                $unit->update(['status' => Unit::STATUS_BOOKED]);
-            }
+            app(UnitStatusService::class)->sync($unit);
+            $rental->logStatusChange(null, $initialStatus, Auth::id(), $startImmediately ? 'Walk-in mulai langsung' : 'Jadwal walk-in dibuat');
 
             return $rental;
         });
 
-        return redirect()->route('rentals.show', $rental)
+        $openStr = (string) config('playrent.opening_time', '08:00');
+        $closeStr = (string) config('playrent.closing_time', '23:00');
+        $openAt = $rental->start_time->copy()->setTimeFromTimeString($openStr);
+        $closeAt = $rental->start_time->copy()->setTimeFromTimeString($closeStr);
+        $outsideHours = $rental->start_time->toDateString() !== $rental->planned_end_time->toDateString()
+            || $rental->start_time->lt($openAt)
+            || $rental->planned_end_time->gt($closeAt);
+
+        $redirect = redirect()->route('rentals.show', $rental)
             ->with('success', "Transaksi sewa '{$rental->rental_code}' berhasil dibuat. Unit '{$rental->unit->name}' siap digunakan.");
+
+        if ($outsideHours) {
+            $redirect->with('warning', "Catatan: Transaksi ini berada di luar jam operasional standar ({$openStr} - {$closeStr} WIB).");
+        }
+
+        return $redirect;
     }
 
     /**
@@ -154,7 +171,7 @@ class RentalController extends Controller
     {
         abort_unless(Auth::user()->can('rentals.view'), 403, 'Anda tidak memiliki hak akses untuk melihat rincian transaksi sewa.');
 
-        $rental->load(['customer', 'unit', 'package', 'cashier', 'payments']);
+        $rental->load(['customer', 'unit', 'package', 'cashier', 'payments', 'statusLogs.user']);
 
         return view('rentals.show', compact('rental'));
     }
@@ -184,14 +201,18 @@ class RentalController extends Controller
                 ->with('error', 'Hanya transaksi berstatus Dipesan (Booking) yang dapat diubah.');
         }
 
-        $discount = (float) ($request->input('discount', $rental->discount) ?? 0);
-        $totalAmount = max(0, $rental->package_price + $rental->additional_fee + $rental->penalty_fee - $discount);
+        DB::transaction(function () use ($request, $rental) {
+            $rental = Rental::lockForUpdate()->findOrFail($rental->id);
+            $discount = (float) ($request->input('discount', $rental->discount) ?? 0);
+            $totalAmount = max(0, $rental->package_price + $rental->additional_fee + $rental->penalty_fee - $discount);
 
-        $rental->update([
-            'discount' => $discount,
-            'total_amount' => $totalAmount,
-            'notes' => $request->notes,
-        ]);
+            $rental->update([
+                'discount' => $discount,
+                'total_amount' => $totalAmount,
+                'notes' => $request->notes,
+            ]);
+            $rental->syncPaymentStatus();
+        });
 
         return redirect()->route('rentals.show', $rental)
             ->with('success', "Data transaksi sewa '{$rental->rental_code}' berhasil diperbarui.");
@@ -211,20 +232,12 @@ class RentalController extends Controller
         }
 
         DB::transaction(function () use ($rental) {
-            $unit = $rental->unit;
+            $unit = Unit::lockForUpdate()->findOrFail($rental->unit_id);
+            $rental = Rental::lockForUpdate()->findOrFail($rental->id);
 
             $rental->delete();
 
-            // Jika tidak ada transaksi lain yang aktif pada unit ini, kembalikan status ke tersedia
-            if ($unit && $unit->status !== Unit::STATUS_MAINTENANCE) {
-                $hasOtherActiveRental = Rental::where('unit_id', $unit->id)
-                    ->whereIn('status', [Rental::STATUS_BOOKED, Rental::STATUS_IN_PROGRESS])
-                    ->exists();
-
-                if (! $hasOtherActiveRental) {
-                    $unit->update(['status' => Unit::STATUS_AVAILABLE]);
-                }
-            }
+            app(UnitStatusService::class)->sync($unit);
         });
 
         return redirect()->route('rentals.index')

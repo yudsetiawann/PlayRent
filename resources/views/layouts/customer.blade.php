@@ -18,14 +18,14 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16">
                     <!-- Brand -->
-                    <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-6 lg:gap-8">
                         <a href="{{ auth()->check() ? route('dashboard') : url('/') }}" class="flex items-center gap-2.5 group shrink-0">
                             <x-application-logo class="w-9 h-9 transition-transform duration-200 group-hover:scale-105" />
                             <span class="font-display text-xl font-bold tracking-tight text-ink">Play<span class="text-primary">Rent</span></span>
                         </a>
 
                         <!-- Desktop Nav -->
-                        <div class="hidden md:flex items-center gap-1.5">
+                        <div class="hidden lg:flex items-center gap-1.5">
                             @auth
                                 <a href="{{ route('dashboard') }}" class="px-3.5 py-2 rounded-md text-sm font-semibold transition-colors whitespace-nowrap {{ request()->routeIs('dashboard') ? 'bg-surface-2 text-ink border border-line' : 'text-muted hover:text-ink hover:bg-surface-2/60' }}">
                                     Dashboard
@@ -63,7 +63,7 @@
                     </div>
 
                     <!-- Desktop Right -->
-                    <div class="hidden md:flex items-center gap-3">
+                    <div class="hidden lg:flex items-center gap-3">
                         @auth
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent/20 text-purple-200 border border-accent/40">
                                 {{ ucfirst(auth()->user()->getRoleNames()->first() ?? 'Pelanggan') }}
@@ -101,7 +101,7 @@
                     </div>
 
                     <!-- Mobile Hamburger -->
-                    <button type="button" @click="open = !open" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-md text-ink bg-surface-2 border border-line min-h-[44px] min-w-[44px]" aria-label="Buka menu navigasi" :aria-expanded="open.toString()">
+                    <button type="button" @click="open = !open" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-md text-ink bg-surface-2 border border-line min-h-[44px] min-w-[44px]" aria-label="Buka menu navigasi" :aria-expanded="open.toString()">
                         <x-icon x-show="!open" name="menu" class="w-5 h-5" />
                         <x-icon x-show="open" name="x" class="w-5 h-5" style="display: none;" />
                     </button>
@@ -109,7 +109,7 @@
             </div>
 
             <!-- Mobile Drawer -->
-            <div x-show="open" x-transition class="md:hidden border-t border-line bg-surface px-4 py-4 space-y-2" style="display: none;">
+            <div x-show="open" x-transition class="lg:hidden border-t border-line bg-surface px-4 py-4 space-y-2" style="display: none;">
                 @auth
                     <a href="{{ route('dashboard') }}" class="block px-3.5 py-2.5 rounded-md text-sm font-semibold {{ request()->routeIs('dashboard') ? 'bg-surface-2 text-ink border border-line' : 'text-muted hover:text-ink' }}">
                         Dashboard

@@ -83,6 +83,13 @@ class StoreWalkInRentalRequest extends FormRequest
                 return;
             }
 
+            // 1.5. Cek apakah paket tarif masih aktif
+            if (! $package->is_active) {
+                $v->errors()->add('package_id', "Paket sewa '{$package->name}' sedang dinonaktifkan dan tidak dapat dipilih.");
+
+                return;
+            }
+
             // 2. Cek kompatibilitas tipe konsol PlayStation antara paket dan unit fisik
             if ($package->console_type !== RentalPackage::CONSOLE_ALL && $package->console_type !== $unit->type) {
                 $v->errors()->add('package_id', "Paket sewa '{$package->name}' hanya berlaku untuk konsol {$package->console_type}, sedangkan unit yang dipilih adalah tipe {$unit->type}.");
