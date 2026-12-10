@@ -11,8 +11,7 @@
 
         <div>
             <x-input-label for="password" value="Kata Sandi" />
-            <x-text-input id="password" class="block mt-1.5 w-full"
-                          type="password"
+            <x-password-input id="password" class="mt-1.5"
                           name="password"
                           required autocomplete="current-password"
                           placeholder="Masukkan kata sandi Anda" />

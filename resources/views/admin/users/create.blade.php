@@ -69,13 +69,13 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-[#EFE2D0]">
                     <div>
                         <x-input-label for="password" value="Kata Sandi Awal *" />
-                        <x-text-input id="password" name="password" type="password" class="mt-1 block w-full" required autocomplete="new-password" placeholder="Minimal 8 karakter" />
+                        <x-password-input id="password" name="password" class="mt-1" required autocomplete="new-password" placeholder="Minimal 8 karakter" />
                         <x-input-error class="mt-2" :messages="$errors->get('password')" />
                     </div>
 
                     <div>
                         <x-input-label for="password_confirmation" value="Konfirmasi Kata Sandi *" />
-                        <x-text-input id="password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" required autocomplete="new-password" placeholder="Ketik ulang kata sandi" />
+                        <x-password-input id="password_confirmation" name="password_confirmation" class="mt-1" required autocomplete="new-password" placeholder="Ketik ulang kata sandi" />
                         <x-input-error class="mt-2" :messages="$errors->get('password_confirmation')" />
                     </div>
                 </div>

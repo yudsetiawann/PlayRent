@@ -15,19 +15,19 @@
 
         <div>
             <x-input-label for="update_password_current_password" value="Kata Sandi Saat Ini" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" placeholder="Masukkan kata sandi lama" />
+            <x-password-input id="update_password_current_password" name="current_password" class="mt-1" autocomplete="current-password" placeholder="Masukkan kata sandi lama" />
             <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="update_password_password" value="Kata Sandi Baru" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" placeholder="Minimal 8 karakter" />
+            <x-password-input id="update_password_password" name="password" class="mt-1" autocomplete="new-password" placeholder="Minimal 8 karakter" />
             <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="update_password_password_confirmation" value="Ulangi Kata Sandi Baru" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" placeholder="Ketik ulang kata sandi baru" />
+            <x-password-input id="update_password_password_confirmation" name="password_confirmation" class="mt-1" autocomplete="new-password" placeholder="Ketik ulang kata sandi baru" />
             <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
         </div>
 

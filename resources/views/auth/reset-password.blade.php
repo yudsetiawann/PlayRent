@@ -19,14 +19,13 @@
 
         <div>
             <x-input-label for="password" value="Kata Sandi Baru" />
-            <x-text-input id="password" class="block mt-1.5 w-full" type="password" name="password" required autocomplete="new-password" placeholder="Minimal 8 karakter" />
+            <x-password-input id="password" class="mt-1.5" name="password" required autocomplete="new-password" placeholder="Minimal 8 karakter" />
             <x-input-error :messages="$errors->get('password')" />
         </div>
 
         <div>
             <x-input-label for="password_confirmation" value="Ulangi Kata Sandi Baru" />
-            <x-text-input id="password_confirmation" class="block mt-1.5 w-full"
-                          type="password"
+            <x-password-input id="password_confirmation" class="mt-1.5"
                           name="password_confirmation" required autocomplete="new-password"
                           placeholder="Ketik ulang kata sandi baru" />
             <x-input-error :messages="$errors->get('password_confirmation')" />

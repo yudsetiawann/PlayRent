@@ -30,13 +30,13 @@
             <div class="mt-6">
                 <x-input-label for="password" value="Kata Sandi" class="sr-only" />
 
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="Masukkan Kata Sandi Anda"
-                />
+                <div class="mt-1 w-full sm:w-3/4">
+                    <x-password-input
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan Kata Sandi Anda"
+                    />
+                </div>
 
                 <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
             </div>

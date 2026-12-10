@@ -75,13 +75,13 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
                             <x-input-label for="password" value="Kata Sandi Baru" />
-                            <x-text-input id="password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" placeholder="Kosongkan jika tidak diubah" />
+                            <x-password-input id="password" name="password" class="mt-1" autocomplete="new-password" placeholder="Kosongkan jika tidak diubah" />
                             <x-input-error class="mt-2" :messages="$errors->get('password')" />
                         </div>
 
                         <div>
                             <x-input-label for="password_confirmation" value="Ulangi Kata Sandi Baru" />
-                            <x-text-input id="password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" placeholder="Ulangi kata sandi baru" />
+                            <x-password-input id="password_confirmation" name="password_confirmation" class="mt-1" autocomplete="new-password" placeholder="Ulangi kata sandi baru" />
                             <x-input-error class="mt-2" :messages="$errors->get('password_confirmation')" />
                         </div>
                     </div>
