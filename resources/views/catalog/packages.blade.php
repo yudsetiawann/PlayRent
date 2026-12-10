@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-page-header
-            eyebrow="Transparan &amp; Hemat"
+            eyebrow="Transparan & Hemat"
             title="Skema Paket &amp; Tarif Rental PlayStation"
             description="Pilihan durasi bermain fleksibel dengan harga terjangkau dan ketentuan denda yang jelas."
             class="mb-0"

@@ -5,7 +5,7 @@
 
     <div class="space-y-6">
         <x-page-header
-            eyebrow="Meja Kasir &amp; Operasional"
+            eyebrow="Meja Kasir & Operasional"
             title="Pusat Kendali Operasional Rental"
             description="Selamat bertugas, {{ Auth::user()->name }}. Pantau konsol aktif, antrean booking, dan walk-in kasir."
         >

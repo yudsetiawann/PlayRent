@@ -20,7 +20,7 @@ $tones = [
 <div {{ $attributes->merge(['class' => 'bg-surface border border-line rounded-lg p-5 shadow-card flex items-start justify-between gap-4']) }}>
     <div class="min-w-0">
         <p class="text-xs font-semibold uppercase tracking-wider text-muted">{{ $label }}</p>
-        <p class="mt-2 font-display text-2xl sm:text-3xl font-bold text-ink truncate">{{ $value }}</p>
+        <p class="mt-2 font-display text-xl sm:text-2xl font-bold text-ink leading-tight">{{ $value }}</p>
         @if ($hint)
             <p class="mt-1 text-xs text-muted">{{ $hint }}</p>
         @endif
