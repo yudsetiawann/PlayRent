@@ -11,7 +11,7 @@
 $variants = [
     'primary' => 'bg-primary hover:bg-primary-hover text-primary-contrast border border-transparent shadow-sm',
     'accent' => 'bg-accent hover:bg-accent-hover text-accent-contrast border border-transparent shadow-sm',
-    'secondary' => 'bg-surface-2 hover:bg-line/40 text-ink border border-line',
+    'secondary' => 'bg-surface-2 hover:bg-surface text-ink border border-line',
     'ghost' => 'bg-transparent hover:bg-surface-2 text-ink border border-transparent',
     'danger' => 'bg-red-700 hover:bg-red-800 text-white border border-transparent shadow-sm',
     'success' => 'bg-emerald-700 hover:bg-emerald-800 text-white border border-transparent shadow-sm',
