@@ -1,214 +1,125 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
-                    Master Paket & Tarif Rental
-                </h2>
-                <p class="text-sm text-espresso-500 mt-1">
-                    Kelola paket durasi sewa, tarif pokok per jam/paket, dan ketentuan denda keterlambatan.
-                </p>
-            </div>
-            @can('packages.create')
-                <div>
-                    <a href="{{ route('packages.create') }}" class="inline-flex items-center px-4 py-2.5 bg-coral-500 hover:bg-coral-600 text-white font-medium text-sm rounded-lg shadow-xs transition">
-                        <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
-                        Tambah Paket Baru
-                    </a>
-                </div>
-            @endcan
-        </div>
+        <span class="font-display font-bold text-base sm:text-lg text-ink">Master Paket &amp; Tarif Rental</span>
     </x-slot>
 
     <div class="space-y-6">
-        <!-- Widget Statistik Paket -->
+        <x-page-header
+            eyebrow="Data Master"
+            title="Master Paket &amp; Tarif Rental"
+            description="Kelola paket durasi sewa, tarif pokok per jam/paket, dan ketentuan denda keterlambatan."
+        >
+            <x-slot name="actions">
+                @can('packages.create')
+                    <x-button variant="primary" size="sm" :href="route('packages.create')">
+                        <x-icon name="plus" class="w-4 h-4" />
+                        Tambah Paket Baru
+                    </x-button>
+                @endcan
+            </x-slot>
+        </x-page-header>
+
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-espresso-500 font-medium">Total Paket</span>
-                <p class="text-2xl font-bold text-espresso-900 mt-1">{{ $stats['total'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-emerald-600 font-medium flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Paket Aktif
-                </span>
-                <p class="text-2xl font-bold text-emerald-700 mt-1">{{ $stats['active'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-coral-600 font-medium">Paket PS5</span>
-                <p class="text-2xl font-bold text-coral-700 mt-1">{{ $stats['ps5'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-sky-600 font-medium">Paket PS4</span>
-                <p class="text-2xl font-bold text-sky-700 mt-1">{{ $stats['ps4'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-espresso-700 font-medium">Paket PS3</span>
-                <p class="text-2xl font-bold text-espresso-800 mt-1">{{ $stats['ps3'] }}</p>
-            </div>
+            <x-stat-card label="Total Paket" :value="$stats['total']" icon="tag" tone="neutral" />
+            <x-stat-card label="Paket Aktif" :value="$stats['active']" icon="check-circle" tone="success" />
+            <x-stat-card label="Paket PS5" :value="$stats['ps5']" icon="gamepad" tone="primary" />
+            <x-stat-card label="Paket PS4" :value="$stats['ps4']" icon="gamepad" tone="accent" />
+            <x-stat-card label="Paket PS3" :value="$stats['ps3']" icon="gamepad" tone="warning" />
         </div>
 
-        <!-- Filter & Form Pencarian -->
-        <div class="pr-card-tactile p-4">
+        <x-card padding="sm">
             <form method="GET" action="{{ route('packages.index') }}" class="flex flex-col md:flex-row gap-3">
                 <div class="flex-1 relative">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama paket tarif atau deskripsi..." class="w-full pl-10 pr-4 py-2 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-espresso-500">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
+                    <x-input type="text" name="search" :value="request('search')" placeholder="Cari nama paket tarif atau deskripsi..." class="pl-10" />
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
+                        <x-icon name="search" class="w-4 h-4" />
                     </div>
                 </div>
-
                 <div class="w-full md:w-48">
-                    <select name="console_type" class="w-full py-2 px-3 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
+                    <x-select name="console_type">
                         <option value="">Semua Konsol</option>
                         <option value="PS5" {{ request('console_type') === 'PS5' ? 'selected' : '' }}>PlayStation 5</option>
                         <option value="PS4" {{ request('console_type') === 'PS4' ? 'selected' : '' }}>PlayStation 4</option>
                         <option value="PS3" {{ request('console_type') === 'PS3' ? 'selected' : '' }}>PlayStation 3</option>
                         <option value="all" {{ request('console_type') === 'all' ? 'selected' : '' }}>Semua Konsol</option>
-                    </select>
+                    </x-select>
                 </div>
-
                 <div class="w-full md:w-40">
-                    <select name="is_active" class="w-full py-2 px-3 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
+                    <x-select name="is_active">
                         <option value="">Semua Status</option>
                         <option value="1" {{ request('is_active') === '1' ? 'selected' : '' }}>Aktif</option>
                         <option value="0" {{ request('is_active') === '0' ? 'selected' : '' }}>Non-aktif</option>
-                    </select>
+                    </x-select>
                 </div>
-
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="px-4 py-2 bg-espresso-900 hover:bg-coral-600 text-white text-sm font-medium rounded-lg transition">
-                        Filter
-                    </button>
-                    @if(request()->hasAny(['search', 'console_type', 'is_active']))
-                        <a href="{{ route('packages.index') }}" class="px-3 py-2 bg-[#FFF6EA] hover:bg-[#F7E8D4] text-espresso-700 border border-[#DFC9AE] text-sm font-medium rounded-lg transition">
-                            Reset
-                        </a>
+                    <x-button type="submit" variant="accent" size="md">Filter</x-button>
+                    @if (request()->hasAny(['search', 'console_type', 'is_active']))
+                        <x-button variant="secondary" size="md" :href="route('packages.index')">Reset</x-button>
                     @endif
                 </div>
             </form>
-        </div>
+        </x-card>
 
-        <!-- Tabel Paket Tarif -->
-        <div class="pr-panel overflow-hidden pr-enter">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm text-espresso-700">
-                    <thead class="pr-table-head">
-                        <tr>
-                            <th scope="col" class="px-6 py-4">Nama Paket</th>
-                            <th scope="col" class="px-6 py-4">Jenis Konsol</th>
-                            <th scope="col" class="px-6 py-4">Durasi</th>
-                            <th scope="col" class="px-6 py-4">Tarif Pokok</th>
-                            <th scope="col" class="px-6 py-4">Denda Keterlambatan</th>
-                            <th scope="col" class="px-6 py-4">Status</th>
-                            <th scope="col" class="px-6 py-4 text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#F2E6D7]">
-                        @forelse($packages as $package)
-                            <tr class="hover:bg-[#FFF6EA]/70/80 transition">
-                                <td class="px-6 py-4">
-                                    <div class="font-bold text-espresso-900 text-base">
-                                        <a href="{{ route('packages.show', $package) }}" class="hover:text-coral-600 transition">
-                                            {{ $package->name }}
-                                        </a>
-                                    </div>
-                                    <p class="text-xs text-espresso-500 mt-0.5 line-clamp-1 max-w-xs">
-                                        {{ $package->description ?: 'Tanpa deskripsi tambahan' }}
-                                    </p>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-extrabold border {{ $package->console_type_badge_class }}">
-                                        {{ $package->console_type_label }}
-                                    </span>
-                                </td>
-                                <td class="px-6 py-4 font-semibold text-espresso-900">
-                                    {{ $package->duration_hours }} Jam
-                                </td>
-                                <td class="px-6 py-4">
-                                    <div class="font-bold text-espresso-900 text-base">
-                                        {{ $package->formatted_price }}
-                                    </div>
-                                    @if($package->duration_hours > 1)
-                                        <span class="text-[11px] text-espresso-500 font-mono">
-                                            (~Rp {{ number_format($package->hourly_rate, 0, ',', '.') }}/jam)
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="px-6 py-4">
-                                    <span class="font-semibold text-rose-600 font-mono text-xs">
-                                        {{ $package->formatted_penalty }}
-                                    </span>
-                                    <span class="text-[11px] text-espresso-500">/ jam</span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    @if($package->is_active)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 me-1.5"></span> Aktif
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#F7EDE0] text-espresso-700 border border-[#E8D9C5]">
-                                            Non-aktif
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="px-6 py-4 text-right">
-                                    <div class="flex items-center justify-end space-x-2">
-                                        <a href="{{ route('packages.show', $package) }}" class="p-1.5 text-espresso-500 hover:text-coral-600 hover:bg-slate-100 rounded-md transition" title="Lihat Rincian">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                            </svg>
-                                        </a>
+        @if ($packages->isEmpty())
+            <x-empty-state title="Tidak ada paket ditemukan" description="Sesuaikan filter atau tambahkan paket tarif baru." />
+        @else
+            <x-table :headers="['Nama Paket', 'Konsol', 'Durasi', 'Tarif Pokok', 'Denda / Jam', 'Status', 'Aksi']">
+                <x-slot name="mobile">
+                    @foreach ($packages as $pkg)
+                        <div class="p-4 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-accent">{{ $pkg->console_type_label }}</span>
+                                <x-badge :status="$pkg->is_active ? 'available' : 'cancelled'" :label="$pkg->is_active ? 'Aktif' : 'Non-aktif'" size="sm" />
+                            </div>
+                            <p class="font-bold text-ink">{{ $pkg->name }}</p>
+                            <div class="flex items-center justify-between text-xs pt-2 border-t border-line/60">
+                                <span class="font-display font-bold text-primary">{{ $pkg->formatted_price }} ({{ $pkg->duration_hours }} Jam)</span>
+                                <div class="flex gap-3 font-semibold">
+                                    <a href="{{ route('packages.show', $pkg) }}" class="text-ink hover:underline">Detail</a>
+                                    @can('packages.edit')
+                                        <a href="{{ route('packages.edit', $pkg) }}" class="text-accent hover:underline">Edit</a>
+                                    @endcan
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </x-slot>
 
-                                        @can('packages.edit')
-                                            <a href="{{ route('packages.edit', $package) }}" class="p-1.5 text-espresso-500 hover:text-amber-600 hover:bg-slate-100 rounded-md transition" title="Edit Paket">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                </svg>
-                                            </a>
-                                        @endcan
+                @foreach ($packages as $pkg)
+                    <tr class="hover:bg-surface-2 transition-colors">
+                        <td class="px-5 py-4">
+                            <div class="font-semibold text-ink">{{ $pkg->name }}</div>
+                            @if ($pkg->description)
+                                <div class="text-xs text-muted truncate max-w-xs">{{ $pkg->description }}</div>
+                            @endif
+                        </td>
+                        <td class="px-5 py-4 text-xs font-bold uppercase text-accent">{{ $pkg->console_type_label }}</td>
+                        <td class="px-5 py-4 text-sm text-ink">{{ $pkg->duration_hours }} Jam</td>
+                        <td class="px-5 py-4 font-display font-bold text-ink">{{ $pkg->formatted_price }}</td>
+                        <td class="px-5 py-4 text-xs text-muted">{{ $pkg->formatted_penalty }}</td>
+                        <td class="px-5 py-4">
+                            <x-badge :status="$pkg->is_active ? 'available' : 'cancelled'" :label="$pkg->is_active ? 'Aktif' : 'Non-aktif'" size="sm" />
+                        </td>
+                        <td class="px-5 py-4 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-3 text-xs font-semibold">
+                                <a href="{{ route('packages.show', $pkg) }}" class="text-ink hover:underline">Detail</a>
+                                @can('packages.edit')
+                                    <a href="{{ route('packages.edit', $pkg) }}" class="text-accent hover:underline">Edit</a>
+                                @endcan
+                                @can('packages.delete')
+                                    <form method="POST" action="{{ route('packages.destroy', $pkg) }}" onsubmit="return confirm('Hapus paket {{ $pkg->name }}?');" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-700 hover:underline">Hapus</button>
+                                    </form>
+                                @endcan
+                            </div>
+                        </td>
+                    </tr>
+                @endforeach
+            </x-table>
 
-                                        @can('packages.delete')
-                                            <form method="POST" action="{{ route('packages.destroy', $package) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus paket tarif {{ $package->name }}?');" class="inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="p-1.5 text-espresso-500 hover:text-rose-600 hover:bg-slate-100 rounded-md transition" title="Hapus Paket">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                    </svg>
-                                                </button>
-                                            </form>
-                                        @endcan
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="px-6 py-10 text-center text-espresso-500">
-                                    <div class="w-12 h-12 bg-slate-100 text-espresso-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z" />
-                                        </svg>
-                                    </div>
-                                    <p class="font-medium text-espresso-800">Tidak ada paket tarif sewa yang ditemukan</p>
-                                    <p class="text-xs text-espresso-500 mt-1">Coba sesuaikan kata kunci pencarian atau filter konsol Anda.</p>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Paginasi -->
-            @if($packages->hasPages())
-                <div class="px-6 py-4 border-t border-[#EFE2D0] bg-[#FFF8EE]">
-                    {{ $packages->links() }}
-                </div>
-            @endif
-        </div>
+            <x-pagination :paginator="$packages" />
+        @endif
     </div>
 </x-app-layout>

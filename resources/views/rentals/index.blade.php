@@ -1,264 +1,143 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
-                    Transaksi Rental PlayStation
-                </h2>
-                <p class="text-sm text-espresso-500 mt-1">
-                    Kelola operasional sewa PlayStation, pantau sesi bermain konsol, dan catat transaksi walk-in kasir.
-                </p>
-            </div>
-            @can('rentals.create')
-                <div>
-                    <a href="{{ route('rentals.create') }}" class="inline-flex items-center px-4 py-2.5 bg-coral-500 hover:bg-coral-600 text-white font-medium text-sm rounded-lg shadow-xs transition">
-                        <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
-                        Sewa Baru (Walk-in)
-                    </a>
-                </div>
-            @endcan
-        </div>
+        <span class="font-display font-bold text-base sm:text-lg text-ink">Transaksi Rental PlayStation</span>
     </x-slot>
 
     <div class="space-y-6">
-        <!-- Widget Statistik Transaksi Rental -->
+        <x-page-header
+            eyebrow="Operasional Kasir"
+            title="Transaksi Rental PlayStation"
+            description="Kelola operasional sewa PlayStation, pantau sesi bermain konsol, dan catat transaksi walk-in kasir."
+        >
+            <x-slot name="actions">
+                @can('rentals.create')
+                    <x-button variant="primary" size="sm" :href="route('rentals.create')">
+                        <x-icon name="plus" class="w-4 h-4" />
+                        Sewa Baru (Walk-in)
+                    </x-button>
+                @endcan
+            </x-slot>
+        </x-page-header>
+
+        <!-- Statistik Transaksi -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-espresso-500 font-medium">Sewa Hari Ini</span>
-                <p class="text-2xl font-bold text-espresso-900 mt-1">{{ $stats['today_total'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-coral-600 font-medium flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span> Sedang Bermain
-                </span>
-                <p class="text-2xl font-bold text-coral-700 mt-1">{{ $stats['in_progress'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-amber-600 font-medium">Booking Terjadwal</span>
-                <p class="text-2xl font-bold text-amber-700 mt-1">{{ $stats['booked'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-emerald-600 font-medium">Selesai Hari Ini</span>
-                <p class="text-2xl font-bold text-emerald-700 mt-1">{{ $stats['completed_today'] }}</p>
-            </div>
+            <x-stat-card label="Sewa Hari Ini" :value="$stats['today_total']" icon="receipt" tone="neutral" />
+            <x-stat-card label="Sedang Bermain" :value="$stats['in_progress']" icon="play" tone="warning" />
+            <x-stat-card label="Booking Terjadwal" :value="$stats['booked']" icon="calendar" tone="accent" />
+            <x-stat-card label="Selesai Hari Ini" :value="$stats['completed_today']" icon="check-circle" tone="success" />
         </div>
 
-        <!-- Filter & Pencarian -->
-        <div class="pr-card-tactile p-4">
+        <!-- Filter Bar -->
+        <x-card padding="sm">
             <form method="GET" action="{{ route('rentals.index') }}" class="flex flex-col md:flex-row gap-3">
                 <div class="flex-1 relative">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode invoice TRX, nama pelanggan, atau nama unit..." class="w-full pl-10 pr-4 py-2 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-espresso-500">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
+                    <x-input type="text" name="search" :value="request('search')" placeholder="Cari kode invoice TRX, nama pelanggan, atau nama unit..." class="pl-10" />
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
+                        <x-icon name="search" class="w-4 h-4" />
                     </div>
                 </div>
 
                 <div class="w-full md:w-44">
-                    <select name="status" class="w-full py-2 px-3 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
+                    <x-select name="status">
                         <option value="">Semua Status Sewa</option>
                         <option value="in_progress" {{ request('status') === 'in_progress' ? 'selected' : '' }}>Sedang Bermain</option>
                         <option value="booked" {{ request('status') === 'booked' ? 'selected' : '' }}>Dipesan (Booking)</option>
                         <option value="completed" {{ request('status') === 'completed' ? 'selected' : '' }}>Selesai</option>
                         <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Dibatalkan</option>
-                    </select>
+                    </x-select>
                 </div>
 
                 <div class="w-full md:w-40">
-                    <select name="payment_status" class="w-full py-2 px-3 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
+                    <x-select name="payment_status">
                         <option value="">Semua Bayar</option>
                         <option value="paid" {{ request('payment_status') === 'paid' ? 'selected' : '' }}>Lunas</option>
                         <option value="unpaid" {{ request('payment_status') === 'unpaid' ? 'selected' : '' }}>Belum Lunas</option>
-                    </select>
+                    </x-select>
                 </div>
 
                 <div class="w-full md:w-40">
-                    <input type="date" name="date" value="{{ request('date') }}" class="w-full py-2 px-3 border border-[#DFC9AE] rounded-lg text-sm focus:ring-coral-500 focus:border-coral-500">
+                    <x-input type="date" name="date" :value="request('date')" />
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="px-4 py-2 bg-espresso-900 hover:bg-coral-600 text-white text-sm font-medium rounded-lg transition">
-                        Filter
-                    </button>
-                    @if(request()->hasAny(['search', 'status', 'payment_status', 'date']))
-                        <a href="{{ route('rentals.index') }}" class="px-3 py-2 bg-[#FFF6EA] hover:bg-[#F7E8D4] text-espresso-700 border border-[#DFC9AE] text-sm font-medium rounded-lg transition">
-                            Reset
-                        </a>
+                    <x-button type="submit" variant="accent" size="md">Filter</x-button>
+                    @if (request()->hasAny(['search', 'status', 'payment_status', 'date']))
+                        <x-button variant="secondary" size="md" :href="route('rentals.index')">Reset</x-button>
                     @endif
                 </div>
             </form>
-        </div>
+        </x-card>
 
-        <!-- Tabel Transaksi Rental -->
-        <div class="pr-panel overflow-hidden pr-enter">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm text-espresso-700">
-                    <thead class="pr-table-head">
-                        <tr>
-                            <th scope="col" class="px-6 py-3.5">Kode Transaksi</th>
-                            <th scope="col" class="px-6 py-3.5">Konsol & Paket</th>
-                            <th scope="col" class="px-6 py-3.5">Pelanggan</th>
-                            <th scope="col" class="px-6 py-3.5">Jadwal Main</th>
-                            <th scope="col" class="px-6 py-3.5">Total Biaya</th>
-                            <th scope="col" class="px-6 py-3.5">Status Rental</th>
-                            <th scope="col" class="px-6 py-3.5 text-right">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#F2E6D7]">
-                        @forelse ($rentals as $rental)
-                            <tr class="hover:bg-[#FFF6EA]/70 transition">
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-mono font-bold text-espresso-900">{{ $rental->rental_code }}</div>
-                                    <div class="text-xs text-espresso-500 mt-0.5">
-                                        {{ $rental->rental_type_label }}
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <div class="flex items-center gap-1.5 font-semibold text-espresso-900">
-                                        <span class="px-1.5 py-0.5 rounded text-2xs font-extrabold uppercase
-                                            @if($rental->unit->type === 'PS5') bg-coral-100 text-coral-700 border border-indigo-200
-                                            @elseif($rental->unit->type === 'PS4') bg-sky-100 text-sky-700 border border-sky-200
-                                            @else bg-[#F7EDE0] text-espresso-800 border border-[#E8D9C5] @endif">
-                                            {{ $rental->unit->type }}
-                                        </span>
-                                        {{ $rental->unit->name }}
-                                    </div>
-                                    <div class="text-xs text-espresso-500 mt-1">
-                                        {{ $rental->package->name }} ({{ $rental->package->duration_hours }} Jam)
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-medium text-espresso-900">{{ $rental->customer->name }}</div>
-                                    <div class="text-xs text-espresso-500">{{ $rental->customer->phone }}</div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-espresso-900 font-medium">
-                                        {{ $rental->start_time->translatedFormat('d M Y') }}
-                                    </div>
-                                    <div class="text-xs text-espresso-500 mt-0.5 font-mono">
-                                        {{ $rental->start_time->translatedFormat('H:i') }} - {{ $rental->planned_end_time->translatedFormat('H:i') }} WIB
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-bold text-espresso-900">{{ $rental->formatted_total_amount }}</div>
-                                    <div class="mt-1">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold border {{ $rental->payment_status_badge_class }}">
-                                            {{ $rental->payment_status_label }}
-                                        </span>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border {{ $rental->status_badge_class }}">
-                                        {{ $rental->status_label }}
-                                    </span>
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap text-sm font-medium">
-                                    <div class="inline-flex items-center gap-1.5 justify-end">
-                                        <a href="{{ route('rentals.show', $rental) }}" class="p-1.5 text-espresso-700 hover:text-espresso-900 hover:bg-slate-100 rounded-lg transition" title="Lihat Rincian">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                            </svg>
-                                        </a>
+        <!-- Tabel Transaksi -->
+        @if ($rentals->isEmpty())
+            <x-empty-state title="Belum ada transaksi rental" description="Tidak ada transaksi yang sesuai dengan filter saat ini.">
+                @can('rentals.create')
+                    <x-button variant="primary" size="sm" :href="route('rentals.create')">+ Walk-in Sewa Baru</x-button>
+                @endcan
+            </x-empty-state>
+        @else
+            <x-table :headers="['Kode Transaksi', 'Konsol & Paket', 'Pelanggan', 'Jadwal Main', 'Total Biaya', 'Status Rental', 'Aksi']">
+                <x-slot name="mobile">
+                    @foreach ($rentals as $rental)
+                        <div class="p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono font-bold text-sm text-primary">{{ $rental->rental_code }}</span>
+                                <x-badge :status="$rental->status" size="sm" />
+                            </div>
+                            <div class="text-xs text-muted">
+                                <strong class="text-ink">{{ $rental->customer->name }}</strong> &bull; {{ $rental->unit->name }} ({{ $rental->package->name }})
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-line/60">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-display font-bold text-ink">{{ $rental->formatted_total_amount }}</span>
+                                    <x-badge :status="$rental->payment_status" size="sm" />
+                                </div>
+                                <a href="{{ route('rentals.show', $rental) }}" class="text-xs font-bold text-primary hover:underline">Kelola &rarr;</a>
+                            </div>
+                        </div>
+                    @endforeach
+                </x-slot>
 
-                                        @if($rental->status === 'booked')
-                                            <a href="{{ route('rentals.edit', $rental) }}" class="p-1.5 text-coral-600 hover:text-indigo-900 hover:bg-indigo-50 rounded-lg transition" title="Ubah Data Sewa">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                </svg>
-                                            </a>
-                                        @endif
+                @foreach ($rentals as $rental)
+                    <tr class="hover:bg-surface-2 transition-colors">
+                        <td class="px-5 py-4 whitespace-nowrap">
+                            <div class="font-mono font-bold text-ink">{{ $rental->rental_code }}</div>
+                            <div class="text-xs text-muted mt-0.5">{{ $rental->rental_type_label }}</div>
+                        </td>
+                        <td class="px-5 py-4">
+                            <div class="font-semibold text-ink">{{ $rental->unit->name }}</div>
+                            <div class="text-xs text-muted">{{ $rental->unit->type }} &bull; {{ $rental->package->name }}</div>
+                        </td>
+                        <td class="px-5 py-4">
+                            <div class="font-semibold text-ink">{{ $rental->customer->name }}</div>
+                            <div class="text-xs text-muted">{{ $rental->customer->phone }}</div>
+                        </td>
+                        <td class="px-5 py-4 whitespace-nowrap">
+                            <div class="text-xs font-semibold text-ink">{{ $rental->start_time->translatedFormat('d M Y') }}</div>
+                            <div class="text-xs text-muted font-mono">{{ $rental->start_time->format('H:i') }} - {{ $rental->planned_end_time->format('H:i') }} WIB</div>
+                        </td>
+                        <td class="px-5 py-4 whitespace-nowrap">
+                            <div class="font-display font-bold text-ink">{{ $rental->formatted_total_amount }}</div>
+                            <div class="mt-1">
+                                <x-badge :status="$rental->payment_status" size="sm" />
+                            </div>
+                        </td>
+                        <td class="px-5 py-4 whitespace-nowrap">
+                            <div class="flex flex-col gap-1 items-start">
+                                <x-badge :status="$rental->status" size="sm" />
+                                @if ($rental->needs_refund)
+                                    <x-badge :refund="true" size="sm" />
+                                @endif
+                            </div>
+                        </td>
+                        <td class="px-5 py-4 text-right whitespace-nowrap">
+                            <x-button variant="secondary" size="sm" :href="route('rentals.show', $rental)">Kelola &rarr;</x-button>
+                        </td>
+                    </tr>
+                @endforeach
+            </x-table>
 
-                                        @if($rental->payment_status !== 'paid' && $rental->status !== 'cancelled')
-                                            <a href="{{ route('payments.create', $rental) }}" class="p-1.5 text-emerald-600 hover:text-emerald-900 hover:bg-emerald-50 rounded-lg transition" title="Bayar Kasir">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                                                </svg>
-                                            </a>
-                                        @elseif($rental->payments->isNotEmpty())
-                                            <a href="{{ route('payments.receipt', $rental->payments->first()) }}" target="_blank" class="p-1.5 text-coral-600 hover:text-indigo-900 hover:bg-indigo-50 rounded-lg transition" title="Cetak Struk PDF">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                                </svg>
-                                            </a>
-                                        @endif
-
-                                        @can('rentals.delete')
-                                            @if(in_array($rental->status, ['booked', 'cancelled']))
-                                                <button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-rental-deletion-{{ $rental->id }}')" class="p-1.5 text-rose-600 hover:text-rose-900 hover:bg-rose-50 rounded-lg transition" title="Hapus Transaksi">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                    </svg>
-                                                </button>
-
-                                                <x-modal name="confirm-rental-deletion-{{ $rental->id }}" focusable>
-                                                    <form method="POST" action="{{ route('rentals.destroy', $rental) }}" class="p-6">
-                                                        @csrf
-                                                        @method('DELETE')
-
-                                                        <h3 class="text-lg font-bold text-espresso-900">
-                                                            Konfirmasi Hapus Transaksi Rental
-                                                        </h3>
-
-                                                        <p class="mt-2 text-sm text-espresso-700">
-                                                            Apakah Anda yakin ingin menghapus transaksi <strong>{{ $rental->rental_code }}</strong> (Unit: {{ $rental->unit->name }}, Pelanggan: {{ $rental->customer->name }})? Tindakan ini tidak dapat dibatalkan.
-                                                        </p>
-
-                                                        <div class="mt-6 flex justify-end gap-3">
-                                                            <x-secondary-button x-on:click="$dispatch('close')">
-                                                                Batal
-                                                            </x-secondary-button>
-
-                                                            <x-danger-button>
-                                                                Ya, Hapus Transaksi
-                                                            </x-danger-button>
-                                                        </div>
-                                                    </form>
-                                                </x-modal>
-                                            @endif
-                                        @endcan
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="px-6 py-12 text-center">
-                                    <div class="flex flex-col items-center justify-center">
-                                        <svg class="w-12 h-12 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                        </svg>
-                                        <h3 class="text-base font-semibold text-espresso-800">Belum ada transaksi sewa</h3>
-                                        <p class="text-sm text-espresso-500 mt-1 max-w-sm">
-                                            @if(request()->hasAny(['search', 'status', 'payment_status', 'date']))
-                                                Tidak ditemukan transaksi rental yang sesuai dengan kriteria filter Anda.
-                                            @else
-                                                Belum ada transaksi rental PlayStation yang tercatat. Silakan mulai transaksi baru.
-                                            @endif
-                                        </p>
-                                        @can('rentals.create')
-                                            <div class="mt-4">
-                                                <a href="{{ route('rentals.create') }}" class="inline-flex items-center px-4 py-2 bg-coral-500 hover:bg-coral-600 text-white text-xs font-semibold rounded-lg uppercase tracking-wider transition">
-                                                    Mulai Sewa Baru
-                                                </a>
-                                            </div>
-                                        @endcan
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            @if($rentals->hasPages())
-                <div class="p-4 border-t border-[#E8D9C5]">
-                    {{ $rentals->links() }}
-                </div>
-            @endif
-        </div>
+            <x-pagination :paginator="$rentals" />
+        @endif
     </div>
 </x-app-layout>
