@@ -78,7 +78,8 @@ class UnitManagementTest extends TestCase
 
     public function test_cashier_cannot_change_status_of_in_use_unit(): void
     {
-        $unit = Unit::where('code', 'PS5-03')->first(); // in_use
+        $unit = Unit::where('code', 'PS5-03')->first();
+        $unit->update(['status' => Unit::STATUS_IN_USE]);
         $this->assertEquals(Unit::STATUS_IN_USE, $unit->status);
 
         $response = $this->actingAs($this->kasir)->patch(route('units.status.update', $unit), [
@@ -176,7 +177,8 @@ class UnitManagementTest extends TestCase
 
     public function test_admin_cannot_delete_in_use_unit(): void
     {
-        $inUseUnit = Unit::where('status', Unit::STATUS_IN_USE)->first();
+        $inUseUnit = Unit::where('status', Unit::STATUS_IN_USE)->first()
+            ?? tap(Unit::where('code', 'PS5-03')->first())->update(['status' => Unit::STATUS_IN_USE]);
 
         $response = $this->actingAs($this->admin)->delete(route('units.destroy', $inUseUnit));
 
@@ -213,7 +215,7 @@ class UnitManagementTest extends TestCase
         $response = $this->get(route('catalog.units'));
 
         $response->assertStatus(200);
-        $response->assertSee('units/ps5-disc.webp', false);
+        $response->assertSee('units/ps5-Disc-Edition.png', false);
         $response->assertSee('alt="PlayStation 5 Disc Edition #1 (PS5)"', false);
         $response->assertSee($unitWithoutPhoto->name);
         $response->assertSee('PS4 Gaming Station');
@@ -235,6 +237,6 @@ class UnitManagementTest extends TestCase
 
         $response->assertRedirect(route('units.index'));
         $this->assertNull($ps5One->fresh()->photo);
-        $this->assertTrue(\Illuminate\Support\Facades\Storage::disk('public')->exists('units/ps5-disc.webp'));
+        $this->assertTrue(\Illuminate\Support\Facades\Storage::disk('public')->exists('units/ps5-Disc-Edition.png'));
     }
 }
