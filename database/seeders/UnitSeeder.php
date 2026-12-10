@@ -64,12 +64,12 @@ class UnitSeeder extends Seeder
             ],
             [
                 'code' => 'PS4-02',
-                'name' => 'PlayStation 4 Slim 500GB #2',
+                'name' => 'PlayStation 4 Pro 1TB #2',
                 'type' => Unit::TYPE_PS4,
-                'serial_number' => 'CUH-2218A-012',
+                'serial_number' => 'CUH-7218B-012',
                 'status' => Unit::STATUS_AVAILABLE,
-                'photo' => 'units/ps4-slim.png',
-                'description' => 'PS4 Slim hemat daya, paket populer untuk main game petualangan & sepak bola.',
+                'photo' => 'units/ps4-pro.png',
+                'description' => 'PS4 Pro stasiun reguler ke-2 dengan koleksi game multiplayer lengkap.',
             ],
             [
                 'code' => 'PS4-03',
@@ -82,12 +82,12 @@ class UnitSeeder extends Seeder
             ],
             [
                 'code' => 'PS4-04',
-                'name' => 'PlayStation 4 Pro 1TB #4',
+                'name' => 'PlayStation 4 Slim 500GB #4',
                 'type' => Unit::TYPE_PS4,
-                'serial_number' => 'CUH-7218B-014',
+                'serial_number' => 'CUH-2218A-014',
                 'status' => Unit::STATUS_AVAILABLE,
-                'photo' => 'units/ps4-pro.png',
-                'description' => 'PS4 Pro stasiun reguler ke-4 dengan koleksi game multiplayer lengkap.',
+                'photo' => 'units/ps4-slim.png',
+                'description' => 'PS4 Slim hemat daya, paket populer untuk main game petualangan & sepak bola.',
             ],
             [
                 'code' => 'PS3-01',
