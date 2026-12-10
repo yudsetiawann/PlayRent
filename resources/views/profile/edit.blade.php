@@ -1,26 +1,24 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
-            <h2 class="font-display font-extrabold text-2xl text-espresso-900 leading-tight">
-                Pengaturan Profil &amp; Keamanan
-            </h2>
-            <p class="text-sm text-espresso-700 mt-1">
-                Kelola informasi akun, kontak, dan kata sandi masuk PlayRent.
-            </p>
-        </div>
+        <x-page-header
+            eyebrow="Akun Saya"
+            title="Pengaturan Profil &amp; Keamanan"
+            description="Kelola informasi akun, kontak, dan kata sandi masuk PlayRent."
+            class="mb-0"
+        />
     </x-slot>
 
     <div class="space-y-6">
-        <div class="pr-panel p-6 sm:p-8 pr-enter">
+        <x-card padding="lg">
             <div class="max-w-xl">
                 @include('profile.partials.update-profile-information-form')
             </div>
-        </div>
+        </x-card>
 
-        <div class="pr-panel p-6 sm:p-8 pr-enter pr-enter-1">
+        <x-card padding="lg">
             <div class="max-w-xl">
                 @include('profile.partials.update-password-form')
             </div>
-        </div>
+        </x-card>
     </div>
 </x-app-layout>

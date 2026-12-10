@@ -1,23 +1,21 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center space-x-3">
-            <a href="{{ route('customer.bookings.index') }}" class="p-2.5 bg-[#FFF6EA] hover:bg-[#F7E8D4] border border-[#DFC9AE] rounded-xl text-espresso-700 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-            </a>
-            <div>
-                <h2 class="font-display font-extrabold text-2xl text-espresso-900 leading-tight">
-                    Booking Rental PlayStation
-                </h2>
-                <p class="text-sm text-espresso-700 mt-0.5">
-                    Pesan konsol PlayStation favorit Anda secara mandiri sebelum datang ke lounge.
-                </p>
-            </div>
-        </div>
+        <x-page-header
+            eyebrow="Booking Mandiri"
+            title="Booking Rental PlayStation"
+            description="Pesan konsol PlayStation favorit Anda secara mandiri sebelum datang ke lounge."
+            class="mb-0"
+        >
+            <x-slot name="actions">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-2 border border-line text-xs text-muted">
+                    <x-icon name="user" class="w-3.5 h-3.5 text-primary" />
+                    <span>Atas nama <strong class="text-ink">{{ auth()->user()->name }}</strong></span>
+                </div>
+            </x-slot>
+        </x-page-header>
     </x-slot>
 
-    <div class="max-w-4xl pr-enter" x-data="{
+    <div x-data="{
         units: {{ Js::from($units) }},
         packages: {{ Js::from($packages) }},
         selectedUnitId: '{{ old('unit_id', $selectedUnitId ?? '') }}',
@@ -44,108 +42,177 @@
             return dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' +
                    dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }) + ' WIB';
         },
+        setPreset(offsetMinutes) {
+            const d = new Date(Date.now() + offsetMinutes * 60000);
+            const pad = n => String(n).padStart(2, '0');
+            this.startTime = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        },
+        setTomorrow() {
+            const d = new Date();
+            d.setDate(d.getDate() + 1);
+            d.setHours(10, 0, 0, 0);
+            const pad = n => String(n).padStart(2, '0');
+            this.startTime = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        },
         formatRupiah(num) {
             return 'Rp ' + new Intl.NumberFormat('id-ID').format(num);
         }
-    }">
-        <div class="pr-panel p-6 md:p-8">
-            <form method="POST" action="{{ route('customer.bookings.store') }}" class="space-y-6">
-                @csrf
+    }" x-effect="if (selectedUnit && selectedPackage && selectedPackage.console_type !== 'ALL' && selectedPackage.console_type !== selectedUnit.type) { selectedPackageId = ''; }">
 
-                <!-- Informasi Pelanggan Aktif -->
-                <div class="p-4 bg-[#FFF6EA] border border-[#E8D9C5] rounded-2xl flex items-start gap-3">
-                    <div class="p-2.5 bg-coral-500 text-white rounded-xl shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
+        <form method="POST" action="{{ route('customer.bookings.store') }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            @csrf
+
+            <!-- Kolom Kiri: 4 Langkah Bernomor -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Langkah 1: Pilih Unit -->
+                <x-card>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-7 h-7 rounded-full bg-primary text-primary-contrast text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <h2 class="type-h3 text-ink">Pilih Unit Konsol</h2>
+                            <p class="text-xs text-muted">Pilih stasiun PlayStation yang ingin Anda mainkan.</p>
+                        </div>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold text-espresso-900">Pemesanan Atas Nama Anda</h4>
-                        <p class="text-xs text-espresso-700 mt-0.5">
-                            Nama: <span class="font-bold">{{ auth()->user()->name }}</span> &bull;
-                            Email: <span class="font-semibold">{{ auth()->user()->email }}</span>
-                            @if(auth()->user()->customer)
-                                &bull; Kode: <span class="font-mono font-bold text-coral-600">{{ auth()->user()->customer->code }}</span>
-                            @endif
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        @foreach ($units as $unit)
+                            <x-choice-card
+                                name="unit_id"
+                                :value="$unit->id"
+                                :checked="old('unit_id', $selectedUnitId ?? '') == $unit->id"
+                                x-model="selectedUnitId"
+                            >
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-accent">{{ $unit->type }}</span>
+                                    <x-badge :status="$unit->status" size="sm" />
+                                </div>
+                                <p class="font-display font-bold text-sm text-ink">{{ $unit->name }}</p>
+                                <p class="text-xs text-muted font-mono mt-0.5">{{ $unit->code }}</p>
+                            </x-choice-card>
+                        @endforeach
+                    </div>
+                    <x-input-error :messages="$errors->get('unit_id')" />
+                </x-card>
+
+                <!-- Langkah 2: Pilih Paket -->
+                <x-card>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-7 h-7 rounded-full bg-primary text-primary-contrast text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <h2 class="type-h3 text-ink">Pilih Paket Durasi Sewa</h2>
+                            <p class="text-xs text-muted">Paket otomatis menyesuaikan tipe konsol yang dipilih.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <template x-for="pkg in filteredPackages" :key="pkg.id">
+                            <label :for="'pkg_' + pkg.id" class="group relative block cursor-pointer select-none">
+                                <input type="radio" name="package_id" :id="'pkg_' + pkg.id" :value="pkg.id" x-model="selectedPackageId" class="peer sr-only">
+                                <div class="h-full rounded-md border border-line bg-surface-2 p-4 transition-all duration-150 hover:border-accent/60 peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:ring-1 peer-checked:ring-primary">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-accent" x-text="pkg.console_type"></span>
+                                        <span class="text-xs font-semibold text-muted" x-text="pkg.duration_hours + ' Jam'"></span>
+                                    </div>
+                                    <p class="font-display font-bold text-sm text-ink mt-1.5" x-text="pkg.name"></p>
+                                    <p class="font-display text-lg font-bold text-primary mt-1" x-text="formatRupiah(pkg.price)"></p>
+                                </div>
+                            </label>
+                        </template>
+                    </div>
+                    <x-input-error :messages="$errors->get('package_id')" />
+                </x-card>
+
+                <!-- Langkah 3: Waktu Mulai -->
+                <x-card>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-7 h-7 rounded-full bg-primary text-primary-contrast text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <h2 class="type-h3 text-ink">Tentukan Waktu Mulai</h2>
+                            <p class="text-xs text-muted">
+                                Jam operasional: {{ config('playrent.open_hour', '09:00') }} &ndash; {{ config('playrent.close_hour', '23:00') }} WIB.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <x-chip @click="setPreset(15)">Sekarang (+15m)</x-chip>
+                        <x-chip @click="setPreset(30)">+30 Menit</x-chip>
+                        <x-chip @click="setPreset(60)">+1 Jam</x-chip>
+                        <x-chip @click="setTomorrow()">Besok (10:00)</x-chip>
+                    </div>
+
+                    <input
+                        type="datetime-local"
+                        id="start_time"
+                        name="start_time"
+                        x-model="startTime"
+                        min="{{ now()->addMinutes(5)->format('Y-m-d\TH:i') }}"
+                        required
+                        class="w-full bg-surface-2 border border-line text-ink rounded-md px-3.5 py-2.5 text-sm focus:border-accent focus:ring-2 focus:ring-accent/25"
+                    >
+                    <x-input-error :messages="$errors->get('start_time')" />
+                </x-card>
+
+                <!-- Langkah 4: Catatan Opsional -->
+                <x-card>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-7 h-7 rounded-full bg-surface-2 border border-line text-ink text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                        <div>
+                            <h2 class="type-h3 text-ink">Catatan Tambahan (Opsional)</h2>
+                            <p class="text-xs text-muted">Permintaan khusus seperti jumlah stik atau game tertentu.</p>
+                        </div>
+                    </div>
+
+                    <x-textarea id="notes" name="notes" rows="2" placeholder="Contoh: Butuh stik controller 4 buah untuk main bola bareng...">{{ old('notes') }}</x-textarea>
+                    <x-input-error :messages="$errors->get('notes')" />
+                </x-card>
+            </div>
+
+            <!-- Kolom Kanan: Sticky Ringkasan Pesanan -->
+            <div class="lg:col-span-4 lg:sticky lg:top-24">
+                <x-card variant="raised" class="border-accent/30 space-y-5">
+                    <div class="pb-4 border-b border-line">
+                        <p class="text-xs font-bold uppercase tracking-wider text-accent">Ringkasan Pesanan</p>
+                        <h3 class="type-h2 text-ink mt-1">Detail Booking</h3>
+                    </div>
+
+                    <dl class="space-y-3 text-sm">
+                        <div class="flex justify-between gap-3">
+                            <dt class="text-muted">Unit Konsol</dt>
+                            <dd class="font-semibold text-ink text-right" x-text="selectedUnit ? selectedUnit.name : 'Belum dipilih'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <dt class="text-muted">Paket</dt>
+                            <dd class="font-semibold text-ink text-right" x-text="selectedPackage ? `${selectedPackage.name} (${selectedPackage.duration_hours} Jam)` : 'Belum dipilih'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <dt class="text-muted">Mulai</dt>
+                            <dd class="font-mono text-xs font-semibold text-ink text-right" x-text="startTime ? startTime.replace('T', ' ') + ' WIB' : '-'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <dt class="text-muted">Estimasi Selesai</dt>
+                            <dd class="font-mono text-xs font-semibold text-ink text-right" x-text="estimatedEndTime"></dd>
+                        </div>
+                    </dl>
+
+                    <div class="pt-4 border-t border-line">
+                        <p class="text-xs text-muted uppercase tracking-wider font-bold">Estimasi Total</p>
+                        <p class="font-display text-3xl font-bold text-primary mt-1" x-text="formatRupiah(packagePrice)"></p>
+                        <p class="text-xs text-muted mt-2 leading-relaxed">
+                            Pembayaran dilakukan di kasir outlet. Denda keterlambatan: toleransi 10 menit, dibulatkan per jam.
                         </p>
                     </div>
-                </div>
 
-                <!-- Pemilihan Unit Konsol & Paket Tarif -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                        <x-input-label for="unit_id" value="Pilih Unit Konsol PlayStation *" />
-                        <select id="unit_id" name="unit_id" x-model="selectedUnitId" class="mt-1 block w-full py-2.5 px-3 bg-[#FFFDF9] border border-[#DFC9AE] rounded-xl text-sm text-espresso-900 focus:ring-coral-500 focus:border-coral-500" required>
-                            <option value="">-- Pilih Unit Konsol --</option>
-                            @foreach ($units as $unit)
-                                <option value="{{ $unit->id }}">
-                                    [{{ $unit->type }}] {{ $unit->name }} ({{ $unit->code }}) — {{ $unit->status_label }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <x-input-error class="mt-2" :messages="$errors->get('unit_id')" />
-                        <p class="text-xs text-espresso-500 mt-1">Pilih konsol PlayStation yang ingin Anda gunakan.</p>
+                    <div class="space-y-2.5 pt-2">
+                        <x-button type="submit" variant="primary" class="w-full" size="lg">
+                            Konfirmasi Booking Konsol
+                        </x-button>
+                        <x-button variant="ghost" class="w-full" size="sm" :href="route('customer.bookings.index')">
+                            Batal
+                        </x-button>
                     </div>
-
-                    <div>
-                        <x-input-label for="package_id" value="Pilih Paket Durasi Sewa *" />
-                        <select id="package_id" name="package_id" x-model="selectedPackageId" class="mt-1 block w-full py-2.5 px-3 bg-[#FFFDF9] border border-[#DFC9AE] rounded-xl text-sm text-espresso-900 focus:ring-coral-500 focus:border-coral-500" required>
-                            <option value="">-- Pilih Paket Sewa --</option>
-                            <template x-for="pkg in filteredPackages" :key="pkg.id">
-                                <option :value="pkg.id" :selected="pkg.id == selectedPackageId" x-text="`[${pkg.console_type}] ${pkg.name} — ${pkg.duration_hours} Jam (${formatRupiah(pkg.price)})`"></option>
-                            </template>
-                        </select>
-                        <x-input-error class="mt-2" :messages="$errors->get('package_id')" />
-                        <p class="text-xs text-espresso-500 mt-1">Daftar paket otomatis menyesuaikan tipe konsol terpilih.</p>
-                    </div>
-                </div>
-
-                <!-- Penjadwalan Waktu Mulai -->
-                <div class="p-5 bg-[#FFF6EA]/80 rounded-2xl border border-[#E8D9C5] space-y-4">
-                    <div>
-                        <x-input-label for="start_time" value="Rencana Waktu Mulai Bermain *" />
-                        <input type="datetime-local" id="start_time" name="start_time" x-model="startTime" min="{{ now()->addMinutes(5)->format('Y-m-d\TH:i') }}" class="mt-1 block w-full py-2.5 px-3 bg-[#FFFDF9] border border-[#DFC9AE] rounded-xl text-sm text-espresso-900 focus:ring-coral-500 focus:border-coral-500" required>
-                        <x-input-error class="mt-2" :messages="$errors->get('start_time')" />
-                        <p class="text-xs text-espresso-500 mt-1">
-                            Sistem akan memverifikasi ketersediaan jadwal konsol secara otomatis untuk mencegah bentrok waktu.
-                        </p>
-                    </div>
-
-                    <div class="flex items-center justify-between text-xs text-espresso-700 bg-[#FFFDF9] p-3.5 rounded-xl border border-[#E8D9C5]">
-                        <span>Estimasi Waktu Selesai Bermain</span>
-                        <span class="font-bold text-espresso-900 font-mono" x-text="estimatedEndTime"></span>
-                    </div>
-                </div>
-
-                <!-- Catatan Tambahan -->
-                <div>
-                    <x-input-label for="notes" value="Catatan Pesanan (Opsional)" />
-                    <textarea id="notes" name="notes" rows="2" placeholder="Contoh: Butuh stik controller 4 buah untuk main bola bareng..." class="mt-1 block w-full py-2.5 px-3 bg-[#FFFDF9] border border-[#DFC9AE] rounded-xl text-sm text-espresso-900 focus:ring-coral-500 focus:border-coral-500">{{ old('notes') }}</textarea>
-                    <x-input-error class="mt-2" :messages="$errors->get('notes')" />
-                </div>
-
-                <!-- Ringkasan Biaya -->
-                <div class="p-5 bg-gradient-to-br from-[#2B1B22] to-[#4A282B] text-white rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <span class="text-xs text-[#FFB37B] font-bold uppercase tracking-wider">Total Biaya Rental</span>
-                        <p class="font-display text-3xl font-extrabold text-white mt-0.5" x-text="formatRupiah(packagePrice)"></p>
-                    </div>
-                    <div class="sm:text-right text-xs text-[#F7EDE0]/85">
-                        <p class="font-semibold">Pembayaran dilakukan di kasir outlet</p>
-                        <p class="opacity-75">sebelum atau saat sesi sewa dimulai.</p>
-                    </div>
-                </div>
-
-                <!-- Tombol Aksi -->
-                <div class="flex items-center justify-end space-x-3 pt-2">
-                    <a href="{{ route('customer.bookings.index') }}" class="pr-btn-secondary">
-                        Batal
-                    </a>
-                    <button type="submit" class="pr-btn-primary">
-                        Konfirmasi Booking Konsol
-                    </button>
-                </div>
-            </form>
-        </div>
+                </x-card>
+            </div>
+        </form>
     </div>
 </x-app-layout>

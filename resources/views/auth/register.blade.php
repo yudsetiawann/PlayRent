@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
-        <h2 class="font-display text-2xl font-extrabold text-espresso-900 tracking-tight">Daftar Akun Pelanggan</h2>
-        <p class="text-sm text-espresso-500 mt-1">Buat akun untuk booking rental PlayStation secara online.</p>
+        <h1 class="type-h1 text-ink">Daftar Akun Pelanggan</h1>
+        <p class="text-sm text-muted mt-1">Buat akun untuk booking rental PlayStation secara online.</p>
     </div>
 
     <x-alert />
@@ -9,57 +9,50 @@
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
 
-        <!-- Name -->
         <div>
             <x-input-label for="name" value="Nama Lengkap" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" placeholder="Nama lengkap Anda" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <x-text-input id="name" class="block mt-1.5 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" placeholder="Nama lengkap Anda" />
+            <x-input-error :messages="$errors->get('name')" />
         </div>
 
-        <!-- Email Address -->
         <div>
             <x-input-label for="email" value="Alamat Email" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="nama@email.com" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-text-input id="email" class="block mt-1.5 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="nama@email.com" />
+            <x-input-error :messages="$errors->get('email')" />
         </div>
 
-        <!-- Phone Number -->
         <div>
             <x-input-label for="phone" value="Nomor WhatsApp / HP" />
-            <x-text-input id="phone" class="block mt-1 w-full" type="text" name="phone" :value="old('phone')" required placeholder="Contoh: 081234567890" />
-            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+            <x-text-input id="phone" class="block mt-1.5 w-full" type="text" name="phone" :value="old('phone')" required placeholder="Contoh: 081234567890" />
+            <x-input-error :messages="$errors->get('phone')" />
         </div>
 
-        <!-- Password -->
         <div>
             <x-input-label for="password" value="Kata Sandi (Minimal 8 karakter)" />
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password"
-                            placeholder="Buat kata sandi aman" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <x-text-input id="password" class="block mt-1.5 w-full"
+                          type="password"
+                          name="password"
+                          required autocomplete="new-password"
+                          placeholder="Buat kata sandi aman" />
+            <x-input-error :messages="$errors->get('password')" />
         </div>
 
-        <!-- Confirm Password -->
         <div>
             <x-input-label for="password_confirmation" value="Ulangi Kata Sandi" />
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password"
-                            placeholder="Ketik ulang kata sandi" />
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+            <x-text-input id="password_confirmation" class="block mt-1.5 w-full"
+                          type="password"
+                          name="password_confirmation" required autocomplete="new-password"
+                          placeholder="Ketik ulang kata sandi" />
+            <x-input-error :messages="$errors->get('password_confirmation')" />
         </div>
 
-        <div>
-            <x-primary-button class="w-full justify-center py-3">
-                Daftar Akun Sekarang
-            </x-primary-button>
-        </div>
+        <x-primary-button class="w-full">
+            Daftar Akun Sekarang
+        </x-primary-button>
 
-        <div class="pt-4 border-t border-[#EFE2D0] text-center text-sm text-espresso-700">
+        <div class="pt-4 border-t border-line text-center text-sm text-muted">
             Sudah memiliki akun?
-            <a class="text-coral-600 font-bold hover:underline" href="{{ route('login') }}">
+            <a class="text-primary font-bold hover:underline" href="{{ route('login') }}">
                 Masuk di sini
             </a>
         </div>

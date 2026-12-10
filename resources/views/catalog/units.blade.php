@@ -1,162 +1,117 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-espresso-900 leading-tight">
-                    Katalog Unit Konsol PlayStation
-                </h2>
-                <p class="text-sm text-espresso-700 mt-1">
-                    Pantau ketersediaan stasiun bermain PS5, PS4, dan PS3 secara langsung (real-time).
-                </p>
-            </div>
-            @auth
-                @role('pelanggan')
-                    <div>
-                        <a href="{{ route('customer.bookings.create') }}" class="pr-btn-primary text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4" />
-                            </svg>
+        <x-page-header
+            eyebrow="Katalog Real-Time"
+            title="Katalog Unit Konsol PlayStation"
+            description="Pantau ketersediaan stasiun bermain PS5, PS4, dan PS3 secara langsung."
+            class="mb-0"
+        >
+            <x-slot name="actions">
+                @auth
+                    @role('pelanggan')
+                        <x-button variant="primary" :href="route('customer.bookings.create')">
+                            <x-icon name="plus" class="w-4 h-4" />
                             Booking Konsol Sekarang
-                        </a>
-                    </div>
-                @endrole
-            @else
-                <div>
-                    <a href="{{ route('login') }}" class="pr-btn-primary text-sm">
+                        </x-button>
+                    @endrole
+                @else
+                    <x-button variant="primary" :href="route('login')">
                         Masuk untuk Booking
-                    </a>
-                </div>
-            @endauth
-        </div>
+                    </x-button>
+                @endauth
+            </x-slot>
+        </x-page-header>
     </x-slot>
 
-    <div class="space-y-6">
-        <!-- Widget Status Ketersediaan Unit -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pr-enter">
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-espresso-500 font-bold uppercase tracking-wider">Total Konsol</span>
-                <p class="font-display text-2xl font-extrabold text-espresso-900 mt-1">{{ $stats['total'] }} Unit</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-sage-700 font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-sage-600"></span> Tersedia
-                </span>
-                <p class="font-display text-2xl font-extrabold text-sage-700 mt-1">{{ $stats['available'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-coral-600 font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span> Sedang Main
-                </span>
-                <p class="font-display text-2xl font-extrabold text-coral-600 mt-1">{{ $stats['in_use'] }}</p>
-            </div>
-            <div class="pr-card-tactile p-4">
-                <span class="text-xs text-honey-700 font-bold uppercase tracking-wider">Dipesan</span>
-                <p class="font-display text-2xl font-extrabold text-honey-700 mt-1">{{ $stats['booked'] }}</p>
-            </div>
+    <div class="space-y-6" x-data="{ onlyAvailable: false }">
+        <!-- Ringkasan Ketersediaan -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <x-stat-card label="Total Konsol" :value="$stats['total'] . ' Unit'" icon="gamepad" tone="neutral" />
+            <x-stat-card label="Tersedia" :value="$stats['available']" icon="check-circle" tone="success" />
+            <x-stat-card label="Sedang Main" :value="$stats['in_use']" icon="play" tone="warning" />
+            <x-stat-card label="Booked" :value="$stats['booked']" icon="calendar" tone="accent" />
         </div>
 
-        <!-- Filter & Navigasi Cepat -->
-        <div class="pr-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pr-enter pr-enter-1">
-            <div class="flex items-center gap-2 overflow-x-auto">
-                <a href="{{ route('catalog.units') }}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ !request('type') ? 'bg-coral-500 text-white shadow-warm-sm' : 'bg-[#FFF6EA] text-espresso-700 hover:bg-[#F7E8D4]' }}">
-                    Semua Konsol
-                </a>
-                <a href="{{ route('catalog.units', ['type' => 'PS5']) }}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ request('type') === 'PS5' ? 'bg-coral-500 text-white shadow-warm-sm' : 'bg-[#FFF6EA] text-espresso-700 hover:bg-[#F7E8D4]' }}">
-                    PlayStation 5
-                </a>
-                <a href="{{ route('catalog.units', ['type' => 'PS4']) }}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ request('type') === 'PS4' ? 'bg-coral-500 text-white shadow-warm-sm' : 'bg-[#FFF6EA] text-espresso-700 hover:bg-[#F7E8D4]' }}">
-                    PlayStation 4
-                </a>
-                <a href="{{ route('catalog.units', ['type' => 'PS3']) }}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ request('type') === 'PS3' ? 'bg-coral-500 text-white shadow-warm-sm' : 'bg-[#FFF6EA] text-espresso-700 hover:bg-[#F7E8D4]' }}">
-                    PlayStation 3
-                </a>
+        <!-- Filter Bar -->
+        <div class="bg-surface border border-line rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <x-chip :href="route('catalog.units')" :active="!request('type')">Semua Konsol</x-chip>
+                <x-chip :href="route('catalog.units', ['type' => 'PS5'])" :active="request('type') === 'PS5'">PlayStation 5</x-chip>
+                <x-chip :href="route('catalog.units', ['type' => 'PS4'])" :active="request('type') === 'PS4'">PlayStation 4</x-chip>
+                <x-chip :href="route('catalog.units', ['type' => 'PS3'])" :active="request('type') === 'PS3'">PlayStation 3</x-chip>
+                <button type="button" @click="onlyAvailable = !onlyAvailable"
+                    :class="onlyAvailable ? 'bg-accent text-accent-contrast border-accent' : 'bg-surface-2 text-ink border-line hover:border-accent/60'"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all min-h-[36px]">
+                    <x-icon name="check-circle" class="w-3.5 h-3.5" />
+                    Hanya Tersedia
+                </button>
             </div>
 
-            <div>
-                <a href="{{ route('catalog.packages') }}" class="text-xs font-bold text-coral-600 hover:text-coral-700 transition flex items-center gap-1">
-                    Lihat Skema Tarif Paket Sewa &rarr;
-                </a>
-            </div>
+            <a href="{{ route('catalog.packages') }}" class="text-xs font-semibold text-accent hover:underline shrink-0">
+                Lihat Skema Tarif Paket Sewa &rarr;
+            </a>
         </div>
 
-        <!-- Grid Kartu Unit Konsol -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pr-enter pr-enter-2">
+        <!-- Grid Kartu Unit (1-level cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse ($units as $unit)
-                <div class="pr-card-tactile pr-card-hover overflow-hidden flex flex-col justify-between">
+                <x-card
+                    variant="glow"
+                    padding="none"
+                    class="overflow-hidden flex flex-col justify-between"
+                    x-show="!onlyAvailable || '{{ $unit->status }}' === 'available'"
+                >
                     <div>
-                        <div class="p-5 border-b border-[#EFE2D0] flex items-start justify-between">
-                            <div>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider
-                                    @if($unit->type === 'PS5') bg-coral-100 text-coral-700
-                                    @elseif($unit->type === 'PS4') bg-honey-100 text-honey-700
-                                    @else bg-[#EFE2D0] text-espresso-700 @endif">
+                        <!-- Header -->
+                        <div class="p-5 border-b border-line flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent/20 text-purple-200 border border-accent/40">
                                     {{ $unit->type }}
                                 </span>
-                                <h3 class="font-display font-bold text-lg text-espresso-900 mt-2">{{ $unit->name }}</h3>
-                                <p class="text-xs text-espresso-500 font-mono">Kode Stasiun: {{ $unit->code }}</p>
+                                <h3 class="type-h3 text-ink mt-2 truncate">{{ $unit->name }}</h3>
+                                <p class="text-xs text-muted font-mono">Kode Stasiun: {{ $unit->code }}</p>
                             </div>
-
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border
-                                @if($unit->status === 'available') bg-sage-50 text-sage-700 border-sage-100
-                                @elseif($unit->status === 'in_use') bg-coral-50 text-coral-700 border-coral-200
-                                @elseif($unit->status === 'booked') bg-honey-50 text-honey-700 border-honey-100
-                                @else bg-[#FCECEC] text-[#9E241B] border-[#F5CACA] @endif">
-                                @if($unit->status === 'available')
-                                    <span class="w-1.5 h-1.5 rounded-full bg-sage-600 me-1.5"></span>
-                                @elseif($unit->status === 'in_use')
-                                    <span class="w-1.5 h-1.5 rounded-full bg-coral-500 me-1.5 animate-ping"></span>
-                                @endif
-                                {{ $unit->status_label }}
-                            </span>
+                            <x-badge :status="$unit->status" size="sm" />
                         </div>
 
-                        <div class="px-5 py-4 bg-[#FFF8EE]/80 flex items-center justify-center">
-                            @if($unit->photo_url)
-                                <div class="w-full aspect-[4/3] max-h-44 flex items-center justify-center overflow-hidden rounded-xl bg-white/70 border border-[#EFE2D0] p-2">
-                                    <img src="{{ $unit->photo_url }}" alt="{{ $unit->name }} ({{ $unit->type }})" loading="lazy" width="400" height="300" class="w-full h-full object-contain">
-                                </div>
+                        <!-- Visual -->
+                        <div class="px-5 py-4 bg-surface-2/60 flex items-center justify-center">
+                            @if ($unit->photo_url)
+                                <img src="{{ $unit->photo_url }}" alt="{{ $unit->name }} ({{ $unit->type }})" loading="lazy" width="400" height="300" class="w-full aspect-[4/3] max-h-44 object-contain rounded-md">
                             @else
-                                <div class="aspect-[4/3] max-h-44 w-full flex flex-col items-center justify-center text-[#D5BC9D]">
-                                    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M7 6a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4v-4a4 4 0 0 0-4-4H7zm3 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm6.5 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM8.5 14.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
-                                    </svg>
-                                    <span class="text-xs text-espresso-500 mt-1 font-medium">{{ $unit->type }} Gaming Station</span>
+                                <div class="aspect-[4/3] max-h-44 w-full flex flex-col items-center justify-center text-muted">
+                                    <x-icon name="gamepad" class="w-14 h-14 opacity-60" />
+                                    <span class="text-xs text-muted mt-2 font-medium">{{ $unit->type }} Gaming Station</span>
                                 </div>
                             @endif
                         </div>
 
-                        <div class="p-5 text-xs text-espresso-700 leading-relaxed border-t border-[#EFE2D0]">
-                            {{ $unit->description ?: 'Stasiun bermain konsol PlayStation resmi dilengkapi 2 controller nirkabel original dan TV LED resolusi tinggi.' }}
+                        <!-- Description -->
+                        <div class="px-5 py-4 text-xs text-muted leading-relaxed border-t border-line">
+                            {{ $unit->description ?: 'Stasiun bermain konsol resmi dilengkapi 2 controller nirkabel dan TV LED resolusi tinggi.' }}
                         </div>
                     </div>
 
                     <div class="p-5 pt-0">
-                        @if($unit->status !== 'maintenance')
-                            <a href="{{ route('customer.bookings.create', ['unit_id' => $unit->id]) }}" class="pr-btn-primary w-full text-xs">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
+                        @if ($unit->status !== 'maintenance')
+                            <x-button variant="primary" class="w-full" size="sm" :href="route('customer.bookings.create', ['unit_id' => $unit->id])">
+                                <x-icon name="calendar" class="w-4 h-4" />
                                 Booking Unit Ini
-                            </a>
+                            </x-button>
                         @else
-                            <button disabled class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-[#F2E6D7] text-espresso-500 font-semibold text-xs rounded-xl cursor-not-allowed">
+                            <x-button variant="secondary" class="w-full" size="sm" :disabled="true">
                                 Dalam Masa Perawatan
-                            </button>
+                            </x-button>
                         @endif
                     </div>
-                </div>
+                </x-card>
             @empty
-                <div class="col-span-3 pr-panel p-12 text-center flex flex-col items-center gap-3">
-                    <x-mascot mood="search" size="md" />
-                    <p class="text-espresso-700 text-sm font-medium">Tidak ditemukan unit konsol yang sesuai dengan filter.</p>
+                <div class="col-span-full">
+                    <x-empty-state title="Belum ada unit konsol tersedia" description="Tidak ada unit yang cocok dengan filter saat ini.">
+                        <x-button variant="secondary" size="sm" :href="route('catalog.units')">Reset Filter</x-button>
+                    </x-empty-state>
                 </div>
             @endforelse
         </div>
-
-        @if($units->hasPages())
-            <div class="p-4 pr-panel">
-                {{ $units->links() }}
-            </div>
-        @endif
     </div>
 </x-app-layout>
