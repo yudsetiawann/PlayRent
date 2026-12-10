@@ -19,7 +19,7 @@
             </x-slot>
         </x-page-header>
 
-        <!-- Statistik Hari Ini -->
+        <!-- Statistik Hari Ini (Klik untuk filter langsung) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <x-stat-card
                 label="Kas Masuk Hari Ini"
@@ -27,27 +27,31 @@
                 :hint="'Dari ' . $cashierTransactionsCount . ' pembayaran kasir'"
                 icon="wallet"
                 tone="primary"
+                :href="route('rentals.index', ['payment_status' => 'paid', 'date' => today()->toDateString()])"
             />
             <x-stat-card
                 label="Sedang Bermain"
                 :value="$activeSessions->count() . ' Unit'"
-                hint="Konsol aktif di outlet"
+                hint="Lihat konsol aktif"
                 icon="play"
                 tone="warning"
+                :href="route('rentals.index', ['status' => 'in_progress'])"
             />
             <x-stat-card
                 label="Booking Hari Ini"
                 :value="$todayBookings->count() . ' Pesanan'"
-                hint="Menunggu kedatangan"
+                hint="Lihat antrean booking"
                 icon="calendar"
                 tone="accent"
+                :href="route('rentals.index', ['status' => 'booked', 'date' => today()->toDateString()])"
             />
             <x-stat-card
                 label="Tagihan Belum Lunas"
                 :value="$unpaidRentalsCount"
-                hint="Perlu pelunasan kasir"
+                hint="Lihat tagihan belum lunas"
                 icon="alert"
                 tone="danger"
+                :href="route('rentals.index', ['payment_status' => 'unpaid'])"
             />
         </div>
 

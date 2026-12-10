@@ -5,8 +5,8 @@
 
     <div class="space-y-6">
         <x-page-header
-            eyebrow="Administrator &bull; {{ now()->translatedFormat('l, d F Y - H:i') }} WIB (Asia/Jakarta)"
-            title="Ringkasan Eksekutif &amp; Analitik Bisnis"
+            eyebrow="Administrator · {{ now()->translatedFormat('l, d F Y - H:i') }} WIB (Asia/Jakarta)"
+            title="Ringkasan Eksekutif & Analitik Bisnis"
             description="Halo kembali, {{ Auth::user()->name }}. Pantau omzet, utilisasi konsol, dan ritme transaksi hari ini."
         >
             <x-slot name="actions">
